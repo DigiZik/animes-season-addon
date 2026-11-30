@@ -1,13 +1,6 @@
 {
   "metas": [
     {
-      "id": "anilist:209961",
-      "type": "movie",
-      "name": "SHIBOYUGI: Playing Death Games to Put Food on the Table 44: CLOUDY BEACH",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209961-EKMAWTp299Kt.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:133007",
       "type": "movie",
       "name": "Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising-",
@@ -22,6 +15,13 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:208754",
+      "type": "movie",
+      "name": "Unanswered//butterfly: Sword Art Online",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208754-333Nyh5abrqS.png",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:194116",
       "type": "movie",
       "name": "Saishuu Gakushou Hibike! Euphonium - Kouhen",
@@ -29,17 +29,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:198654",
+      "id": "anilist:209961",
       "type": "movie",
-      "name": "Meitantei Precure! Fushigi na Niwa to Futari no Himitsu",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198654-0Uvq9VnZWPtN.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:208754",
-      "type": "movie",
-      "name": "Unanswered//butterfly: Sword Art Online",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208754-333Nyh5abrqS.png",
+      "name": "SHIBOYUGI: Playing Death Games to Put Food on the Table 44: CLOUDY BEACH",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209961-EKMAWTp299Kt.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -68,6 +61,13 @@
       "type": "movie",
       "name": "Shiranuhi",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176373-355WYOUefrCt.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:198654",
+      "type": "movie",
+      "name": "Meitantei Precure! Fushigi na Niwa to Futari no Himitsu",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198654-0Uvq9VnZWPtN.png",
       "releaseInfo": "2026"
     },
     {
