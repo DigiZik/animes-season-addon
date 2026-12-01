@@ -1,6 +1,6 @@
 {
   "id": "animes-season-addon",
-  "version": "1.29.5",
+  "version": "1.30.5",
   "name": "Animes' season",
   "description": "A catalog addon for the latest anime seasons",
   "logo": "https://digizik.github.io/animes-season-addon/logo.png",
@@ -20,10 +20,10 @@
         {
           "name": "genre",
           "options": [
-            "FALL (Sep - Nov)",
             "WINTER (Dec - Feb)",
             "SPRING (Mar - May)",
-            "SUMMER (Jun - Aug)"
+            "SUMMER (Jun - Aug)",
+            "FALL (Sep - Nov)"
           ],
           "isRequired": false
         }
@@ -40,10 +40,10 @@
         {
           "name": "genre",
           "options": [
-            "FALL (Sep - Nov)",
             "WINTER (Dec - Feb)",
             "SPRING (Mar - May)",
-            "SUMMER (Jun - Aug)"
+            "SUMMER (Jun - Aug)",
+            "FALL (Sep - Nov)"
           ],
           "isRequired": false
         }
@@ -140,5 +140,5 @@
   "idPrefixes": [
     "anilist"
   ],
-  "lastUpdatedAt": "2026-11-30T12:31:35.261Z"
+  "lastUpdatedAt": "2026-12-01T12:31:24.309Z"
 }

@@ -1,6 +1,13 @@
 {
   "metas": [
     {
+      "id": "anilist:185874",
+      "type": "series",
+      "name": "BLEACH: Thousand-Year Blood War - The Calamity",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185874-aU3e6tBT6wwA.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:180136",
       "type": "series",
       "name": "The Exiled Heavy Knight Knows How to Game the System",
@@ -15,17 +22,24 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:185874",
-      "type": "series",
-      "name": "BLEACH: Thousand-Year Blood War - The Calamity",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185874-aU3e6tBT6wwA.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:178789",
       "type": "series",
       "name": "Mushoku Tensei: Jobless Reincarnation Season 3",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178789-hNXjKFzUq7mk.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:135865",
+      "type": "series",
+      "name": "Saga of Tanya the Evil Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx135865-T7XIPMAbqcxN.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:207141",
+      "type": "series",
+      "name": "Chainsmoker Cat",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207141-h5q5KJPd6vaX.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -36,24 +50,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:210031",
-      "type": "series",
-      "name": "You and I Are Polar Opposites Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210031-TppgcHZh46LY.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:191832",
-      "type": "series",
-      "name": "Link Click Season 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191832-bsnCaLNVjzEw.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:159309",
       "type": "series",
       "name": "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159309-wRfh9O1odrDJ.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:184356",
+      "type": "series",
+      "name": "Tomb Raider King",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184356-SlFIstXUXJYP.png",
       "releaseInfo": "2026"
     },
     {
@@ -71,73 +78,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:198946",
+      "id": "anilist:200637",
       "type": "series",
-      "name": "Clevatess Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198946-IGXmbqBEYRYD.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:190569",
-      "type": "series",
-      "name": "Jaadugar: A Witch in Mongolia",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190569-KnCQLI3Z8hPX.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:177637",
-      "type": "series",
-      "name": "Goodbye, Lara",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177637-dZ8hF93HzstV.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:135865",
-      "type": "series",
-      "name": "Saga of Tanya the Evil Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx135865-T7XIPMAbqcxN.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:209983",
-      "type": "series",
-      "name": "HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209983-sFOcKyqMufxb.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199408",
-      "type": "series",
-      "name": "A Livid Lady’s Guide to Getting Even: How I Crushed My Homeland with My Mighty Grimoires",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199408-ocRWG4pRWl8f.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:203490",
-      "type": "series",
-      "name": "Please Excuse My Younger Brothers",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203490-YQXiymUiDQNA.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:187538",
-      "type": "series",
-      "name": "BLACK TORCH",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187538-fXVXKYUA3VV6.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:103303",
-      "type": "series",
-      "name": "Sparks of Tomorrow",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx103303-IF43hFJPPv2Y.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:184356",
-      "type": "series",
-      "name": "Tomb Raider King",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184356-SlFIstXUXJYP.png",
+      "name": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200637-QLR5uv9SbQ69.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -148,52 +92,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:207141",
+      "id": "anilist:194219",
       "type": "series",
-      "name": "Chainsmoker Cat",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207141-h5q5KJPd6vaX.jpg",
+      "name": "The Ogre's Bride",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b194219-56EhyK775lga.jpg",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:194829",
+      "id": "anilist:191832",
       "type": "series",
-      "name": "From Old Country Bumpkin to Master Swordsman II",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194829-bZKwhfo60EuF.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:201514",
-      "type": "series",
-      "name": "Rich Girl Caretaker: I'm Secretly the Caregiver of the Most Popular Girl in This Rich Kid School",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx201514-BHAeWhSbcBrT.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:200637",
-      "type": "series",
-      "name": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200637-QLR5uv9SbQ69.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:196218",
-      "type": "series",
-      "name": "The Frontier Lord Begins with Zero Subjects",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196218-UsdTTCrwpDIN.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:192800",
-      "type": "series",
-      "name": "Heroine? Saint? No, I’m an All-Works Maid (And Proud of It)!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192800-r8zlO0VY0jJP.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:209669",
-      "type": "series",
-      "name": "Hana-Kimi Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209669-7GlPe2ra5f1i.jpg",
+      "name": "Link Click Season 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191832-bsnCaLNVjzEw.png",
       "releaseInfo": "2026"
     },
     {
@@ -204,122 +113,24 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:194829",
+      "type": "series",
+      "name": "From Old Country Bumpkin to Master Swordsman II",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194829-bZKwhfo60EuF.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:209983",
+      "type": "series",
+      "name": "HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209983-sFOcKyqMufxb.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:204466",
       "type": "series",
       "name": "KAIJU GIRL CARAMELISE",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204466-vXMvIs4VOoQd.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:197715",
-      "type": "series",
-      "name": "The Villager of Level 999",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197715-KLFLxU24U1uL.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:207674",
-      "type": "series",
-      "name": "KAMUI ---He's behind you",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207674-BT8lFAwH1WrL.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:213484",
-      "type": "series",
-      "name": "Crowned in a Hundred Days",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213484-FIyYH43ASHgB.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199418",
-      "type": "series",
-      "name": "Above Myriads",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b199418-oytuze09vjaw.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:213356",
-      "type": "series",
-      "name": "Beyond Time's Gaze 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213356-nYFTX2yeMBd5.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199111",
-      "type": "series",
-      "name": "Grand Blue Dreaming Season 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199111-gBSuBG61ElcW.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:169583",
-      "type": "series",
-      "name": "Oh Boy, Was I Wrong About Her",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169583-0ZTdBGrKNIbe.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199748",
-      "type": "series",
-      "name": "I Became a Legend After My 10 Year-Long Last Stand",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199748-PAFk9pGSUmFL.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:198409",
-      "type": "series",
-      "name": "The World's Strongest Rearguard",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198409-EiWJXfYnvfu4.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:182616",
-      "type": "series",
-      "name": "The Elusive Samurai Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182616-DymJCBpkR4qs.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:194219",
-      "type": "series",
-      "name": "The Ogre's Bride",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b194219-56EhyK775lga.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:196219",
-      "type": "series",
-      "name": "The Oblivious Saint Can't Contain Her Power",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196219-imvC0rbk4VzH.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:209504",
-      "type": "series",
-      "name": "The Forsaken Saintess and Her Foodie Roadtrip in Another World",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209504-yRxHWxKuNGtg.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:206273",
-      "type": "series",
-      "name": "GuAn",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206273-pqQ1tDkDILJi.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:187260",
-      "type": "series",
-      "name": "I Want to Love You Till Your Dying Day",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187260-WW5RBa5NINRP.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:206521",
-      "type": "series",
-      "name": "The World Is Dancing",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206521-ecJuDgjth84C.png",
       "releaseInfo": "2026"
     },
     {
@@ -330,10 +141,24 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:211711",
+      "id": "anilist:103303",
       "type": "series",
-      "name": "My Hero Academia: I am a hero too",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211711-CXV5AxBf8yuD.jpg",
+      "name": "Sparks of Tomorrow",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx103303-IF43hFJPPv2Y.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:199748",
+      "type": "series",
+      "name": "I Became a Legend After My 10 Year-Long Last Stand",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199748-PAFk9pGSUmFL.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:186863",
+      "type": "series",
+      "name": "The Cat and the Dragon",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186863-AO4efoB8HuzA.png",
       "releaseInfo": "2026"
     },
     {
@@ -344,10 +169,192 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:187260",
+      "type": "series",
+      "name": "I Want to Love You Till Your Dying Day",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187260-WW5RBa5NINRP.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:190569",
+      "type": "series",
+      "name": "Jaadugar: A Witch in Mongolia",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190569-KnCQLI3Z8hPX.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:169583",
+      "type": "series",
+      "name": "Oh Boy, Was I Wrong About Her",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169583-0ZTdBGrKNIbe.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:169582",
+      "type": "series",
+      "name": "The Insipid Prince's Furtive Grab for the Throne",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169582-quL8VMg45fcu.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:206521",
+      "type": "series",
+      "name": "The World Is Dancing",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206521-ecJuDgjth84C.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:188525",
+      "type": "series",
+      "name": "Draw This, Then Die!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188525-uWhw4rQcqOyF.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:206273",
+      "type": "series",
+      "name": "GuAn",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206273-pqQ1tDkDILJi.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:187538",
+      "type": "series",
+      "name": "BLACK TORCH",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187538-fXVXKYUA3VV6.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:177637",
+      "type": "series",
+      "name": "Goodbye, Lara",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177637-dZ8hF93HzstV.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:182616",
+      "type": "series",
+      "name": "The Elusive Samurai Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182616-DymJCBpkR4qs.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:196219",
+      "type": "series",
+      "name": "The Oblivious Saint Can't Contain Her Power",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196219-imvC0rbk4VzH.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:203490",
+      "type": "series",
+      "name": "Please Excuse My Younger Brothers",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203490-YQXiymUiDQNA.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:196356",
       "type": "series",
       "name": "My Stepmother and Stepsisters Aren’t Wicked",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196356-2TNt2b9tu0jm.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:204060",
+      "type": "series",
+      "name": "Iron Wok Jan!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204060-jUYBjnn6QsXx.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:210031",
+      "type": "series",
+      "name": "You and I Are Polar Opposites Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210031-TppgcHZh46LY.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:177699",
+      "type": "series",
+      "name": "THE GHOST IN THE SHELL",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177699-VHMezCGf48nM.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:198946",
+      "type": "series",
+      "name": "Clevatess Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198946-IGXmbqBEYRYD.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:201514",
+      "type": "series",
+      "name": "Rich Girl Caretaker: I'm Secretly the Caregiver of the Most Popular Girl in This Rich Kid School",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx201514-BHAeWhSbcBrT.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:199111",
+      "type": "series",
+      "name": "Grand Blue Dreaming Season 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199111-gBSuBG61ElcW.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:197715",
+      "type": "series",
+      "name": "The Villager of Level 999",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197715-KLFLxU24U1uL.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:196218",
+      "type": "series",
+      "name": "The Frontier Lord Begins with Zero Subjects",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196218-UsdTTCrwpDIN.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:198409",
+      "type": "series",
+      "name": "The World's Strongest Rearguard",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198409-EiWJXfYnvfu4.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:128757",
+      "type": "series",
+      "name": "Young Ladies Don't Play Fighting Games",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128757-Iqc6hTjEYIz4.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:192800",
+      "type": "series",
+      "name": "Heroine? Saint? No, I’m an All-Works Maid (And Proud of It)!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192800-r8zlO0VY0jJP.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:207674",
+      "type": "series",
+      "name": "KAMUI ---He's behind you",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207674-BT8lFAwH1WrL.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:211711",
+      "type": "series",
+      "name": "My Hero Academia: I am a hero too",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211711-CXV5AxBf8yuD.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:209504",
+      "type": "series",
+      "name": "The Forsaken Saintess and Her Foodie Roadtrip in Another World",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209504-yRxHWxKuNGtg.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -358,10 +365,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:214031",
+      "id": "anilist:196017",
       "type": "series",
-      "name": "Mob Psycho 100 10th Anniversary Special Movie",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx214031-VjZ9YM1NsmJd.jpg",
+      "name": "Grow Up Show",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196017-GynDNdbDzqzk.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:198376",
+      "type": "series",
+      "name": "BanG Dream! YUME∞MITA",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198376-sc5qcFv0RSH9.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -379,17 +393,31 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:213831",
+      "id": "anilist:169080",
       "type": "series",
-      "name": "Snack Hazama",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213831-jrH7JR6feW1q.png",
+      "name": "Anime AzurLane: Slow Ahead! Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169080-el4sMLlqMxeI.png",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:206194",
+      "id": "anilist:213666",
       "type": "series",
-      "name": "Slay The Gods 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206194-quTPPLcROFaF.png",
+      "name": "Perfect Addiction",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213666-nnKcumRblZi1.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:199409",
+      "type": "series",
+      "name": "Yi Nian Yongheng 4",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199409-tZnVTAQ9P6fY.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:213356",
+      "type": "series",
+      "name": "Beyond Time's Gaze 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213356-nYFTX2yeMBd5.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -400,31 +428,24 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:177699",
+      "id": "anilist:213188",
       "type": "series",
-      "name": "THE GHOST IN THE SHELL",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177699-VHMezCGf48nM.jpg",
+      "name": "Jueshi Zhan Hun 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213188-zwmmMVqqUjh8.png",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:128757",
+      "id": "anilist:215526",
       "type": "series",
-      "name": "Young Ladies Don't Play Fighting Games",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128757-Iqc6hTjEYIz4.png",
+      "name": "Primeval Overlord",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx215526-z36fLEPzhEO4.jpg",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:169582",
+      "id": "anilist:199408",
       "type": "series",
-      "name": "The Insipid Prince's Furtive Grab for the Throne",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169582-quL8VMg45fcu.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:186863",
-      "type": "series",
-      "name": "The Cat and the Dragon",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186863-AO4efoB8HuzA.png",
+      "name": "A Livid Lady’s Guide to Getting Even: How I Crushed My Homeland with My Mighty Grimoires",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199408-ocRWG4pRWl8f.png",
       "releaseInfo": "2026"
     },
     {
@@ -449,27 +470,6 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:188525",
-      "type": "series",
-      "name": "Draw This, Then Die!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188525-uWhw4rQcqOyF.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:204060",
-      "type": "series",
-      "name": "Iron Wok Jan!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204060-jUYBjnn6QsXx.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:196017",
-      "type": "series",
-      "name": "Grow Up Show",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196017-GynDNdbDzqzk.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:185875",
       "type": "series",
       "name": "Magical Girl Lyrical Nanoha EXCEEDS Gun Blaze Vengeance",
@@ -477,10 +477,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:198376",
+      "id": "anilist:214031",
       "type": "series",
-      "name": "BanG Dream! YUME∞MITA",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198376-sc5qcFv0RSH9.jpg",
+      "name": "Mob Psycho 100 10th Anniversary Special Movie",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx214031-VjZ9YM1NsmJd.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:209669",
+      "type": "series",
+      "name": "Hana-Kimi Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209669-7GlPe2ra5f1i.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -526,10 +533,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:169080",
+      "id": "anilist:213484",
       "type": "series",
-      "name": "Anime AzurLane: Slow Ahead! Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169080-el4sMLlqMxeI.png",
+      "name": "Crowned in a Hundred Days",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213484-FIyYH43ASHgB.png",
       "releaseInfo": "2026"
     },
     {
@@ -540,17 +547,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:213666",
-      "type": "series",
-      "name": "Perfect Addiction",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213666-nnKcumRblZi1.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:211220",
       "type": "series",
       "name": "Raised by Demons: Panda Li",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211220-fkWS8gCM2rA5.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:199418",
+      "type": "series",
+      "name": "Above Myriads",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b199418-oytuze09vjaw.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -579,6 +586,20 @@
       "type": "series",
       "name": "Yoroi-Shinden Samurai Troopers Cour 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209800-v3TIdNz1AV0X.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:213831",
+      "type": "series",
+      "name": "Snack Hazama",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213831-jrH7JR6feW1q.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:206194",
+      "type": "series",
+      "name": "Slay The Gods 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206194-quTPPLcROFaF.png",
       "releaseInfo": "2026"
     },
     {
@@ -614,13 +635,6 @@
       "type": "series",
       "name": "Kidou Keisatsu Patlabor EZY File 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212652-ZDAdpsFuFiGB.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199409",
-      "type": "series",
-      "name": "Yi Nian Yongheng 4",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199409-tZnVTAQ9P6fY.png",
       "releaseInfo": "2026"
     },
     {
@@ -673,13 +687,6 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:213506",
-      "type": "series",
-      "name": "Hokuto no Ken: Kenou-gun Zako-tachi no Banka Part 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213506-vr9kwJjMvXV8.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:206282",
       "type": "series",
       "name": "The Eternal Supreme, Li Yunxiao",
@@ -691,6 +698,13 @@
       "type": "series",
       "name": "Oriental Martial Academy",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212969-Q7tzSDQ1r53V.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:213506",
+      "type": "series",
+      "name": "Hokuto no Ken: Kenou-gun Zako-tachi no Banka Part 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213506-vr9kwJjMvXV8.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -768,20 +782,6 @@
       "type": "series",
       "name": "Let's Roll, Cinnamoroll! 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213861-PNBuQOrphcbK.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:213188",
-      "type": "series",
-      "name": "Jueshi Zhan Hun 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213188-zwmmMVqqUjh8.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:215526",
-      "type": "series",
-      "name": "Primeval Overlord",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx215526-z36fLEPzhEO4.jpg",
       "releaseInfo": "2026"
     },
     {
