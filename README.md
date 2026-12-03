@@ -38,11 +38,13 @@ Each catalog is available for **series and movies**.
 | **Anime Seasons** | Current season of the current year | Winter, Spring, Summer, Fall |
 | **Anime Years** | Current calendar year | Current year back to 2001 |
 
+Catalog names end in **(Series)** or **(Movie)**. IDs are `anime_seasons_series`, `anime_seasons_movie`, `anime_years_series` and `anime_years_movie`. Users of the former catalog IDs must refresh their imported manifest and reselect the catalogs.
+
 AniList supplies season membership. Anime Seasons uses trending order; Anime Years uses overall popularity across all four seasons, including the current year. Annual lists remove duplicate output IDs. A year indicates season membership; a series may have debuted earlier.
 
 Refreshes fetch every AniList page once per year with adult titles excluded, then split movies, series and seasons locally. Entries without season membership are excluded. AniList may classify ecchi as non-adult. Client pagination does not call AniList. Anime Seasons offers seasons for the current year only.
 
-The default-season calendar uses UTC dates: December–February for Winter, March–May for Spring, June–August for Summer, and September–November for Fall. In December, the default is Winter of the current calendar year.
+The default-season calendar uses UTC dates: January–March for Winter, April–June for Spring, July–September for Summer, and October–December for Fall. December stays in Fall; January selects Winter of the new year.
 
 ## Updates
 

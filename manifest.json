@@ -14,16 +14,16 @@
   "catalogs": [
     {
       "type": "series",
-      "id": "trending_anime_seasons",
-      "name": "Anime Seasons",
+      "id": "anime_seasons_series",
+      "name": "Anime Seasons (Series)",
       "extra": [
         {
           "name": "genre",
           "options": [
-            "WINTER (Dec - Feb)",
-            "SPRING (Mar - May)",
-            "SUMMER (Jun - Aug)",
-            "FALL (Sep - Nov)"
+            "FALL (Oct - Dec)",
+            "WINTER (Jan - Mar)",
+            "SPRING (Apr - Jun)",
+            "SUMMER (Jul - Sep)"
           ],
           "isRequired": false
         }
@@ -34,16 +34,16 @@
     },
     {
       "type": "movie",
-      "id": "trending_anime_seasons",
+      "id": "anime_seasons_movie",
       "name": "Anime Seasons (Movie)",
       "extra": [
         {
           "name": "genre",
           "options": [
-            "WINTER (Dec - Feb)",
-            "SPRING (Mar - May)",
-            "SUMMER (Jun - Aug)",
-            "FALL (Sep - Nov)"
+            "FALL (Oct - Dec)",
+            "WINTER (Jan - Mar)",
+            "SPRING (Apr - Jun)",
+            "SUMMER (Jul - Sep)"
           ],
           "isRequired": false
         }
@@ -54,8 +54,8 @@
     },
     {
       "type": "series",
-      "id": "archive_anime_seasons",
-      "name": "Anime Years",
+      "id": "anime_years_series",
+      "name": "Anime Years (Series)",
       "extra": [
         {
           "name": "genre",
@@ -96,7 +96,7 @@
     },
     {
       "type": "movie",
-      "id": "archive_anime_seasons",
+      "id": "anime_years_movie",
       "name": "Anime Years (Movie)",
       "extra": [
         {

@@ -8,7 +8,7 @@ import { verifyPages } from "../src/verify-pages";
 jest.setTimeout(30000);
 let root: string;
 const today = new Date("2026-11-20T00:00:00Z");
-const seasons = ["WINTER (Dec - Feb)", "SPRING (Mar - May)", "SUMMER (Jun - Aug)", "FALL (Sep - Nov)"];
+const seasons = ["WINTER (Jan - Mar)", "SPRING (Apr - Jun)", "SUMMER (Jul - Sep)", "FALL (Oct - Dec)"];
 const meta = (type: string, index: number) => ({ id: `tt${1000000 + index}`, type, name: `Anime ${index}`, poster: "https://example.com/poster.jpg" });
 async function write(relative: string, data: unknown) {
     const file = path.join(root, relative);
@@ -19,17 +19,17 @@ async function read(relative: string) { return JSON.parse(await fs.readFile(path
 async function fixture() {
     const catalogs = [];
     for (const type of ["series", "movie"]) {
-        catalogs.push({ type, id: "trending_anime_seasons", name: "Anime Seasons", extra: [{ name: "genre", options: ["FALL (Sep - Nov)", "WINTER (Dec - Feb)", "SPRING (Mar - May)", "SUMMER (Jun - Aug)"], isRequired: false }], extraSupported: ["genre"] });
-        catalogs.push({ type, id: "archive_anime_seasons", name: "Anime Years", extra: [{ name: "genre", options: Array.from({ length: 26 }, (_, i) => String(2026 - i)), isRequired: false }], extraSupported: ["genre"] });
+        catalogs.push({ type, id: `anime_seasons_${type}`, name: `Anime Seasons (${type === "movie" ? "Movie" : "Series"})`, extra: [{ name: "genre", options: ["FALL (Oct - Dec)", "WINTER (Jan - Mar)", "SPRING (Apr - Jun)", "SUMMER (Jul - Sep)"], isRequired: false }], extraSupported: ["genre"] });
+        catalogs.push({ type, id: `anime_years_${type}`, name: `Anime Years (${type === "movie" ? "Movie" : "Series"})`, extra: [{ name: "genre", options: Array.from({ length: 26 }, (_, i) => String(2026 - i)), isRequired: false }], extraSupported: ["genre"] });
         const seasonal = seasons.map((season, index) => [meta(type, index), { ...meta(type, 99), name: `First occurrence in ${season}` }]);
-        await write(`catalog/${type}/trending_anime_seasons.json`, { metas: seasonal[3] });
+        await write(`catalog/${type}/anime_seasons_${type}.json`, { metas: seasonal[3] });
         for (let index = 0; index < seasons.length; index++) {
-            await write(`catalog/${type}/trending_anime_seasons/genre=${seasons[index]}.json`, { metas: seasonal[index] });
+            await write(`catalog/${type}/anime_seasons_${type}/genre=${seasons[index]}.json`, { metas: seasonal[index] });
         }
         const annual = [seasonal[0][0], seasonal[0][1], seasonal[1][0], seasonal[2][0], seasonal[3][0]];
-        await write(`catalog/${type}/archive_anime_seasons.json`, { metas: annual });
-        await write(`catalog/${type}/archive_anime_seasons/genre=2026.json`, { metas: annual });
-        for (let year = 2001; year <= 2025; year++) await write(`catalog/${type}/archive_anime_seasons/genre=${year}.json`, { metas: [meta(type, year)] });
+        await write(`catalog/${type}/anime_years_${type}.json`, { metas: annual });
+        await write(`catalog/${type}/anime_years_${type}/genre=2026.json`, { metas: annual });
+        for (let year = 2001; year <= 2025; year++) await write(`catalog/${type}/anime_years_${type}/genre=${year}.json`, { metas: [meta(type, year)] });
     }
     await write("manifest.json", { id: "original", name: "Anime", version: "1.20.1", catalogs, types: ["series", "movie"], resources: ["catalog"], lastUpdatedAt: "2026-09-01T00:00:00.000Z" });
 }
@@ -49,16 +49,16 @@ it("validates membership and defaults without network requests or source writes"
     expect(network).not.toHaveBeenCalled();
     expect(writes).not.toHaveBeenCalled();
     expect(await fs.readFile(path.join(root, "manifest.json"), "utf8")).toBe(before);
-    const annual = (await read("catalog/series/archive_anime_seasons.json")).metas;
+    const annual = (await read("catalog/series/anime_years_series.json")).metas;
     expect(annual.map((item: any) => item.id)).toEqual([1000000, 1000099, 1000001, 1000002, 1000003].map(id => `tt${id}`));
-    expect(annual[1].name).toBe("First occurrence in WINTER (Dec - Feb)");
+    expect(annual[1].name).toBe("First occurrence in WINTER (Jan - Mar)");
 });
 
 it("accepts independently ordered annual catalogs and rejects missing or duplicate entries", async () => {
-    const file = "catalog/series/archive_anime_seasons/genre=2026.json";
+    const file = "catalog/series/anime_years_series/genre=2026.json";
     const annual = (await read(file)).metas.reverse();
     await write(file, { metas: annual });
-    await write("catalog/series/archive_anime_seasons.json", { metas: annual });
+    await write("catalog/series/anime_years_series.json", { metas: annual });
     await expect(prepareCurrentYear(root, today)).resolves.toMatchObject({ counts: { series: 5, movie: 5 } });
     await write(file, { metas: annual.slice(1) });
     await expect(prepareCurrentYear(root, today)).rejects.toThrow("annual membership");
@@ -67,9 +67,9 @@ it("accepts independently ordered annual catalogs and rejects missing or duplica
 });
 
 it("rejects inconsistent native cards but permits different ranking winners for shared mapped IDs", async () => {
-    const file = "catalog/series/archive_anime_seasons/genre=2026.json";
-    const currentFiles = [file, "catalog/series/archive_anime_seasons.json", "catalog/series/trending_anime_seasons.json",
-        ...seasons.map(season => `catalog/series/trending_anime_seasons/genre=${season}.json`)];
+    const file = "catalog/series/anime_years_series/genre=2026.json";
+    const currentFiles = [file, "catalog/series/anime_years_series.json", "catalog/series/anime_seasons_series.json",
+        ...seasons.map(season => `catalog/series/anime_seasons_series/genre=${season}.json`)];
     for (const current of currentFiles) {
         const data = await read(current);
         data.metas.forEach((meta: any) => { meta.id = `anilist:${meta.id.slice(2)}`; });
@@ -78,13 +78,13 @@ it("rejects inconsistent native cards but permits different ranking winners for 
     const annual = (await read(file)).metas;
     annual[0] = { ...annual[0], name: "Inconsistent fallback" };
     await write(file, { metas: annual });
-    await write("catalog/series/archive_anime_seasons.json", { metas: annual });
+    await write("catalog/series/anime_years_series.json", { metas: annual });
     await expect(prepareCurrentYear(root, today)).rejects.toThrow("annual card");
     await fixture();
     const updated = (await read(file)).metas;
     updated[1] = { ...updated[1], name: "Popularity winner before mapped-ID deduplication" };
     await write(file, { metas: updated });
-    await write("catalog/series/archive_anime_seasons.json", { metas: updated });
+    await write("catalog/series/anime_years_series.json", { metas: updated });
     await expect(prepareCurrentYear(root, today)).resolves.toMatchObject({ counts: { series: 5 } });
 });
 
@@ -93,7 +93,7 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     await buildPages({ root });
     expect((await verifyPages(root)).variants).toBe(64);
     for (const type of ["series", "movie"]) {
-        const base = `.pages/paginated/catalog/${type}/archive_anime_seasons`;
+        const base = `.pages/paginated/catalog/${type}/anime_years_${type}`;
         expect(await read(`${base}.json`)).toEqual(await read(`${base}/genre=2026.json`));
         for (const skip of [0, 1, 5, 20]) {
             expect(await read(`${base}/skip=${skip}.json`)).toEqual(await read(`${base}/skip=${skip}&genre=2026.json`));
@@ -102,15 +102,15 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
 });
 
 it("rejects stale defaults without silently repairing them after IMDb conversion", async () => {
-    await write("catalog/movie/archive_anime_seasons.json", { metas: [] });
+    await write("catalog/movie/anime_years_movie.json", { metas: [] });
     const writes = jest.spyOn(fs, "writeFile");
     await expect(prepareCurrentYear(root, today)).rejects.toThrow("Stale catalog");
     expect(writes).not.toHaveBeenCalled();
-    expect((await read("catalog/movie/archive_anime_seasons.json")).metas).toEqual([]);
+    expect((await read("catalog/movie/anime_years_movie.json")).metas).toEqual([]);
 });
 
 it("rejects missing or invalid seasonal sources and stale year-filter options", async () => {
-    const file = "catalog/movie/trending_anime_seasons/genre=FALL (Sep - Nov).json";
+    const file = "catalog/movie/anime_seasons_movie/genre=FALL (Oct - Dec).json";
     await fs.unlink(path.join(root, file));
     await expect(prepareCurrentYear(root, today)).rejects.toMatchObject({ code: "ENOENT" });
     await write(file, { metas: [{ id: "bad", type: "series", name: "Invalid" }] });
@@ -123,17 +123,17 @@ it("rejects missing or invalid seasonal sources and stale year-filter options", 
 });
 
 it("requires refreshed seasonal data at year rollover without changing existing files", async () => {
-    const oldYear = await fs.readFile(path.join(root, "catalog/series/archive_anime_seasons/genre=2026.json"));
+    const oldYear = await fs.readFile(path.join(root, "catalog/series/anime_years_series/genre=2026.json"));
     const writes = jest.spyOn(fs, "writeFile");
     await expect(prepareCurrentYear(root, new Date("2027-01-01T00:00:00Z"))).rejects.toThrow("Refresh AniList data");
     expect(writes).not.toHaveBeenCalled();
-    expect(await fs.readFile(path.join(root, "catalog/series/archive_anime_seasons/genre=2026.json"))).toEqual(oldYear);
+    expect(await fs.readFile(path.join(root, "catalog/series/anime_years_series/genre=2026.json"))).toEqual(oldYear);
 });
 
 it("accepts legitimate empty seasons and annual lists", async () => {
     for (const type of ["series", "movie"]) {
-        for (const season of seasons) await write(`catalog/${type}/trending_anime_seasons/genre=${season}.json`, { metas: [] });
-        for (const file of [`trending_anime_seasons.json`, `archive_anime_seasons.json`, `archive_anime_seasons/genre=2026.json`]) await write(`catalog/${type}/${file}`, { metas: [] });
+        for (const season of seasons) await write(`catalog/${type}/anime_seasons_${type}/genre=${season}.json`, { metas: [] });
+        for (const file of [`anime_seasons_${type}.json`, `anime_years_${type}.json`, `anime_years_${type}/genre=2026.json`]) await write(`catalog/${type}/${file}`, { metas: [] });
     }
     expect((await prepareCurrentYear(root, today)).counts).toEqual({ series: 0, movie: 0 });
 });

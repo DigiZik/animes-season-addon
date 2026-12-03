@@ -13,7 +13,7 @@ const item = (index: number, type = "series") => ({
     description: "Keep metadata", behaviorHints: { defaultVideoId: `tt${1000000 + index}` }
 });
 const catalog = (type: string, archive = false) => ({
-    type, id: archive ? "archive_anime_seasons" : "latest_anime_seasons",
+    type, id: archive ? `anime_years_${type}` : "latest_anime_seasons",
     name: archive ? "Anime Years" : "Anime Seasons",
     extra: [{ name: "genre", options: archive ? ["2025"] : ["FALL", "WINTER"], isRequired: archive }],
     extraSupported: ["genre"]
@@ -153,10 +153,10 @@ it("rejects invalid or missing source data before replacing the previous output"
     await fixture();
     await buildPages({ root });
     const before = await digest(path.join(root, ".pages"));
-    await write("catalog/series/archive_anime_seasons/genre=2025.json", { metas: [{ id: "tt1", type: "movie", name: "Wrong type" }] });
+    await write("catalog/series/anime_years_series/genre=2025.json", { metas: [{ id: "tt1", type: "movie", name: "Wrong type" }] });
     await expect(buildPages({ root })).rejects.toThrow("Invalid metadata");
     expect(await digest(path.join(root, ".pages"))).toBe(before);
-    await fs.unlink(path.join(root, "catalog/series/archive_anime_seasons/genre=2025.json"));
+    await fs.unlink(path.join(root, "catalog/series/anime_years_series/genre=2025.json"));
     await expect(buildPages({ root })).rejects.toThrow("Cannot read valid JSON");
     expect(await digest(path.join(root, ".pages"))).toBe(before);
 });
@@ -173,14 +173,14 @@ it("rejects invalid manifests, unsafe paths, and oversized sites", async () => {
 });
 
 it.each([20, 50, 100])("traverses the full 2025 archive in %i-item client windows", async clientSize => {
-    const sourcePath = path.resolve(__dirname, "../../catalog/series/archive_anime_seasons/genre=2025.json");
+    const sourcePath = path.resolve(__dirname, "../../catalog/series/anime_years_series/genre=2025.json");
     const data = JSON.parse(await fs.readFile(sourcePath, "utf8"));
     expect(data.metas.length).toBeGreaterThan(PAGE_SIZE);
     await fixture([]);
     const manifest = await json("manifest.json");
     manifest.catalogs = [catalog("series", true)];
     await write("manifest.json", manifest);
-    await write("catalog/series/archive_anime_seasons/genre=2025.json", data);
+    await write("catalog/series/anime_years_series/genre=2025.json", data);
     await buildPages({ root });
     const seen = new Set<string>();
     const expected = data.metas.filter((meta: any) => {
@@ -192,13 +192,13 @@ it.each([20, 50, 100])("traverses the full 2025 archive in %i-item client window
     expect(expected).toHaveLength(new Set(data.metas.map((meta: any) => meta.id)).size);
     const collected = [];
     for (let skip = 0; skip < expected.length; skip += clientSize) {
-        const page = await json(`.pages/paginated/catalog/series/archive_anime_seasons/skip=${skip}&genre=2025.json`);
+        const page = await json(`.pages/paginated/catalog/series/anime_years_series/skip=${skip}&genre=2025.json`);
         expect(page.metas).toEqual(expected.slice(skip, skip + PAGE_SIZE));
         collected.push(...page.metas.slice(0, clientSize));
     }
     expect(collected).toEqual(expected);
     const terminal = Math.ceil(expected.length / clientSize) * clientSize;
-    expect(await json(`.pages/paginated/catalog/series/archive_anime_seasons/skip=${terminal}&genre=2025.json`)).toEqual({ metas: [] });
+    expect(await json(`.pages/paginated/catalog/series/anime_years_series/skip=${terminal}&genre=2025.json`)).toEqual({ metas: [] });
 });
 
 it("serves first pages, both parameter orders, arbitrary offsets, and terminal JSON over HTTP", async () => {
@@ -206,13 +206,13 @@ it("serves first pages, both parameter orders, arbitrary offsets, and terminal J
     const manifest = await json("manifest.json");
     for (const entry of manifest.catalogs.filter((c: any) => c.id === "latest_anime_seasons")) {
         const base = path.join(root, "catalog", entry.type);
-        await fs.rename(path.join(base, "latest_anime_seasons.json"), path.join(base, "trending_anime_seasons.json"));
-        await fs.rename(path.join(base, "latest_anime_seasons"), path.join(base, "trending_anime_seasons"));
-        for (const [oldLabel, newLabel] of [["FALL", "FALL (Sep - Nov)"], ["WINTER", "WINTER (Dec - Feb)"]]) {
-            await fs.rename(path.join(base, "trending_anime_seasons", `genre=${oldLabel}.json`), path.join(base, "trending_anime_seasons", `genre=${newLabel}.json`));
+        await fs.rename(path.join(base, "latest_anime_seasons.json"), path.join(base, `anime_seasons_${entry.type}.json`));
+        await fs.rename(path.join(base, "latest_anime_seasons"), path.join(base, `anime_seasons_${entry.type}`));
+        for (const [oldLabel, newLabel] of [["FALL", "FALL (Oct - Dec)"], ["WINTER", "WINTER (Jan - Mar)"]]) {
+            await fs.rename(path.join(base, `anime_seasons_${entry.type}`, `genre=${oldLabel}.json`), path.join(base, `anime_seasons_${entry.type}`, `genre=${newLabel}.json`));
         }
-        entry.id = "trending_anime_seasons";
-        entry.extra[0].options = ["FALL (Sep - Nov)", "WINTER (Dec - Feb)"];
+        entry.id = `anime_seasons_${entry.type}`;
+        entry.extra[0].options = ["FALL (Oct - Dec)", "WINTER (Jan - Mar)"];
     }
     await write("manifest.json", manifest);
     const result = await buildPages({ root });
@@ -238,13 +238,13 @@ it("serves first pages, both parameter orders, arbitrary offsets, and terminal J
             return response.json() as Promise<any>;
         };
         expect((await fetchJson("paginated/manifest.json")).catalogs).toHaveLength(4);
-        expect((await fetchJson("paginated/catalog/series/trending_anime_seasons.json")).metas).toHaveLength(45);
-        const seasonal = "paginated/catalog/series/trending_anime_seasons/";
-        const label = encodeURIComponent("FALL (Sep - Nov)");
+        expect((await fetchJson("paginated/catalog/series/anime_seasons_series.json")).metas).toHaveLength(45);
+        const seasonal = "paginated/catalog/series/anime_seasons_series/";
+        const label = encodeURIComponent("FALL (Oct - Dec)");
         const filtered = await fetchJson(`${seasonal}genre=${label}&skip=20.json`);
         expect(filtered).toEqual(await fetchJson(`${seasonal}skip=20&genre=${label}.json`));
         expect(filtered.metas[0]).toEqual(item(20));
-        const route = "paginated/catalog/series/archive_anime_seasons/";
+        const route = "paginated/catalog/series/anime_years_series/";
         expect(await fetchJson(route + "skip=20&genre=2025.json")).toEqual(await fetchJson(route + "genre=2025&skip=20.json"));
         expect((await fetchJson(route + "skip=19&genre=2025.json")).metas[0]).toEqual(item(19));
         expect((await fetchJson(route + "skip=40&genre=2025.json")).metas).toHaveLength(5);

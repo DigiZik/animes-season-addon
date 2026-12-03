@@ -17,14 +17,14 @@ export function yearCatalogs(year: number, data: YearCatalogs, defaultSeason?: S
         for (const [index, season] of SEASONS.entries()) {
             const metas = uniqueMetas(seasons[index][type], type, `${year}/${season}/${type}`) as Meta[];
             if (defaultSeason !== undefined) {
-                sources.push({ file: `catalog/${type}/trending_anime_seasons/genre=${seasonLabel(season)}.json`, metas });
-                if (season === defaultSeason) sources.push({ file: `catalog/${type}/trending_anime_seasons.json`, metas });
+                sources.push({ file: `catalog/${type}/anime_seasons_${type}/genre=${seasonLabel(season)}.json`, metas });
+                if (season === defaultSeason) sources.push({ file: `catalog/${type}/anime_seasons_${type}.json`, metas });
             }
         }
         const metas = uniqueMetas(annual[type], type, `${year}/${type}`) as Meta[];
         counts[type] = metas.length;
-        sources.push({ file: `catalog/${type}/archive_anime_seasons/genre=${year}.json`, metas });
-        if (defaultSeason !== undefined) sources.push({ file: `catalog/${type}/archive_anime_seasons.json`, metas });
+        sources.push({ file: `catalog/${type}/anime_years_${type}/genre=${year}.json`, metas });
+        if (defaultSeason !== undefined) sources.push({ file: `catalog/${type}/anime_years_${type}.json`, metas });
     }
     return { sources, counts };
 }
@@ -40,11 +40,11 @@ export async function prepareCurrentYear(root = process.cwd(), today = new Date(
     const years = Array.from({ length: year - 2000 }, (_, index) => String(year - index));
     let defaultSeason: Season | undefined;
     for (const type of ["series", "movie"]) {
-        const catalog = manifest.catalogs?.find((entry: any) => entry.type === type && entry.id === "archive_anime_seasons");
+        const catalog = manifest.catalogs?.find((entry: any) => entry.type === type && entry.id === `anime_years_${type}`);
         const genre = catalog?.extra?.find((extra: any) => extra.name === "genre");
         assert(genre && !genre.isRequired, `Missing optional Anime Years filter for ${type}. Refresh AniList data before publishing.`);
         assert.deepStrictEqual(genre.options, years, `Stale Anime Years options for ${type}. Refresh AniList data before publishing.`);
-        const seasonal = manifest.catalogs.find((entry: any) => entry.type === type && entry.id === "trending_anime_seasons");
+        const seasonal = manifest.catalogs.find((entry: any) => entry.type === type && entry.id === `anime_seasons_${type}`);
         const first = seasonFromLabel(seasonal?.extra?.find((extra: any) => extra.name === "genre")?.options?.[0]);
         assert(SEASONS.includes(first) && (defaultSeason === undefined || defaultSeason === first), "Invalid or inconsistent default season.");
         defaultSeason = first;
@@ -60,22 +60,22 @@ export async function prepareCurrentYear(root = process.cwd(), today = new Date(
         };
         const cards = new Map<string, Meta[]>();
         for (const season of SEASONS) {
-            const metas = await readMetas(`catalog/${type}/trending_anime_seasons/genre=${seasonLabel(season)}.json`);
+            const metas = await readMetas(`catalog/${type}/anime_seasons_${type}/genre=${seasonLabel(season)}.json`);
             for (const meta of metas) {
                 const matches = cards.get(meta.id);
                 if (matches) matches.push(meta);
                 else cards.set(meta.id, [meta]);
             }
-            if (season === defaultSeason) assert.deepStrictEqual(await readMetas(`catalog/${type}/trending_anime_seasons.json`), metas, "Stale catalog: default season");
+            if (season === defaultSeason) assert.deepStrictEqual(await readMetas(`catalog/${type}/anime_seasons_${type}.json`), metas, "Stale catalog: default season");
         }
-        const annual = await readMetas(`catalog/${type}/archive_anime_seasons/genre=${year}.json`);
+        const annual = await readMetas(`catalog/${type}/anime_years_${type}/genre=${year}.json`);
         assert.deepStrictEqual(annual.map(meta => meta.id).sort(), [...cards.keys()].sort(), "Stale catalog: annual membership");
         // Native cards must agree. Mapping can collapse multiple source titles:
         // popularity and trending may then retain different cards for one ID.
         for (const meta of annual) if (meta.id.startsWith("anilist:")) {
             assert(cards.get(meta.id)!.some(card => isDeepStrictEqual(card, meta)), `Stale catalog: annual card ${meta.id}`);
         }
-        assert.deepStrictEqual(await readMetas(`catalog/${type}/archive_anime_seasons.json`), annual, "Stale catalog: default year");
+        assert.deepStrictEqual(await readMetas(`catalog/${type}/anime_years_${type}.json`), annual, "Stale catalog: default year");
         counts[type] = annual.length;
     }
     return { year, counts };

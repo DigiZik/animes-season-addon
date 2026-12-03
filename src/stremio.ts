@@ -125,11 +125,11 @@ export class Manifest implements AbstractManifest {
         this.years = Manifest.dateToYears(today);
         this.seasons = Manifest.dateToSeasons(today);
         for (const catalog of this.catalogs) {
-            if (catalog.id == "archive_anime_seasons") {
+            if (catalog.id === `anime_years_${catalog.type}`) {
                 catalog.extra[0].options = this.years;
                 catalog.extra[0].isRequired = false;
             }
-            else if (catalog.id == "trending_anime_seasons") {
+            else if (catalog.id === `anime_seasons_${catalog.type}`) {
                 catalog.extra[0].options = this.seasons.map(seasonLabel);
             }
         }
@@ -183,8 +183,8 @@ export class Manifest implements AbstractManifest {
         }
         else {
             this.catalogs = catalogs;
-            this.seasons = catalogs.find(catalog => catalog.id == "trending_anime_seasons")?.extra[0].options.map(seasonFromLabel) as Season[];
-            this.years = catalogs.find(catalog => catalog.id == "archive_anime_seasons")?.extra[0].options as string[];
+            this.seasons = catalogs.find(catalog => catalog.id === `anime_seasons_${catalog.type}`)?.extra[0].options.map(seasonFromLabel) as Season[];
+            this.years = catalogs.find(catalog => catalog.id === `anime_years_${catalog.type}`)?.extra[0].options as string[];
         }
     }
     static fromObject(pathFile: string, obj: AbstractManifest) : Manifest {
@@ -242,8 +242,8 @@ export class Manifest implements AbstractManifest {
     private addCatalog(contentType: TitleType, catalogType: CatalogType) {
         this.catalogs.push({
             type: contentType,
-            id: catalogType == CatalogType.LATEST ? "trending_anime_seasons" : "archive_anime_seasons",
-            name: (catalogType == CatalogType.LATEST ? "Anime Seasons" : "Anime Years") + (contentType === "movie" ? " (Movie)" : ""),
+            id: `anime_${catalogType == CatalogType.LATEST ? "seasons" : "years"}_${contentType}`,
+            name: (catalogType == CatalogType.LATEST ? "Anime Seasons" : "Anime Years") + (contentType === "movie" ? " (Movie)" : " (Series)"),
             extra: [{ 
                 name: "genre", 
                 options: catalogType == CatalogType.LATEST ? this.seasons.map(seasonLabel) : this.years,

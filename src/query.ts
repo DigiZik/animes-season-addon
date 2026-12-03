@@ -1,13 +1,13 @@
 import type { TitleType } from "./native-meta";
 
 export enum Season {
-    WINTER = "WINTER", // December to February
-    SPRING = "SPRING", // March to May
-    SUMMER = "SUMMER", // June to August
-    FALL = "FALL" // September to November
+    WINTER = "WINTER", // January to March
+    SPRING = "SPRING", // April to June
+    SUMMER = "SUMMER", // July to September
+    FALL = "FALL" // October to December
 }
 
-const SEASON_LABELS: Record<Season, string> = { WINTER: "WINTER (Dec - Feb)", SPRING: "SPRING (Mar - May)", SUMMER: "SUMMER (Jun - Aug)", FALL: "FALL (Sep - Nov)" };
+const SEASON_LABELS: Record<Season, string> = { WINTER: "WINTER (Jan - Mar)", SPRING: "SPRING (Apr - Jun)", SUMMER: "SUMMER (Jul - Sep)", FALL: "FALL (Oct - Dec)" };
 export const seasonLabel = (season: Season): string => SEASON_LABELS[season];
 export function seasonFromLabel(label: string): Season {
     const season = (Object.keys(SEASON_LABELS) as Season[]).find(key => SEASON_LABELS[key] === label);
@@ -23,10 +23,10 @@ export const SEASONS = [Season.WINTER, Season.SPRING, Season.SUMMER, Season.FALL
  */
 export function monthToSeason(month: number): Season {
     if (!Number.isInteger(month)) throw new Error("Month must be between 0 and 11");
-    if (month === 11 || month >= 0 && month <= 1) return Season.WINTER;
-    if (month >= 2 && month <= 4) return Season.SPRING;
-    if (month >= 5 && month <= 7) return Season.SUMMER;
-    if (month >= 8 && month <= 10) return Season.FALL;
+    if (month >= 0 && month <= 2) return Season.WINTER;
+    if (month >= 3 && month <= 5) return Season.SPRING;
+    if (month >= 6 && month <= 8) return Season.SUMMER;
+    if (month >= 9 && month <= 11) return Season.FALL;
     throw new Error("Month must be between 0 and 11");
 }
 
