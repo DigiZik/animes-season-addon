@@ -22,7 +22,7 @@ type Manifest = {
     [key: string]: unknown;
 };
 type Source = { catalog: Catalog; genre?: string; serialized: string[]; prefixBytes: number[] };
-export type BuildOptions = { root?: string; maxBytes?: number; catalogs?: Map<string, { metas: Meta[] }>; publishedManifest?: Manifest };
+export type BuildOptions = { root?: string; maxBytes?: number; catalogs?: Map<string, { metas: Meta[] }>; publishedManifest?: Manifest; discoverYears?: boolean };
 export type BuildResult = { outputDir: string; pageSize: number; catalogs: number; variants: number; files: number; bytes: number };
 
 function segment(value: unknown, label: string): asserts value is string {
@@ -87,7 +87,7 @@ async function readJson(file: string): Promise<any> {
     }
 }
 
-async function readSources(root: string, manifest: Manifest, catalogs?: Map<string, { metas: Meta[] }>): Promise<Source[]> {
+async function readSources(root: string, manifest: Manifest, catalogs?: Map<string, { metas: Meta[] }>, discoverYears = false): Promise<Source[]> {
     const sources: Source[] = [];
     for (const catalog of manifest.catalogs) {
         const genre = catalog.extra?.find(extra => extra.name === "genre");
@@ -97,7 +97,12 @@ async function readSources(root: string, manifest: Manifest, catalogs?: Map<stri
             const relativePath = path.join("catalog", catalog.type,
                 option === undefined ? `${catalog.id}.json` : path.join(catalog.id, `genre=${option}.json`));
             const data = catalogs ? catalogs.get(relativePath.replace(/\\/g, "/")) : await readJson(path.join(root, relativePath));
-            const serialized = uniqueMetas(data?.metas, catalog.type, relativePath).map(meta => JSON.stringify(meta));
+            const metas = uniqueMetas(data?.metas, catalog.type, relativePath);
+            // AIOmetadata infers options from the unfiltered first page when its
+            // imported manifest has no explicit options. Never add a dummy title.
+            const serialized = metas.map((meta, index) => JSON.stringify(
+                discoverYears && option === undefined && index === 0 && catalog.id === `anime_years_${catalog.type}`
+                    ? { ...meta, genres: genre!.options } : meta));
             const prefixBytes = [0];
             for (const meta of serialized) prefixBytes.push(prefixBytes[prefixBytes.length - 1] + Buffer.byteLength(meta));
             sources.push({ catalog, genre: option, serialized, prefixBytes });
@@ -152,13 +157,16 @@ export async function buildPages(options: BuildOptions = {}): Promise<BuildResul
     if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0) throw new Error("Invalid Pages size limit.");
     const manifest = options.publishedManifest || await readJson(path.join(root, "manifest.json"));
     validateManifest(manifest);
-    const sources = await readSources(root, manifest, options.catalogs);
+    const sources = await readSources(root, manifest, options.catalogs, options.discoverYears);
     const paginated = JSON.parse(JSON.stringify(manifest)) as Manifest;
     paginated.id = PAGINATED_ID;
     paginated.version = options.publishedManifest?.version || "1.4.1";
     paginated.name = `${manifest.name} (Paginated)`;
     for (const catalog of paginated.catalogs) {
         catalog.extra = [...(catalog.extra || []).filter(extra => extra.name !== "skip"), { name: "skip", isRequired: false }];
+        if (options.discoverYears && catalog.id === `anime_years_${catalog.type}`) {
+            delete catalog.extra.find(extra => extra.name === "genre")!.options;
+        }
         catalog.extraSupported = [...new Set([...(catalog.extraSupported || []), ...catalog.extra.map(extra => extra.name)])];
     }
     const manifestBody = JSON.stringify(paginated, null, 2) + "\n";

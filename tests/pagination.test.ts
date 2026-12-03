@@ -253,3 +253,46 @@ it("serves first pages, both parameter orders, arbitrary offsets, and terminal J
         await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
     }
 });
+
+it("discovers only available years while keeping every static offset and explicit source manifest", async () => {
+    await fixture([item(0), item(1)]);
+    const manifest = await json("manifest.json");
+    const years = ["2026", "2025", "2001"];
+    for (const entry of manifest.catalogs.filter((c: any) => c.id.startsWith("anime_years_"))) {
+        entry.extra[0] = { name: "genre", options: years, isRequired: false };
+        const data = { metas: [item(0, entry.type), item(1, entry.type)] };
+        await write(`catalog/${entry.type}/${entry.id}.json`, data);
+        for (const year of years) await write(`catalog/${entry.type}/${entry.id}/genre=${year}.json`, data);
+    }
+    await write("manifest.json", manifest);
+    const first = await buildPages({ root, discoverYears: true });
+    expect(await json(".pages/manifest.json")).toEqual(manifest);
+    for (const type of ["movie", "series"]) {
+        const id = `anime_years_${type}`;
+        const published = (await json(".pages/paginated/manifest.json")).catalogs.find((c: any) => c.id === id);
+        expect(published.extra.find((e: any) => e.name === "genre")).toEqual({ name: "genre", isRequired: false });
+        const base = `.pages/paginated/catalog/${type}/${id}`;
+        const page = await json(base + ".json");
+        expect(page.metas[0].genres).toEqual(years);
+        expect(page.metas[1].genres).toBeUndefined();
+        expect(await json(base + "/skip=0.json")).toEqual(page);
+        expect((await json(base + "/skip=1.json")).metas).toEqual([item(1, type)]);
+        for (const year of years) {
+            expect((await json(base + `/genre=${year}.json`)).metas).toEqual([item(0, type), item(1, type)]);
+            expect(await json(base + `/skip=1&genre=${year}.json`)).toEqual(await json(base + `/genre=${year}&skip=1.json`));
+        }
+    }
+    // A rollover updates discovery data at the same URL; no new saved option is needed.
+    for (const entry of manifest.catalogs.filter((c: any) => c.id.startsWith("anime_years_"))) {
+        entry.extra[0].options = ["2027", ...years];
+        await write(`catalog/${entry.type}/${entry.id}/genre=2027.json`, { metas: [] });
+    }
+    await write("manifest.json", manifest);
+    await write("catalog/movie/anime_years_movie.json", { metas: [] });
+    const next = await buildPages({ root, discoverYears: true });
+    expect((await json(".pages/paginated/catalog/series/anime_years_series.json")).metas[0].genres).toEqual(["2027", ...years]);
+    expect(await json(".pages/paginated/catalog/movie/anime_years_movie.json")).toEqual({ metas: [] });
+    expect((await json(".pages/paginated/catalog/series/anime_years_series/genre=2027.json")).metas).toEqual([]);
+    expect(next.bytes).toBeGreaterThan(0);
+    expect(first.files).toBeGreaterThan(0);
+});

@@ -11,7 +11,7 @@ export async function buildAllPages(root = process.cwd(), rows?: unknown) {
     const manifest = JSON.parse(await fs.readFile(path.join(root, "manifest.json"), "utf8"));
     manifest.idPrefixes = ["kitsu", "tt"];
     manifest.version = "1.5.0";
-    const result = await buildPages({ root, catalogs: converted, publishedManifest: manifest });
+    const result = await buildPages({ root, catalogs: converted, publishedManifest: manifest, discoverYears: true });
     console.log(`Catalog mapping: ${JSON.stringify(report)}`);
     return { ...result, mapping: report };
 }

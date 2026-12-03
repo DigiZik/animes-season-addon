@@ -28,7 +28,10 @@ export async function verifyPages(root = process.cwd(), options: { output?: stri
         assert.equal(published.id, catalog.id);
         assert(published.extraSupported.includes("skip"));
         const genre = catalog.extra?.find((extra: any) => extra.name === "genre");
-        assert.deepStrictEqual(published.extra.find((extra: any) => extra.name === "genre"), genre);
+        const discovery = options.mixed && catalog.id === `anime_years_${catalog.type}`;
+        const expectedGenre = { ...genre };
+        if (discovery) delete expectedGenre.options;
+        assert.deepStrictEqual(published.extra.find((extra: any) => extra.name === "genre"), discovery ? expectedGenre : genre);
         const genres = [...(genre?.isRequired ? [] : [undefined]), ...(genre?.options || [])];
         for (const option of genres) {
             const base = `catalog/${catalog.type}/${catalog.id}`;
@@ -38,13 +41,15 @@ export async function verifyPages(root = process.cwd(), options: { output?: stri
             const source = JSON.parse(sourceBytes.toString("utf8")).metas;
             if (options.mixed) for (const meta of source) validateMeta(meta, catalog.type, "mixed");
             const seen = new Set<string>();
-            const expected = source.filter((meta: any) => {
+            let expected = source.filter((meta: any) => {
                 const key = `${meta.type}:${meta.id}`;
                 if (seen.has(key)) return false;
                 seen.add(key);
                 return true;
             });
             if (options.mixed) assert.equal(expected.length, source.length, `Duplicate published IDs: ${relative}`);
+            if (discovery && option === undefined) expected = expected.map((meta: any, index: number) =>
+                index === 0 ? { ...meta, genres: genre.options } : meta);
             assert.deepStrictEqual((await read(`paginated/${relative}`)).metas, expected.slice(0, pageSize));
             const collected = [];
             const last = expected.length + pageSize - 1;

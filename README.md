@@ -46,6 +46,14 @@ Refreshes fetch every AniList page once per year with adult titles excluded, the
 
 The default-season calendar uses UTC dates: January–March for Winter, April–June for Spring, July–September for Summer, and October–December for Fall. December stays in Fall; January selects Winter of the new year. Season options always appear in Winter, Spring, Summer, Fall order.
 
+### Automatic year options in AIOmetadata
+
+The paginated manifest leaves Anime Years options open. AIOmetadata discovers years from a small `genres` field on the first title of the unfiltered year catalog. All years from 2001 through the refreshed year have static pages. Seasons keep explicit options.
+
+Existing imports must be removed and re-imported once to discard saved year options. Later years can appear without another import after AIOmetadata refreshes its discovery cache (up to seven days, plus client caching). Inferred years appear oldest first. An empty current-year list temporarily has no discoverable options. Some clients may show these year labels as the first title's genres; clients requiring explicit manifest options may not show a year selector.
+
+Readable source catalogs remain unchanged. The readable root manifest keeps explicit options; automatic discovery applies to the paginated manifest.
+
 ## Updates
 
 The daily refresh at **12:30 PM UTC** fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
