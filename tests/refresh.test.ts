@@ -3,6 +3,7 @@ import os from "os";
 import path from "path";
 import { refreshCatalogs } from "../src/index";
 import { Season } from "../src/query";
+import { prepareCurrentYear } from "../src/current-year";
 import { YearCatalogs } from "../src/stremio";
 
 let root: string;
@@ -112,12 +113,28 @@ it.each([
     });
     const now = new Date(date);
     await refreshCatalogs(root, now, false, fetch);
+    await expect(prepareCurrentYear(root, now)).resolves.toMatchObject({ year: now.getUTCFullYear() });
     const manifest = await read("manifest.json");
     for (const type of ["movie", "series"]) {
         const catalog = manifest.catalogs.find((c: any) => c.type === type && c.id === `anime_seasons_${type}`);
-        expect(catalog.extra[0].options[0]).toBe(label);
+        expect(catalog.extra[0].options).toEqual(["WINTER (Jan - Mar)", "SPRING (Apr - Jun)", "SUMMER (Jul - Sep)", "FALL (Oct - Dec)"]);
         const defaults = await read(`catalog/${type}/anime_seasons_${type}.json`);
         expect(defaults).toEqual(await read(`catalog/${type}/anime_seasons_${type}/genre=${label}.json`));
         expect(defaults.metas[0].id).toBe(`anilist:${now.getUTCFullYear() * 10 + index}`);
     }
+});
+
+it("updates the refresh date at a season boundary even when every season has identical cards", async () => {
+    const fetch = fakeYearFetch();
+    await refreshCatalogs(root, new Date("2026-03-31T12:30:00Z"), false, fetch);
+    const before = await read("manifest.json");
+    const now = new Date("2026-04-01T12:30:00Z");
+    await refreshCatalogs(root, now, false, fetch);
+    const after = await read("manifest.json");
+    expect(after.lastUpdatedAt).toBe(now.toISOString());
+    expect(after.version).not.toBe(before.version);
+    expect(after.catalogs.map((c: any) => c.extra[0].options)).toEqual(before.catalogs.map((c: any) => c.extra[0].options));
+    const writes = jest.spyOn(fs, "writeFile");
+    await refreshCatalogs(root, new Date("2026-04-02T12:30:00Z"), false, fetch);
+    expect(writes).not.toHaveBeenCalled();
 });

@@ -1,6 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { Season, createSortedSeasonList, monthToSeason, query, SEASONS, seasonLabel, seasonFromLabel } from "./query";
+import { Season, query, SEASONS, seasonLabel, seasonFromLabel } from "./query";
 import { Anilist } from "./request";
 import { fallbackMeta, Meta, TitleType, validateMeta } from "./native-meta";
 export type { Meta } from "./native-meta";
@@ -123,7 +123,7 @@ export class Manifest implements AbstractManifest {
         let [major, minor, patch] = this.version.split(".");
         this.version = `${major}.${Number.parseInt(minor)+1}.${patch}`;
         this.years = Manifest.dateToYears(today);
-        this.seasons = Manifest.dateToSeasons(today);
+        this.seasons = [...SEASONS];
         for (const catalog of this.catalogs) {
             if (catalog.id === `anime_years_${catalog.type}`) {
                 catalog.extra[0].options = this.years;
@@ -174,7 +174,7 @@ export class Manifest implements AbstractManifest {
     ){
         if (catalogs.length == 0) {
             this.catalogs = [];
-            this.seasons = Manifest.dateToSeasons(lastUpdatedAt);
+            this.seasons = [...SEASONS];
             this.years = Manifest.dateToYears(lastUpdatedAt);
             this.addCatalog("series", CatalogType.LATEST);
             this.addCatalog("movie", CatalogType.LATEST);
@@ -233,11 +233,6 @@ export class Manifest implements AbstractManifest {
             years.push(y.toString());
         }
         return years
-    }
-    private static dateToSeasons(today: Date) : Season[] {
-        const currentMonth = today.getUTCMonth();
-        const currentSeason = monthToSeason(currentMonth);
-        return createSortedSeasonList(currentSeason);
     }
     private addCatalog(contentType: TitleType, catalogType: CatalogType) {
         this.catalogs.push({

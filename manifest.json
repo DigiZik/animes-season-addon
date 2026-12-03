@@ -20,10 +20,10 @@
         {
           "name": "genre",
           "options": [
-            "FALL (Oct - Dec)",
             "WINTER (Jan - Mar)",
             "SPRING (Apr - Jun)",
-            "SUMMER (Jul - Sep)"
+            "SUMMER (Jul - Sep)",
+            "FALL (Oct - Dec)"
           ],
           "isRequired": false
         }
@@ -40,10 +40,10 @@
         {
           "name": "genre",
           "options": [
-            "FALL (Oct - Dec)",
             "WINTER (Jan - Mar)",
             "SPRING (Apr - Jun)",
-            "SUMMER (Jul - Sep)"
+            "SUMMER (Jul - Sep)",
+            "FALL (Oct - Dec)"
           ],
           "isRequired": false
         }

@@ -44,7 +44,7 @@ AniList supplies season membership. Anime Seasons uses trending order; Anime Yea
 
 Refreshes fetch every AniList page once per year with adult titles excluded, then split movies, series and seasons locally. Entries without season membership are excluded. AniList may classify ecchi as non-adult. Client pagination does not call AniList. Anime Seasons offers seasons for the current year only.
 
-The default-season calendar uses UTC dates: January–March for Winter, April–June for Spring, July–September for Summer, and October–December for Fall. December stays in Fall; January selects Winter of the new year.
+The default-season calendar uses UTC dates: January–March for Winter, April–June for Spring, July–September for Summer, and October–December for Fall. December stays in Fall; January selects Winter of the new year. Season options always appear in Winter, Spring, Summer, Fall order.
 
 ## Updates
 

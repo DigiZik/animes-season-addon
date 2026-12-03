@@ -3,7 +3,7 @@ import path from "path";
 import assert from "assert";
 import { isDeepStrictEqual } from "util";
 import { uniqueMetas } from "./pagination";
-import { SEASONS, Season, seasonLabel, seasonFromLabel } from "./query";
+import { SEASONS, Season, seasonLabel, monthToSeason } from "./query";
 import type { YearCatalogs } from "./stremio";
 import type { Meta } from "./native-meta";
 
@@ -38,16 +38,14 @@ export async function prepareCurrentYear(root = process.cwd(), today = new Date(
         throw new Error(`Seasonal data is not marked as ${year}. Run the workflow with Refresh AniList data enabled before publishing the new year.`);
     }
     const years = Array.from({ length: year - 2000 }, (_, index) => String(year - index));
-    let defaultSeason: Season | undefined;
+    const defaultSeason = monthToSeason(new Date(manifest.lastUpdatedAt).getUTCMonth());
     for (const type of ["series", "movie"]) {
         const catalog = manifest.catalogs?.find((entry: any) => entry.type === type && entry.id === `anime_years_${type}`);
         const genre = catalog?.extra?.find((extra: any) => extra.name === "genre");
         assert(genre && !genre.isRequired, `Missing optional Anime Years filter for ${type}. Refresh AniList data before publishing.`);
         assert.deepStrictEqual(genre.options, years, `Stale Anime Years options for ${type}. Refresh AniList data before publishing.`);
         const seasonal = manifest.catalogs.find((entry: any) => entry.type === type && entry.id === `anime_seasons_${type}`);
-        const first = seasonFromLabel(seasonal?.extra?.find((extra: any) => extra.name === "genre")?.options?.[0]);
-        assert(SEASONS.includes(first) && (defaultSeason === undefined || defaultSeason === first), "Invalid or inconsistent default season.");
-        defaultSeason = first;
+        assert.deepStrictEqual(seasonal?.extra?.find((extra: any) => extra.name === "genre")?.options, SEASONS.map(seasonLabel), "Invalid season option order.");
     }
     // Ranking scores stay in memory during refresh. Publishing validates exact
     // defaults, unique IDs and annual membership without another API request.

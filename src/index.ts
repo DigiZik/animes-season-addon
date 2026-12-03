@@ -28,7 +28,7 @@ export async function refreshCatalogs(root = process.cwd(), today = new Date(), 
         try { previous = await fs.readFile(file, "utf8"); } catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
         if (body !== previous) { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(file, body); changed = true; }
     }
-    if (changed || yearNow !== manifest.getLastUpdate().getUTCFullYear() || manifest.getSeasons()[0] !== monthToSeason(today.getUTCMonth())) await manifest.update(today);
+    if (changed || yearNow !== manifest.getLastUpdate().getUTCFullYear() || monthToSeason(manifest.getLastUpdate().getUTCMonth()) !== monthToSeason(today.getUTCMonth())) await manifest.update(today);
     console.log(`Refresh complete: ${fetched} years fetched (movies and series together).`);
     return { fetched, firstYear, yearNow };
 }
