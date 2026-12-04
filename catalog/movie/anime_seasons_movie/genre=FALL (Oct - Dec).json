@@ -1,13 +1,6 @@
 {
   "metas": [
     {
-      "id": "anilist:199340",
-      "type": "movie",
-      "name": "Rascal Does Not Dream of a Dear Friend",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199340-YQlmzvmcJzyt.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:200929",
       "type": "movie",
       "name": "The Apothecary Diaries: The Late Lady’s Treasure",
@@ -22,31 +15,24 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:207327",
-      "type": "movie",
-      "name": "To You in the Beyond",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207327-OSrMbh8DrGE4.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:197543",
-      "type": "movie",
-      "name": "BanG Dream! Ave Mujica: prima aurora",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197543-UhIhht4Gku8z.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:206163",
-      "type": "movie",
-      "name": "Soukou Kihei Votoms: Haiiro no Hexe",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206163-mX4zuFtmeDFE.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:143103",
       "type": "movie",
       "name": "Witch on the Holy Night",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143103-hTYstc586JAL.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:199340",
+      "type": "movie",
+      "name": "Rascal Does Not Dream of a Dear Friend",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199340-YQlmzvmcJzyt.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:212539",
+      "type": "movie",
+      "name": "Takopii no Genzai: Arigatou, Mata Ashita",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212539-uiod38Ml39AZ.png",
       "releaseInfo": "2026"
     },
     {
@@ -57,10 +43,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:212539",
+      "id": "anilist:207327",
       "type": "movie",
-      "name": "Takopii no Genzai: Arigatou, Mata Ashita",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212539-uiod38Ml39AZ.png",
+      "name": "To You in the Beyond",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207327-OSrMbh8DrGE4.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -75,6 +61,20 @@
       "type": "movie",
       "name": "Girls und Panzer: Saishuushou 5",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b202390-XrdgWaUKxDUg.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:197543",
+      "type": "movie",
+      "name": "BanG Dream! Ave Mujica: prima aurora",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197543-UhIhht4Gku8z.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:206163",
+      "type": "movie",
+      "name": "Soukou Kihei Votoms: Haiiro no Hexe",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206163-mX4zuFtmeDFE.jpg",
       "releaseInfo": "2026"
     },
     {
