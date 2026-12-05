@@ -1,38 +1,10 @@
 {
   "metas": [
     {
-      "id": "anilist:190327",
-      "type": "series",
-      "name": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190327-riJNCFL7w9y4.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:184951",
-      "type": "series",
-      "name": "You and I Are Polar Opposites",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184951-s8Lg2muPBhdX.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:167152",
-      "type": "series",
-      "name": "Sentenced to Be a Hero",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx167152-O1pm6DWwifBD.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:182255",
       "type": "series",
       "name": "Frieren: Beyond Journey’s End Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:177385",
-      "type": "series",
-      "name": "Journal with Witch",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177385-TBpvkGdF28R7.png",
       "releaseInfo": "2026"
     },
     {
@@ -43,17 +15,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:185262",
+      "id": "anilist:184951",
       "type": "series",
-      "name": "HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185262-95wbx3Y9hCwm.jpg",
+      "name": "You and I Are Polar Opposites",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184951-s8Lg2muPBhdX.jpg",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:178005",
+      "id": "anilist:190327",
       "type": "series",
-      "name": "Tamon's B-Side",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178005-pCEReATswrup.jpg",
+      "name": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190327-riJNCFL7w9y4.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -61,132 +33,6 @@
       "type": "series",
       "name": "Hell’s Paradise Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166613-uHB8q3D4qbon.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:182587",
-      "type": "series",
-      "name": "OSHI NO KO Season 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182587-fsU8LOjmd7oj.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:201903",
-      "type": "series",
-      "name": "Cosmic Princess Kaguya!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx201903-v43gxQKw8Tc8.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:187942",
-      "type": "series",
-      "name": "Tune In to the Midnight Heart",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187942-c2cZvunJGfiE.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:192507",
-      "type": "series",
-      "name": "In the Clear Moonlit Dusk",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192507-SCmImUlUnpAD.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:202955",
-      "type": "series",
-      "name": "Love Through A Prism",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202955-9ESiLpN9AynZ.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:195518",
-      "type": "series",
-      "name": "The Villainess Is Adored by the Prince of the Neighbor Kingdom",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195518-XXcYHi6tXM6v.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:177580",
-      "type": "series",
-      "name": "Hana-Kimi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177580-ujQw6Ws3oVCi.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:166617",
-      "type": "series",
-      "name": "Fate/strange Fake",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166617-34fpC9y47tTx.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:185039",
-      "type": "series",
-      "name": "The Invisible Man and His Soon-to-Be Wife",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185039-rVofxrbEyaL9.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:202957",
-      "type": "series",
-      "name": "Star Detective Precure!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202957-fxZGgJTvwXzP.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:179062",
-      "type": "series",
-      "name": "Fire Force Season 3 Part 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179062-pbzYE1miZq61.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:185993",
-      "type": "series",
-      "name": "Noble Reincarnation: Born Blessed, So I'll Obtain Ultimate Power",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185993-BecPUaWfZJgR.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:191205",
-      "type": "series",
-      "name": "Easygoing Territory Defense by the Optimistic Lord",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191205-ALhucRyrwOW1.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:186333",
-      "type": "series",
-      "name": "Kunon the Sorcerer Can See",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186333-32qDHxLkndpg.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:187941",
-      "type": "series",
-      "name": "Reincarnated as a Dragon Hatchling",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187941-ykmc8WRedPpw.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:183661",
-      "type": "series",
-      "name": "Isekai Office Worker: The Other World's Books Depend on the Bean Counter",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183661-3muPFi4LtHmK.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:181443",
-      "type": "series",
-      "name": "DARK MOON: THE BLOOD ALTAR",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181443-Df41Nlf7xjgI.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:198706",
-      "type": "series",
-      "name": "The Great Ruler 2nd Season",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198706-H4PFRULtM4VH.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -204,6 +50,104 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:167152",
+      "type": "series",
+      "name": "Sentenced to Be a Hero",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx167152-O1pm6DWwifBD.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:194742",
+      "type": "series",
+      "name": "The Demon King's Daughter is Too Kind!!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194742-Cw08T4vIfD3y.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:179062",
+      "type": "series",
+      "name": "Fire Force Season 3 Part 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179062-pbzYE1miZq61.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:166617",
+      "type": "series",
+      "name": "Fate/strange Fake",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166617-34fpC9y47tTx.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:187942",
+      "type": "series",
+      "name": "Tune In to the Midnight Heart",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187942-c2cZvunJGfiE.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:195515",
+      "type": "series",
+      "name": "There was a Cute Girl in the Hero’s Party, so I Tried Confessing to Her",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195515-p1nD71Hmr4ly.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:201903",
+      "type": "series",
+      "name": "Cosmic Princess Kaguya!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx201903-v43gxQKw8Tc8.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:185262",
+      "type": "series",
+      "name": "HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185262-95wbx3Y9hCwm.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:185514",
+      "type": "series",
+      "name": "Champignon Witch",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185514-mfJqhtz22l1Z.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:185857",
+      "type": "series",
+      "name": "The Daily Life of the Immortal King Season 5",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185857-n92z26zypwGh.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:182587",
+      "type": "series",
+      "name": "OSHI NO KO Season 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182587-fsU8LOjmd7oj.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:180746",
+      "type": "series",
+      "name": "SHIBOYUGI: Playing Death Games to Put Food on the Table",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180746-eqDiHbzoHMFh.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:192507",
+      "type": "series",
+      "name": "In the Clear Moonlit Dusk",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192507-SCmImUlUnpAD.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:202955",
+      "type": "series",
+      "name": "Love Through A Prism",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202955-9ESiLpN9AynZ.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:163144",
       "type": "series",
       "name": "TRIGUN STARGAZE",
@@ -211,10 +155,45 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:170110",
+      "id": "anilist:192261",
       "type": "series",
-      "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too (Special) - The Legendary Dragon—Awakens",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170110-MzWm7RaFxAnu.png",
+      "name": "An Adventurer’s Daily Grind at Age 29",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192261-oaqwOjlr64ki.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:181443",
+      "type": "series",
+      "name": "DARK MOON: THE BLOOD ALTAR",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181443-Df41Nlf7xjgI.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:202957",
+      "type": "series",
+      "name": "Star Detective Precure!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202957-fxZGgJTvwXzP.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:178005",
+      "type": "series",
+      "name": "Tamon's B-Side",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178005-pCEReATswrup.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:185993",
+      "type": "series",
+      "name": "Noble Reincarnation: Born Blessed, So I'll Obtain Ultimate Power",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185993-BecPUaWfZJgR.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:195322",
+      "type": "series",
+      "name": "My Hero Academia: Vigilantes Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195322-hqBf19mBtM5K.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -225,10 +204,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:187901",
+      "id": "anilist:177679",
       "type": "series",
-      "name": "Dead Account",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187901-T91HmZAaNwOF.jpg",
+      "name": "The Darwin Incident",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177679-BgsgE0fQk3qN.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:183661",
+      "type": "series",
+      "name": "Isekai Office Worker: The Other World's Books Depend on the Bean Counter",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183661-3muPFi4LtHmK.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -239,10 +225,164 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:187267",
+      "type": "series",
+      "name": "BEASTARS Final Season Part 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187267-clvlTabOPdPo.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:177580",
+      "type": "series",
+      "name": "Hana-Kimi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177580-ujQw6Ws3oVCi.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:137662",
+      "type": "series",
+      "name": "Release that Witch",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137662-iZigHTc71wi7.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:204270",
+      "type": "series",
+      "name": "Evangelion 30th Anniversary Special Screening",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204270-6uMH5dFbyQPw.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:205905",
+      "type": "series",
+      "name": "Beyond Time's Gaze",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205905-lbDVh7foIfjt.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:204656",
+      "type": "series",
+      "name": "mofusand",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b204656-KXjxVB4bBhl8.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:185870",
+      "type": "series",
+      "name": "How Dare You!? 2nd Season",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185870-PMMZJDQ7vU2Q.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:177385",
+      "type": "series",
+      "name": "Journal with Witch",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177385-TBpvkGdF28R7.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:191205",
+      "type": "series",
+      "name": "Easygoing Territory Defense by the Optimistic Lord",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191205-ALhucRyrwOW1.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:186333",
+      "type": "series",
+      "name": "Kunon the Sorcerer Can See",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186333-32qDHxLkndpg.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:170110",
+      "type": "series",
+      "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too (Special) - The Legendary Dragon—Awakens",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170110-MzWm7RaFxAnu.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:191718",
+      "type": "series",
+      "name": "ROLL OVER AND DIE: I Will Fight for an Ordinary Life with My Love and Cursed Sword!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191718-FeR6bnlkqF0J.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:187901",
+      "type": "series",
+      "name": "Dead Account",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187901-T91HmZAaNwOF.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:185039",
+      "type": "series",
+      "name": "The Invisible Man and His Soon-to-Be Wife",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185039-rVofxrbEyaL9.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:187941",
+      "type": "series",
+      "name": "Reincarnated as a Dragon Hatchling",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187941-ykmc8WRedPpw.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:195518",
+      "type": "series",
+      "name": "The Villainess Is Adored by the Prince of the Neighbor Kingdom",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195518-XXcYHi6tXM6v.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:183660",
+      "type": "series",
+      "name": "Kaya-chan Isn't Scary",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183660-B6o9cMfSfScX.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:183270",
+      "type": "series",
+      "name": "The Holy Grail of Eris",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183270-CmZikKu34WPd.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:199112",
+      "type": "series",
+      "name": "There's No Freaking Way I'll Be Your Lover! Unless… ~Next Shine~",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199112-WyGPtcAI5QZp.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:166521",
       "type": "series",
       "name": "Golden Kamuy Final Season",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b166521-yvCHzltGGU2X.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:187989",
+      "type": "series",
+      "name": "Scum of the Brave",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187989-IjVYJxi0bEcr.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:189275",
+      "type": "series",
+      "name": "Medalist Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189275-eHsK0lNnFfXH.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:198374",
+      "type": "series",
+      "name": "A Misanthrope Teaches a Class for Demi-Humans",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198374-ROZU3qJGX4uS.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -274,139 +414,6 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:189258",
-      "type": "series",
-      "name": "Blue Miburo Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189258-qhtrra5ebBm6.jpg",
-      "releaseInfo": "2025"
-    },
-    {
-      "id": "anilist:205905",
-      "type": "series",
-      "name": "Beyond Time's Gaze",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205905-lbDVh7foIfjt.jpg",
-      "releaseInfo": "2025"
-    },
-    {
-      "id": "anilist:180746",
-      "type": "series",
-      "name": "SHIBOYUGI: Playing Death Games to Put Food on the Table",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180746-eqDiHbzoHMFh.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:195515",
-      "type": "series",
-      "name": "There was a Cute Girl in the Hero’s Party, so I Tried Confessing to Her",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195515-p1nD71Hmr4ly.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:195322",
-      "type": "series",
-      "name": "My Hero Academia: Vigilantes Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195322-hqBf19mBtM5K.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:191718",
-      "type": "series",
-      "name": "ROLL OVER AND DIE: I Will Fight for an Ordinary Life with My Love and Cursed Sword!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191718-FeR6bnlkqF0J.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:177679",
-      "type": "series",
-      "name": "The Darwin Incident",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177679-BgsgE0fQk3qN.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:183660",
-      "type": "series",
-      "name": "Kaya-chan Isn't Scary",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183660-B6o9cMfSfScX.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:183270",
-      "type": "series",
-      "name": "The Holy Grail of Eris",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183270-CmZikKu34WPd.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:192261",
-      "type": "series",
-      "name": "An Adventurer’s Daily Grind at Age 29",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx192261-oaqwOjlr64ki.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199112",
-      "type": "series",
-      "name": "There's No Freaking Way I'll Be Your Lover! Unless… ~Next Shine~",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199112-WyGPtcAI5QZp.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:194742",
-      "type": "series",
-      "name": "The Demon King's Daughter is Too Kind!!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194742-Cw08T4vIfD3y.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:187267",
-      "type": "series",
-      "name": "BEASTARS Final Season Part 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187267-clvlTabOPdPo.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:187989",
-      "type": "series",
-      "name": "Scum of the Brave",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187989-IjVYJxi0bEcr.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:189275",
-      "type": "series",
-      "name": "Medalist Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189275-eHsK0lNnFfXH.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:137662",
-      "type": "series",
-      "name": "Release that Witch",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137662-iZigHTc71wi7.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:198374",
-      "type": "series",
-      "name": "A Misanthrope Teaches a Class for Demi-Humans",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198374-ROZU3qJGX4uS.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:185514",
-      "type": "series",
-      "name": "Champignon Witch",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185514-mfJqhtz22l1Z.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:185857",
-      "type": "series",
-      "name": "The Daily Life of the Immortal King Season 5",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185857-n92z26zypwGh.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:197731",
       "type": "series",
       "name": "The Daily Life of a Part-time Torturer",
@@ -425,13 +432,6 @@
       "type": "series",
       "name": "Anyway, I'm Falling in Love with You. Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189137-cCXaEiX0bJb4.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:204270",
-      "type": "series",
-      "name": "Evangelion 30th Anniversary Special Screening",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204270-6uMH5dFbyQPw.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -454,6 +454,13 @@
       "name": "Hell Teacher: Jigoku Sensei Nube (2025) Part 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191967-fLWqssc0gPI4.jpg",
       "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:189258",
+      "type": "series",
+      "name": "Blue Miburo Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189258-qhtrra5ebBm6.jpg",
+      "releaseInfo": "2025"
     },
     {
       "id": "anilist:166039",
@@ -561,25 +568,11 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:204656",
-      "type": "series",
-      "name": "mofusand",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b204656-KXjxVB4bBhl8.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:166443",
       "type": "series",
       "name": "Paw & Palaces",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166443-0DPdxpZYHRWk.jpg",
       "releaseInfo": "2025"
-    },
-    {
-      "id": "anilist:185870",
-      "type": "series",
-      "name": "How Dare You!? 2nd Season",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185870-PMMZJDQ7vU2Q.jpg",
-      "releaseInfo": "2026"
     },
     {
       "id": "anilist:187375",
@@ -601,6 +594,13 @@
       "name": "Kanagawa Elves",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199005-64XpgeaCMfir.jpg",
       "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:198706",
+      "type": "series",
+      "name": "The Great Ruler 2nd Season",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198706-H4PFRULtM4VH.jpg",
+      "releaseInfo": "2026"
     },
     {
       "id": "anilist:205290",
