@@ -316,17 +316,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:214068",
-      "type": "movie",
-      "name": "Echo",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx214068-th35W8qQmycd.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:215639",
       "type": "movie",
       "name": "All Wishes Come True!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx215639-5EOHT7y3ccV6.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:214068",
+      "type": "movie",
+      "name": "Echo",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx214068-th35W8qQmycd.png",
       "releaseInfo": "2026"
     },
     {
