@@ -435,6 +435,13 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:213457",
+      "type": "series",
+      "name": "Fool Night",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:194829",
       "type": "series",
       "name": "From Old Country Bumpkin to Master Swordsman II",
@@ -453,13 +460,6 @@
       "type": "series",
       "name": "Agents of the Four Seasons: Dance of Spring",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190143-IqqbkMAF0GOo.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:213457",
-      "type": "series",
-      "name": "Fool Night",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -666,17 +666,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:177637",
-      "type": "series",
-      "name": "Goodbye, Lara",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177637-dZ8hF93HzstV.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:207191",
       "type": "series",
       "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207191-VgkIzfH92WoZ.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:177637",
+      "type": "series",
+      "name": "Goodbye, Lara",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177637-dZ8hF93HzstV.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -715,13 +715,6 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:179950",
-      "type": "series",
-      "name": "Petals of Reincarnation",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179950-g95odyBfYEbU.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:186541",
       "type": "series",
       "name": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
@@ -729,10 +722,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:163144",
+      "id": "anilist:179950",
       "type": "series",
-      "name": "TRIGUN STARGAZE",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx163144-XdVwFRxPGY6j.jpg",
+      "name": "Petals of Reincarnation",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179950-g95odyBfYEbU.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:208025",
+      "type": "series",
+      "name": "I'm Dating a Dark Summoner",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208025-JKvqWNr8rz8l.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -743,10 +743,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:208025",
+      "id": "anilist:163144",
       "type": "series",
-      "name": "I'm Dating a Dark Summoner",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208025-JKvqWNr8rz8l.jpg",
+      "name": "TRIGUN STARGAZE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx163144-XdVwFRxPGY6j.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -862,6 +862,13 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:205896",
+      "type": "series",
+      "name": "Full Clearing Another World under a Goddess with Zero Believers",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205896-ElrV8oVAsuax.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:152677",
       "type": "series",
       "name": "The Detective Is Already Dead Season 2",
@@ -873,13 +880,6 @@
       "type": "series",
       "name": "Reincarnated as a Dragon Hatchling",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187941-ykmc8WRedPpw.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:205896",
-      "type": "series",
-      "name": "Full Clearing Another World under a Goddess with Zero Believers",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205896-ElrV8oVAsuax.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -974,17 +974,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:195333",
-      "type": "series",
-      "name": "Haibara's Teenage New Game+",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195333-KUIF1eqOdVdd.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:212503",
       "type": "series",
       "name": "The Iceblade Sorcerer Shall Rule the World II",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212503-sXBpRZr96c4e.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:195333",
+      "type": "series",
+      "name": "Haibara's Teenage New Game+",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195333-KUIF1eqOdVdd.png",
       "releaseInfo": "2026"
     },
     {
@@ -1268,17 +1268,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:176509",
-      "type": "series",
-      "name": "BAKI-DOU: The Invincible Samurai",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176509-GRUa4fzyAM9u.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:176314",
       "type": "series",
       "name": "Sasaki and Peeps Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176314-lpvca6vjmkeO.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:176509",
+      "type": "series",
+      "name": "BAKI-DOU: The Invincible Samurai",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176509-GRUa4fzyAM9u.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -1317,17 +1317,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:196144",
-      "type": "series",
-      "name": "SNOWBALL EARTH",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196144-UqVOcMjThkqa.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:200455",
       "type": "series",
       "name": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200455-P3XStRQMJ7Di.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:196144",
+      "type": "series",
+      "name": "SNOWBALL EARTH",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196144-UqVOcMjThkqa.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -1366,17 +1366,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:188525",
-      "type": "series",
-      "name": "Draw This, Then Die!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188525-uWhw4rQcqOyF.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:203490",
       "type": "series",
       "name": "Please Excuse My Younger Brothers",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203490-YQXiymUiDQNA.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:188525",
+      "type": "series",
+      "name": "Draw This, Then Die!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188525-uWhw4rQcqOyF.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -1464,17 +1464,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:183984",
-      "type": "series",
-      "name": "The Case Book of Arne",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183984-uq5scAXrhEdx.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:213657",
       "type": "series",
       "name": "Mission: Yozakura Family Season 2 Part 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213657-ORNXVEBCjXaz.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:183984",
+      "type": "series",
+      "name": "The Case Book of Arne",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183984-uq5scAXrhEdx.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -1513,17 +1513,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:158036",
-      "type": "series",
-      "name": "Eren the Southpaw",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158036-KfXv0BFBUsWl.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:177634",
       "type": "series",
       "name": "Ace of the Diamond act II -Second Season-",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177634-jYdKdbPOwWhR.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:158036",
+      "type": "series",
+      "name": "Eren the Southpaw",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158036-KfXv0BFBUsWl.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -1566,13 +1566,6 @@
       "type": "series",
       "name": "BanG Dream! YUME∞MITA",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198376-sc5qcFv0RSH9.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:206774",
-      "type": "series",
-      "name": "Now That I Can Control Reality With A Mouse Cursor, I'm Gonna Click Away On The Girls!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206774-gXVdrySlLY6y.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -1884,17 +1877,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:210687",
-      "type": "series",
-      "name": "Re:Zero kara Hajimeru Kyuukei Jikan (Break Time) 4th Season",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210687-H54G1bTwCBpV.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:212563",
       "type": "series",
       "name": "Isekai Office Worker: The Other World's Books Depend on the Bean Counter - I Let My Thoughts Wander",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212563-8YkPUqUDReu9.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:210687",
+      "type": "series",
+      "name": "Re:Zero kara Hajimeru Kyuukei Jikan (Break Time) 4th Season",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210687-H54G1bTwCBpV.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -2192,17 +2185,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:203296",
-      "type": "series",
-      "name": "CARDFIGHT!! VANGUARD Divinez Parallactic Clash",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203296-LYXWSdP4N4YF.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:198720",
       "type": "series",
       "name": "Elegy for the Henchmen: Fist of the North Star",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198720-khTq51fpDDUZ.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:203296",
+      "type": "series",
+      "name": "CARDFIGHT!! VANGUARD Divinez Parallactic Clash",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203296-LYXWSdP4N4YF.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -2262,17 +2255,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:205772",
-      "type": "series",
-      "name": "Candy Caries",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205772-kb2YOaXFfPAB.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:187375",
       "type": "series",
       "name": "THE IDOLM@STER Million Live!: Itsuka, Mannaka de",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187375-0Vquhap6D5zX.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:205772",
+      "type": "series",
+      "name": "Candy Caries",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205772-kb2YOaXFfPAB.png",
       "releaseInfo": "2026"
     },
     {
@@ -2318,10 +2311,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:153466",
+      "id": "anilist:213356",
       "type": "series",
-      "name": "Pan Long",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b153466-9YOq1CIvfVg1.png",
+      "name": "Beyond Time's Gaze 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213356-nYFTX2yeMBd5.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -2332,10 +2325,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:213356",
+      "id": "anilist:153466",
       "type": "series",
-      "name": "Beyond Time's Gaze 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213356-nYFTX2yeMBd5.jpg",
+      "name": "Pan Long",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b153466-9YOq1CIvfVg1.png",
       "releaseInfo": "2026"
     },
     {
@@ -2430,17 +2423,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:211181",
-      "type": "series",
-      "name": "Mu Shen Ji 4",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211181-vPjGdSEFOS7c.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:218217",
       "type": "series",
       "name": "I’m Dating a Dark Summoner Omake Shorts",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx218217-crIGlnQDg0bJ.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:211181",
+      "type": "series",
+      "name": "Mu Shen Ji 4",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211181-vPjGdSEFOS7c.png",
       "releaseInfo": "2026"
     },
     {
@@ -2556,17 +2549,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:215106",
-      "type": "series",
-      "name": "Genshin Impact: \"The Final Gift\"",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx215106-0k83VUV2f8dR.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:209709",
       "type": "series",
       "name": "Sirotan",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209709-Wz8BKL1fm5MC.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:215106",
+      "type": "series",
+      "name": "Genshin Impact: \"The Final Gift\"",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx215106-0k83VUV2f8dR.png",
       "releaseInfo": "2026"
     },
     {
@@ -2661,6 +2654,13 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:219986",
+      "type": "series",
+      "name": "Battle Through The Heavens: Battle Of The Two Emperors",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219986-AJSNzqbspfOY.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:203148",
       "type": "series",
       "name": "Hoppe-chan: Sun Oukoku to Kuro Hoppe-dan no Himitsu",
@@ -2672,13 +2672,6 @@
       "type": "series",
       "name": "Dao Yao Xing",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207534-7T5sdRHO9qGs.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:219986",
-      "type": "series",
-      "name": "Battle Through The Heavens: Battle Of The Two Emperors",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219986-AJSNzqbspfOY.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -2927,6 +2920,13 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:220171",
+      "type": "series",
+      "name": "Mu Shen Ji 5",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220171-4uKHYiPstQ0t.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:208064",
       "type": "series",
       "name": "Tang Zhi's Strange Tales",
@@ -2938,13 +2938,6 @@
       "type": "series",
       "name": "Shou 3 Ashibe QQ Goma-chan",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202386-wjFf8ubM1XZR.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:220171",
-      "type": "series",
-      "name": "Mu Shen Ji 5",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220171-4uKHYiPstQ0t.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -3081,6 +3074,13 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:220663",
+      "type": "series",
+      "name": "The Chatty Jewel and the Phantom Thieves (PILOT)",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220663-bpgqGxu30wFb.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:217787",
       "type": "series",
       "name": "Pop Pap Polters",
@@ -3095,17 +3095,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:220079",
-      "type": "series",
-      "name": "Shixiong A Shixiong Final",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220079-7TiLWUTeqmW8.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:219969",
       "type": "series",
       "name": "One-Room TA Special Episode",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/default.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:220079",
+      "type": "series",
+      "name": "Shixiong A Shixiong Final",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220079-7TiLWUTeqmW8.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -3128,13 +3128,6 @@
       "name": "Metal Cardbot W",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b204626-10qFDFi7WajG.png",
       "releaseInfo": "2025"
-    },
-    {
-      "id": "anilist:220663",
-      "type": "series",
-      "name": "The Chatty Jewel and the Phantom Thieves (PILOT)",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx220663-bpgqGxu30wFb.jpg",
-      "releaseInfo": "2026"
     },
     {
       "id": "anilist:207363",
@@ -3172,13 +3165,6 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:218679",
-      "type": "series",
-      "name": "Jewel Star Catch! Tiniping",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx218679-6nkG8AEtf0UZ.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:219507",
       "type": "series",
       "name": "Ocha-ken: Chobitto Monogatari",
@@ -3186,10 +3172,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:217246",
+      "id": "anilist:218679",
       "type": "series",
-      "name": "Shi Wang Zhe A? 6",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b217246-7o7TvmFw5Cvp.jpg",
+      "name": "Jewel Star Catch! Tiniping",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx218679-6nkG8AEtf0UZ.png",
       "releaseInfo": "2026"
     },
     {
@@ -3197,6 +3183,13 @@
       "type": "series",
       "name": "Sylvanian Families: Freya no Colorful Everyday",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b218942-P2vuXzw9knaY.png",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:217246",
+      "type": "series",
+      "name": "Shi Wang Zhe A? 6",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b217246-7o7TvmFw5Cvp.jpg",
       "releaseInfo": "2026"
     }
   ]

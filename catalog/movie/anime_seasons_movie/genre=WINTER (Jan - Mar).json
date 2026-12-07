@@ -1,13 +1,6 @@
 {
   "metas": [
     {
-      "id": "anilist:189956",
-      "type": "movie",
-      "name": "Kusunoki no Bannin",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189956-6CFMaDqxTTNl.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:182206",
       "type": "movie",
       "name": "That Time I Got Reincarnated as a Slime the Movie: Tears of the Azure Sea",
@@ -61,6 +54,13 @@
       "type": "movie",
       "name": "Paris ni Saku Étoile",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197097-TMVCECG0w7fy.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:189956",
+      "type": "movie",
+      "name": "Kusunoki no Bannin",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189956-6CFMaDqxTTNl.jpg",
       "releaseInfo": "2026"
     },
     {
