@@ -1,6 +1,6 @@
 {
   "id": "animes-season-addon",
-  "version": "1.36.5",
+  "version": "1.37.5",
   "name": "Animes' season",
   "description": "A catalog addon for the latest anime seasons",
   "logo": "https://digizik.github.io/animes-season-addon/logo.png",
@@ -140,5 +140,5 @@
   "idPrefixes": [
     "anilist"
   ],
-  "lastUpdatedAt": "2026-12-07T12:31:20.575Z"
+  "lastUpdatedAt": "2026-12-08T12:31:22.836Z"
 }

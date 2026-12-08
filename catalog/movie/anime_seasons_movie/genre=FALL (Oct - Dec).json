@@ -1,10 +1,10 @@
 {
   "metas": [
     {
-      "id": "anilist:143103",
+      "id": "anilist:160275",
       "type": "movie",
-      "name": "Witch on the Holy Night",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143103-hTYstc586JAL.jpg",
+      "name": "Made in Abyss: Mezameru Shinpi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -15,24 +15,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:160275",
+      "id": "anilist:178972",
       "type": "movie",
-      "name": "Made in Abyss: Mezameru Shinpi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
+      "name": "GROTESQQQUE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178972-THp4trZ9uR9b.jpg",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:197543",
+      "id": "anilist:143103",
       "type": "movie",
-      "name": "BanG Dream! Ave Mujica: prima aurora",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197543-UhIhht4Gku8z.png",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:200929",
-      "type": "movie",
-      "name": "The Apothecary Diaries: The Late Lady’s Treasure",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
+      "name": "Witch on the Holy Night",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143103-hTYstc586JAL.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -43,10 +36,10 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:178972",
+      "id": "anilist:200929",
       "type": "movie",
-      "name": "GROTESQQQUE",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178972-THp4trZ9uR9b.jpg",
+      "name": "The Apothecary Diaries: The Late Lady’s Treasure",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -54,6 +47,13 @@
       "type": "movie",
       "name": "To You in the Beyond",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207327-OSrMbh8DrGE4.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:197543",
+      "type": "movie",
+      "name": "BanG Dream! Ave Mujica: prima aurora",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197543-UhIhht4Gku8z.png",
       "releaseInfo": "2026"
     },
     {
