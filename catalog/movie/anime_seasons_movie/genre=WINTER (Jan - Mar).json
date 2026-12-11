@@ -1,6 +1,13 @@
 {
   "metas": [
     {
+      "id": "anilist:187892",
+      "type": "movie",
+      "name": "ALL YOU NEED IS KILL",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187892-8xwQPygNv9SG.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:182206",
       "type": "movie",
       "name": "That Time I Got Reincarnated as a Slime the Movie: Tears of the Azure Sea",
@@ -15,17 +22,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:204949",
+      "id": "anilist:113971",
       "type": "movie",
-      "name": "Milky☆Subway: The Galactic Limited Express – the Movie",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204949-1eneer7CutVn.jpg",
+      "name": "MOBILE SUIT GUNDAM HATHAWAY The Sorcery of Nymph Circe",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113971-GIit95PnSGvt.jpg",
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:187892",
+      "id": "anilist:198368",
       "type": "movie",
-      "name": "ALL YOU NEED IS KILL",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187892-8xwQPygNv9SG.jpg",
+      "name": "Doraemon: Shin Nobita no Kaitei Kiganjou",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198368-uQ4yo55q9teU.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -33,13 +40,6 @@
       "type": "movie",
       "name": "Assassination Classroom the Movie: Our Time",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198373-bJ7PYyknp4ln.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:113971",
-      "type": "movie",
-      "name": "MOBILE SUIT GUNDAM HATHAWAY The Sorcery of Nymph Circe",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113971-GIit95PnSGvt.jpg",
       "releaseInfo": "2026"
     },
     {
@@ -71,17 +71,17 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:204949",
+      "type": "movie",
+      "name": "Milky☆Subway: The Galactic Limited Express – the Movie",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204949-1eneer7CutVn.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:195384",
       "type": "movie",
       "name": "LABYRINTH",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195384-mi810JewTu08.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:198368",
-      "type": "movie",
-      "name": "Doraemon: Shin Nobita no Kaitei Kiganjou",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198368-uQ4yo55q9teU.jpg",
       "releaseInfo": "2026"
     },
     {
