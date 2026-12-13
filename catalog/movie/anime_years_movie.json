@@ -309,17 +309,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:203100",
-      "type": "movie",
-      "name": "Himitsu no AiPri: Mankai Buzzrium Live!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203100-RBKJFcTcGS82.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:215639",
       "type": "movie",
       "name": "All Wishes Come True!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx215639-5EOHT7y3ccV6.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:203100",
+      "type": "movie",
+      "name": "Himitsu no AiPri: Mankai Buzzrium Live!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx203100-RBKJFcTcGS82.jpg",
       "releaseInfo": "2026"
     },
     {
