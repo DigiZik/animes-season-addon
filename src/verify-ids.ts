@@ -1,4 +1,3 @@
-import path from "path";
 import { catalogFiles } from "./catalog-files";
 import { validateMeta } from "./native-meta";
 
@@ -14,6 +13,6 @@ export async function verifyIds(root = process.cwd()) {
     }
     return { files: files.length, entries, uniqueTitles: unique.size };
 }
-if (require.main === module) Promise.all([verifyIds(), verifyIds(path.join(process.cwd(), ".pages"))])
-    .then(([source, published]) => console.log("Verified AniList IDs", { source, published }))
+if (require.main === module) verifyIds()
+    .then(source => console.log("Verified source IDs", source))
     .catch(error => { console.error((error as Error).message); process.exitCode = 1; });

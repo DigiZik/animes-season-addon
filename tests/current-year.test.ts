@@ -85,9 +85,9 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     await prepareCurrentYear(root, today);
     const network = jest.spyOn(global, "fetch").mockRejectedValue(new Error("Unexpected network request"));
     await write(".pages/tvdb/manifest.json", {});
-    await buildAllPages(root, today);
+    await buildAllPages(root, today, new Map());
     expect(network).not.toHaveBeenCalled();
-    expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["anilist"]);
+    expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["tvdb", "anilist"]);
     await expect(read(".pages/tvdb/manifest.json")).rejects.toMatchObject({ code: "ENOENT" });
     expect((await verifyPages(root)).variants).toBe(64);
     for (const type of ["series", "movie"]) {

@@ -1,25 +1,14 @@
 # GitHub Pages catalog performance
 
-## Native AniList export, 14 December 2026
+## TVDB parents with AniList fallback, 15 December 2026
 
-The local build used Node.js 24.12.0 on Windows with the same source catalogs as the previous dual export. Both the complete and paginated routes serve AniList IDs.
+The Node.js 24 build downloads one Kanso SQLite file. It published one manifest, four catalogs and 64 variants. The 12,889 source entries yielded 11,519 ranked entries after grouping within each variant. Of these, 7,323 used TVDB IDs and 4,196 used AniList IDs, with 8,054 distinct IDs overall.
 
-| Measurement | Previous dual export | Native export |
-| --- | ---: | ---: |
-| Mapping downloads per build | 2 | 0 |
-| Catalog variants | 128 | 64 |
-| Generated files | 67,801 | 37,678 |
-| Uncompressed bytes | 622,596,808 | 389,762,581 |
-
-The native export is 37.4% smaller than the dual export. This comparison includes the removal of the second feed. The workflow adds a 65-byte digest marker after verification and skips deployment if the published digest matches.
-
-All 12,889 entries across the 64 source lists survived the build, representing 11,746 unique AniList IDs. A title can appear in several lists. Imported catalog counts can differ when AIOMetadata filters titles or groups them by parent series.
-
-The builder serializes each card once per list and calculates the page size budget before replacing the output. Verification checks all offsets against the source in batches of up to 12 concurrent checks. It compares both filter parameter orders byte for byte.
+Generation produced 34,903 files and 329,489,837 uncompressed bytes before the workflow digest marker. The previous native build used 389,762,581 bytes, including complete copies of the source catalogs. Verification checks every generated offset and both filter orders against the source lists and the same Kanso snapshot.
 
 ### Importer check
 
-A local test exercised the AIOMetadata v4.3.1 external catalog parser with published cards, a cached Fribb lookup and stubbed provider calls. Both seasons of *The Apothecary Diaries* resolved to `tt26743760`. The two *Beyond Time’s Gaze* entries retained separate AniList IDs. The *Prince of Tennis II* entry resolved to `tt15660128`. An unmapped movie retained its native ID. This test covers importer routing only. Live metadata, episode ordering and playback depend on the configured AIOMetadata instance.
+AIOMetadata v4.3.1's external catalog parser ran in memory against all 11,519 cards. Stubbed metadata calls recorded the requested TVDB IDs. Simulated missing anime mappings exercised native fallback. The TVDB lookups included *Girls und Panzer* (262098), *The Prince of Tennis II* (254899), *Beyond Time’s Gaze* (472119) and *The Apothecary Diaries* (431162). This verifies importer routing only. Actual metadata, episode ordering and playback depend on the configured instance.
 
 ### Yearly query comparison
 

@@ -47,10 +47,10 @@ jobs:
           else
             node build/src/index.js
           fi
-      - name: Build native AniList catalogs
+      - name: Build TVDB parents with AniList fallback
         run: |
           node build/src/build-pages.js
-      - name: Verify source and published identities
+      - name: Verify source AniList identities
         run: npm run verify:ids
       - name: Verify every published catalog and filter
         run: npm run verify:pages

@@ -1,3 +1,4 @@
+import { databasePath, readParents } from "./kanso";
 import { promises as fs } from "fs";
 import path from "path";
 import assert from "assert";
@@ -11,7 +12,7 @@ async function parallel(count: number, action: (index: number) => Promise<void>)
     }));
 }
 
-export async function verifyPages(root = process.cwd(), options: { output?: string; expectedId?: string } = {}) {
+export async function verifyPages(root = process.cwd(), options: { parents?: ReadonlyMap<string, string>; output?: string; expectedId?: string } = {}) {
     const pageSize = PAGE_SIZE;
     const output = options.output || path.join(root, ".pages");
     const read = async (relative: string) => JSON.parse(await fs.readFile(path.join(output, relative), "utf8"));
@@ -21,12 +22,12 @@ export async function verifyPages(root = process.cwd(), options: { output?: stri
     const feed = "paginated";
     const manifest = await read("paginated/manifest.json");
     assert.equal(manifest.id, options.expectedId || "com.digizik.animes-season-addon.paginated");
-    assert.deepStrictEqual(manifest.idPrefixes, ["anilist"]);
+    assert.deepStrictEqual(manifest.idPrefixes, ["tvdb", "anilist"]);
     assert.deepStrictEqual(original.idPrefixes, ["anilist"]);
-    assert.deepStrictEqual(await read("manifest.json"), original);
+
     assert.equal(manifest.catalogs.length, original.catalogs.length);
     const entries = await fs.readdir(output);
-    for (const retired of ["cinemeta", "tvdb", "grouped", "kitsu"]) {
+    for (const retired of ["manifest.json", "catalog", "cinemeta", "tvdb", "grouped", "kitsu"]) {
         assert(!entries.includes(retired), "Retired feed in Pages output: " + retired);
     }
     for (let index = 0; index < original.catalogs.length; index++) {
@@ -45,11 +46,13 @@ export async function verifyPages(root = process.cwd(), options: { output?: stri
             const base = `catalog/${catalog.type}/${catalog.id}`;
             const relative = option === undefined ? `${base}.json` : `${base}/genre=${option}.json`;
             const sourceBytes = await fs.readFile(path.join(root, relative));
-            assert(sourceBytes.equals(await fs.readFile(path.join(output, relative))), `Original changed: ${relative}`);
             const source = JSON.parse(sourceBytes.toString("utf8")).metas;
             for (const meta of source) validateMeta(meta, catalog.type);
             const seen = new Set<string>();
-            let expected = source.filter((meta: any) => {
+            let expected = source.map((meta: any) => {
+                const id = catalog.type === "series" && options.parents?.get(meta.id);
+                return id ? { ...meta, id } : meta;
+            }).filter((meta: any) => {
                 const key = `${meta.type}:${meta.id}`;
                 if (seen.has(key)) return false;
                 seen.add(key);
@@ -85,6 +88,7 @@ export async function verifyPages(root = process.cwd(), options: { output?: stri
             const file = path.join(directory, entry.name);
             if (entry.isDirectory()) subdirs.push(file);
             else {
+                if (entry.name === "manifest.json") assert.equal(directory, path.join(output, feed));
                 assert(entry.isFile(), `Non-regular published file: ${file}`);
                 const size = (await fs.stat(file)).size;
                 bytes += size;
@@ -98,6 +102,6 @@ export async function verifyPages(root = process.cwd(), options: { output?: stri
     return { catalogs: original.catalogs.length, variants, titles, pageSize, files, bytes };
 }
 
-if (require.main === module) verifyPages()
-    .then(result => console.log(`Verified AniList export: ${JSON.stringify(result)}`))
+if (require.main === module) verifyPages(process.cwd(), { parents: readParents(databasePath(process.cwd())) })
+    .then(result => console.log(`Verified hybrid export: ${JSON.stringify(result)}`))
     .catch(error => { console.error(error.message); process.exitCode = 1; });

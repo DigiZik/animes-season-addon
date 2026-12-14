@@ -22,7 +22,7 @@ type Manifest = {
     [key: string]: unknown;
 };
 type Source = { catalog: Catalog; genre?: string; serialized: string[]; prefixBytes: number[] };
-export type BuildOptions = { root?: string; maxBytes?: number };
+export type BuildOptions = { parents?: ReadonlyMap<string, string>; root?: string; maxBytes?: number };
 export type BuildResult = { outputDir: string; pageSize: number; catalogs: number; variants: number; files: number; bytes: number };
 
 function segment(value: unknown, label: string): asserts value is string {
@@ -65,17 +65,19 @@ function validateManifest(value: any): asserts value is Manifest {
     }
 }
 
-export function uniqueMetas(items: unknown, type: string, label: string): Meta[] {
+export function uniqueMetas(items: unknown, type: string, label: string, parents?: ReadonlyMap<string, string>): Meta[] {
     if (!Array.isArray(items)) throw new Error(`Invalid catalog ${label}: missing metas array.`);
     const seen = new Set<string>();
-    return items.filter((meta, index): meta is Meta => {
+    const result: Meta[] = [];
+    items.forEach((meta, index) => {
         try { validateMeta(meta, type); }
         catch (error) { throw new Error(`Invalid metadata at ${label} item ${index}: ${(error as Error).message}`); }
-        const key = meta.id;
-        if (seen.has(key)) return false;
+        const key = (type === "series" && parents?.get(meta.id)) || meta.id;
+        if (seen.has(key)) return;
         seen.add(key);
-        return true;
+        result.push(key === meta.id ? meta : { ...meta, id: key });
     });
+    return result;
 }
 
 function readJson(bodies: Map<string, Buffer>, file: string) {
@@ -87,7 +89,7 @@ function discoverYears(catalog: Catalog) {
     return catalog.id === "anime_years_" + catalog.type && catalog.extra?.some(e => e.name === "genre" && !e.isRequired);
 }
 
-function readSources(bodies: Map<string, Buffer>, manifest: Manifest): Source[] {
+function readSources(bodies: Map<string, Buffer>, manifest: Manifest, parents?: ReadonlyMap<string, string>): Source[] {
     const sources: Source[] = [];
     for (const catalog of manifest.catalogs) {
         const genre = catalog.extra?.find(extra => extra.name === "genre");
@@ -97,7 +99,7 @@ function readSources(bodies: Map<string, Buffer>, manifest: Manifest): Source[] 
             const relativePath = path.join("catalog", catalog.type,
                 option === undefined ? `${catalog.id}.json` : path.join(catalog.id, `genre=${option}.json`));
             const data = readJson(bodies, relativePath);
-            const metas = uniqueMetas(data?.metas, catalog.type, relativePath);
+            const metas = uniqueMetas(data?.metas, catalog.type, relativePath, parents);
             // AIOmetadata infers options from the unfiltered first page when its
             // imported manifest has no explicit options. Never add a dummy title.
             const serialized = metas.map((meta, index) => JSON.stringify(
@@ -168,11 +170,12 @@ export async function buildPages(options: BuildOptions = {}): Promise<BuildResul
     for (const relative of originals) originalBodies.set(relative, await fs.readFile(path.join(root, relative)));
     const manifest = readJson(originalBodies, "manifest.json");
     validateManifest(manifest);
-    const sources = readSources(originalBodies, manifest);
+    const sources = readSources(originalBodies, manifest, options.parents);
     const paginated = JSON.parse(JSON.stringify(manifest)) as Manifest;
     paginated.id = PAGINATED_ID;
-    paginated.version = "2.0.0";
-    paginated.name = manifest.name + " (AniList)";
+    paginated.version = "3.0.0";
+    paginated.idPrefixes = ["tvdb", "anilist"];
+    paginated.name = manifest.name;
     for (const catalog of paginated.catalogs) {
         catalog.extra = [...(catalog.extra || []).filter(extra => extra.name !== "skip"), { name: "skip", isRequired: false }];
         if (discoverYears(catalog)) {
@@ -181,9 +184,10 @@ export async function buildPages(options: BuildOptions = {}): Promise<BuildResul
         catalog.extraSupported = [...new Set([...(catalog.extraSupported || []), ...catalog.extra.map(extra => extra.name)])];
     }
     const manifestBody = JSON.stringify(paginated, null, 2) + "\n";
+    const assets = originals.filter(file => file === "logo.png");
     let bytes = Buffer.byteLength(manifestBody);
-    let files = originals.length + 2; // The generated manifest and .nojekyll.
-    for (const body of originalBodies.values()) bytes += body.length;
+    let files = assets.length + 2; // The generated manifest and .nojekyll.
+    for (const asset of assets) bytes += originalBodies.get(asset)!.length;
     const checkBudget = () => {
         if (bytes > maxBytes) throw new Error(`Generated site exceeds the GitHub Pages size limit (${maxBytes} bytes).`);
     };
@@ -217,7 +221,7 @@ export async function buildPages(options: BuildOptions = {}): Promise<BuildResul
             directories.add(parent);
         }
     };
-    for (const relative of originals) {
+    for (const relative of assets) {
         const target = path.join(outputDir, relative);
         await ensureParent(target);
         await fs.writeFile(target, originalBodies.get(relative)!);

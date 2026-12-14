@@ -73,8 +73,8 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
     expect(result.bytes).toBeLessThan(1_000_000_000);
     const manifest = await json(".pages/paginated/manifest.json");
     expect(manifest.id).toBe("com.digizik.animes-season-addon.paginated");
-    expect(manifest.version).toBe("2.0.0");
-    expect(manifest.name).toBe("Anime (AniList)");
+    expect(manifest.version).toBe("3.0.0");
+    expect(manifest.name).toBe("Anime");
     for (let i = 0; i < catalogs.length; i++) {
         expect(manifest.catalogs[i].extra[0]).toEqual(catalogs[i].extra[0]);
         expect(manifest.catalogs[i].extra).toContainEqual({ name: "skip", isRequired: false });
@@ -98,9 +98,8 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
         }
     }
     expect(await fs.readFile(path.join(root, "manifest.json"))).toEqual(sourceManifest);
-    expect(await fs.readFile(path.join(root, ".pages/manifest.json"))).toEqual(sourceManifest);
+    await expect(json(".pages/manifest.json")).rejects.toMatchObject({ code: "ENOENT" });
     expect(await digest(path.join(root, "catalog"))).toBe(sourceHash);
-    expect(await digest(path.join(root, ".pages/catalog"))).toBe(sourceHash);
     const generatedHash = await digest(result.outputDir);
     await buildPages({ root });
     expect(await digest(result.outputDir)).toBe(generatedHash);
@@ -270,7 +269,7 @@ it("discovers only available years while keeping every static offset and explici
     }
     await write("manifest.json", manifest);
     const first = await buildPages({ root });
-    expect(await json(".pages/manifest.json")).toEqual(manifest);
+    expect(await json("manifest.json")).toEqual(manifest);
     for (const type of ["movie", "series"]) {
         const id = `anime_years_${type}`;
         const published = (await json(".pages/paginated/manifest.json")).catalogs.find((c: any) => c.id === id);
@@ -299,4 +298,34 @@ it("discovers only available years while keeping every static offset and explici
     expect((await json(".pages/paginated/catalog/series/anime_years_series/genre=2027.json")).metas).toEqual([]);
     expect(next.bytes).toBeGreaterThan(0);
     expect(first.files).toBeGreaterThan(0);
+});
+
+it("groups parents before paging, preserving rank, movies and unmapped series", async () => {
+    await fixture(Array.from({ length: 102 }, (_, i) => item(i)));
+    const parents = new Map([[item(0).id,"tvdb:472119"],[item(100).id,"tvdb:472119"]]);
+    await buildPages({ root, parents });
+    const first = await json(".pages/paginated/catalog/series/latest_anime_seasons.json");
+    expect(first.metas[0]).toEqual({ ...item(0), id: "tvdb:472119" });
+    expect(first.metas[1]).toEqual(item(1));
+    const next = await json(".pages/paginated/catalog/series/latest_anime_seasons/skip=100.json");
+    expect(next.metas).toEqual([item(101)]);
+    expect((await json(".pages/paginated/catalog/movie/latest_anime_seasons.json")).metas[0]).toEqual(item(0, "movie"));
+    await verifyPages(root, { parents });
+});
+
+it("resolves Kanso parents by direct ID then MAL rules without guessing conflicts", async () => {
+    const file = path.join(root, "fixture.db");
+    const db = new (require("node:sqlite").DatabaseSync)(file);
+    try {
+        db.exec(`CREATE TABLE anime (anilist_id, mal_id, thetvdb_id);
+            CREATE TABLE tvdb_rules (mal_id, tvdb_id);
+            INSERT INTO anime VALUES (188034,61227,NULL),(199068,62534,254899),
+                (205905,62340,472119),(213356,64398,472119),(1,1,NULL),(2,2,9),(2,3,10),(3,4,NULL);
+            INSERT INTO tvdb_rules VALUES (61227,262098),(61227,262098),(62534,411222),(1,2),(1,3);`);
+    } finally { db.close(); }
+    const { readParents } = await import("../src/kanso");
+    expect(Object.fromEntries(readParents(file))).toEqual({
+        "anilist:188034": "tvdb:262098", "anilist:199068": "tvdb:254899",
+        "anilist:205905": "tvdb:472119", "anilist:213356": "tvdb:472119"
+    });
 });
