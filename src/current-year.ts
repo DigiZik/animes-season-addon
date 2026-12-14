@@ -68,9 +68,7 @@ export async function prepareCurrentYear(root = process.cwd(), today = new Date(
         }
         const annual = await readMetas(`catalog/${type}/anime_years_${type}/genre=${year}.json`);
         assert.deepStrictEqual(annual.map(meta => meta.id).sort(), [...cards.keys()].sort(), "Stale catalog: annual membership");
-        // Native cards must agree. Mapping can collapse multiple source titles:
-        // popularity and trending may then retain different cards for one ID.
-        for (const meta of annual) if (meta.id.startsWith("anilist:")) {
+        for (const meta of annual) {
             assert(cards.get(meta.id)!.some(card => isDeepStrictEqual(card, meta)), `Stale catalog: annual card ${meta.id}`);
         }
         assert.deepStrictEqual(await readMetas(`catalog/${type}/anime_years_${type}.json`), annual, "Stale catalog: default year");

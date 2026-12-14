@@ -1,33 +1,28 @@
 {
-  "measuredOn": "2026-11-25",
-  "sourceCommit": "8f9781a",
+  "measuredOn": "2026-12-14",
   "node": "v24.12.0",
   "platform": "win32/x64",
   "artifact": {
-    "previousRecordedBytes": 336455893,
-    "previousRecordedFiles": 35148,
-    "unifiedBytes": 294763124,
-    "unifiedFiles": 32890,
-    "savedBytes": 41692769
+    "previousDualBytes": 622596808,
+    "previousDualFiles": 67801,
+    "nativeBytes": 389762581,
+    "nativeFiles": 37678,
+    "savedBytes": 232834227
   },
   "coverage": {
-    "sourceEntries": 11398,
-    "sourceUniqueTitles": 10264,
-    "kitsuEntries": 10407,
-    "imdbEntries": 34,
-    "omittedEntries": 957,
-    "duplicateEntries": 0,
-    "publishedUniqueIds": 9491
+    "sourceEntries": 12889,
+    "sourceUniqueTitles": 11746,
+    "publishedEntries": 12889,
+    "publishedUniqueIds": 11746,
+    "omittedEntries": 0
   },
   "build": {
-    "seconds": 9.99,
-    "samples": 1,
-    "includes": "Bulk mapping download, conversion and artifact generation; excludes compilation, separate verification and deployment"
+    "mappingDownloads": 0,
+    "variants": 64
   },
   "integration": {
-    "aiometadata": "4.1.0",
+    "aiometadata": "4.3.1",
     "providers": "stubbed",
-    "network": "disabled",
     "livePlaybackTested": false
   }
 }

@@ -15,9 +15,9 @@ it("validates all entries without contacting providers or requiring artwork",asy
 it.each([
     {...meta,id:"kitsu:51003"}, {...meta,name:""}, {...meta,type:"series"}, {...meta,poster:"javascript:bad"}, {...meta,description:"unneeded"},
 ])("rejects invalid identities, types, display metadata or unnecessary fields",async value=>{await write([value]);await expect(verifyIds(root)).rejects.toThrow();});
-it("checks IMDb exports with the required tt ID format",async()=>{
-    await write([{...meta,id:"tt1234567"}]);
-    await expect(verifyIds(root)).rejects.toThrow("anilist identity");expect((await verifyIds(root,"imdb")).entries).toBe(1);
+it.each(["tt1234567", "tvdb:431162", "anilist:01", "anilist:9007199254740992"])("rejects %s", async id => {
+    await write([{ ...meta, id }]);
+    await expect(verifyIds(root)).rejects.toThrow("anilist identity");
 });
 it("refuses malformed and empty catalog trees",async()=>{
     await expect(verifyIds(root)).rejects.toThrow("No catalogs");await write(null);await expect(verifyIds(root)).rejects.toThrow("Invalid catalog");

@@ -9,8 +9,8 @@ import { verifyPages } from "../src/verify-pages";
 jest.setTimeout(120000);
 let root: string;
 const item = (index: number, type = "series") => ({
-    id: `tt${1000000 + index}`, type, name: `Title ${index}`, poster: `https://example.com/${index}.jpg`,
-    description: "Keep metadata", behaviorHints: { defaultVideoId: `tt${1000000 + index}` }
+    id: `anilist:${1000000 + index}`, type, name: `Title ${index}`, poster: `https://example.com/${index}.jpg`,
+    releaseInfo: "2025"
 });
 const catalog = (type: string, archive = false) => ({
     type, id: archive ? `anime_years_${type}` : "latest_anime_seasons",
@@ -30,7 +30,7 @@ async function json(relative: string): Promise<any> {
 async function fixture(metas: any[] = Array.from({ length: 45 }, (_, i) => item(i))) {
     const catalogs = [catalog("series"), catalog("movie"), catalog("series", true), catalog("movie", true)];
     await write("manifest.json", { id: "original", version: "1.20.1", name: "Anime", resources: ["catalog"],
-        types: ["series", "movie"], catalogs, idPrefixes: ["tt", "kitsu"], lastUpdatedAt: "2026-09-01T00:00:00.000Z" });
+        types: ["series", "movie"], catalogs, idPrefixes: ["anilist"], lastUpdatedAt: "2026-09-01T00:00:00.000Z" });
     for (const entry of catalogs) {
         const data = { metas: metas.map(meta => ({ ...meta, type: entry.type })) };
         if (entry.id === "latest_anime_seasons") await write(`catalog/${entry.type}/${entry.id}.json`, data);
@@ -73,8 +73,8 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
     expect(result.bytes).toBeLessThan(1_000_000_000);
     const manifest = await json(".pages/paginated/manifest.json");
     expect(manifest.id).toBe("com.digizik.animes-season-addon.paginated");
-    expect(manifest.version).toBe("1.4.1");
-    expect(manifest.name).toBe("Anime (Paginated)");
+    expect(manifest.version).toBe("2.0.0");
+    expect(manifest.name).toBe("Anime (AniList)");
     for (let i = 0; i < catalogs.length; i++) {
         expect(manifest.catalogs[i].extra[0]).toEqual(catalogs[i].extra[0]);
         expect(manifest.catalogs[i].extra).toContainEqual({ name: "skip", isRequired: false });
@@ -129,7 +129,7 @@ it("removes stale pages and removed catalog variants on rebuild", async () => {
 });
 
 it("preflights the exact UTF-8 file size without rendering metadata twice", async () => {
-    await fixture([{ ...item(1), name: "日本語 🎬", description: "Été — 海" }]);
+    await fixture([{ ...item(1), name: "日本語 🎬" }]);
     const built = await buildPages({ root });
     const verified = await verifyPages(root);
     expect(verified.bytes).toBe(built.bytes);
@@ -156,6 +156,10 @@ it("rejects invalid or missing source data before replacing the previous output"
     await write("catalog/series/anime_years_series/genre=2025.json", { metas: [{ id: "tt1", type: "movie", name: "Wrong type" }] });
     await expect(buildPages({ root })).rejects.toThrow("Invalid metadata");
     expect(await digest(path.join(root, ".pages"))).toBe(before);
+    for (const id of ["kitsu:50835", "tvdb:472119", "tt43685621"]) {
+        await write("catalog/series/anime_years_series/genre=2025.json", { metas: [{ ...item(1), id }] });
+        await expect(buildPages({ root })).rejects.toThrow("Invalid anilist identity");
+    }
     await fs.unlink(path.join(root, "catalog/series/anime_years_series/genre=2025.json"));
     await expect(buildPages({ root })).rejects.toThrow("Cannot read valid JSON");
     expect(await digest(path.join(root, ".pages"))).toBe(before);
@@ -265,7 +269,7 @@ it("discovers only available years while keeping every static offset and explici
         for (const year of years) await write(`catalog/${entry.type}/${entry.id}/genre=${year}.json`, data);
     }
     await write("manifest.json", manifest);
-    const first = await buildPages({ root, discoverYears: true });
+    const first = await buildPages({ root });
     expect(await json(".pages/manifest.json")).toEqual(manifest);
     for (const type of ["movie", "series"]) {
         const id = `anime_years_${type}`;
@@ -289,7 +293,7 @@ it("discovers only available years while keeping every static offset and explici
     }
     await write("manifest.json", manifest);
     await write("catalog/movie/anime_years_movie.json", { metas: [] });
-    const next = await buildPages({ root, discoverYears: true });
+    const next = await buildPages({ root });
     expect((await json(".pages/paginated/catalog/series/anime_years_series.json")).metas[0].genres).toEqual(["2027", ...years]);
     expect(await json(".pages/paginated/catalog/movie/anime_years_movie.json")).toEqual({ metas: [] });
     expect((await json(".pages/paginated/catalog/series/anime_years_series/genre=2027.json")).metas).toEqual([]);

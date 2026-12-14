@@ -23,6 +23,8 @@ permissions:
 
 jobs:
   build:
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -45,7 +47,7 @@ jobs:
           else
             node build/src/index.js
           fi
-      - name: Build paginated site
+      - name: Build native AniList catalogs
         run: |
           node build/src/build-pages.js
       - name: Verify source and published identities
@@ -62,13 +64,29 @@ jobs:
             git commit -m 'Update anime season data'
             git push origin HEAD:main
           fi
+      - name: Compare verified content with the published site
+        id: compare
+        shell: bash
+        working-directory: .pages
+        run: |
+          set -eo pipefail
+          digest=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          printf '%s\n' "$digest" > content.sha256
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/content.sha256?run=$GITHUB_RUN_ID"
+          if live=$(curl -fsS --max-time 15 "$url") && [[ "$live" == "$digest" ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload complete Pages site
+        if: steps.compare.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: .pages
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -18,10 +18,9 @@ it("uses romaji and a minimal display fallback when optional fields are missing"
 it("omits invalid artwork and years without making more requests",()=>{
     const meta=fallbackMeta({id:1,coverImage:{large:"https://user:secret@example.com/poster.jpg"},startDate:{year:"2026"}},"series");expect(meta).toEqual({id:"anilist:1",type:"series",name:"Anime 1"});
 });
-it("validates native and IMDb identities separately and rejects unnecessary full metadata",()=>{
+it("accepts only native identities and rejects unnecessary full metadata",()=>{
     const meta=fallbackMeta(anime,"movie");expect(()=>validateMeta(meta,"movie")).not.toThrow();
     expect(()=>validateMeta({...meta,id:"tt1234567"},"movie")).toThrow("anilist identity");
-    expect(()=>validateMeta({...meta,id:"tt1234567"},"movie","imdb")).not.toThrow();
     expect(()=>validateMeta(meta,"series")).toThrow("type");
     for(const field of ["description","background","genres","behaviorHints","anilistId"])expect(()=>validateMeta({...meta,[field]:"unused"})).toThrow("full-metadata");
 });
