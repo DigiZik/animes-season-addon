@@ -2,12 +2,12 @@ import { Catalog, fetchSeasonCatalogs, fetchYearCatalogs } from "../src/stremio"
 import { Anilist } from "../src/request";
 import { Season } from "../src/query";
 afterEach(()=>jest.restoreAllMocks());
-const anime=(id:number,isAdult=false)=>({id,isAdult,title:{english:`Title ${id}`}});
+const anime=(id:number,isAdult=false)=>({id,isAdult,format:"TV",title:{english:`Title ${id}`}});
 const response=(media:any[],hasNextPage=false)=>({data:{Page:{media,pageInfo:{hasNextPage}}}});
 const ranked = (id: number, season: string | null, trending = 0, format = "TV") => ({ ...anime(id), season, trending, popularity: 100 - id, format });
 it("uses one yearly sequence for popularity-ordered years and trending-ordered seasons", async () => {
     const fetch = jest.spyOn(Anilist.prototype, "fetch")
-        .mockResolvedValueOnce(response([ranked(1, "WINTER"), ranked(2, "SPRING", 20, "MOVIE"), ranked(3, "WINTER", 10)], true))
+        .mockResolvedValueOnce(response([ranked(1, "WINTER"), ranked(2, "SPRING", 20, "MOVIE"), ranked(3, "WINTER", 10, "ONA")], true))
         .mockResolvedValueOnce(response([ranked(3, "WINTER", 10), ranked(4, "WINTER", 10), ranked(5, null)]));
     const data = await fetchYearCatalogs(2026);
     expect(data.annual.series.map(m => m.id)).toEqual([1, 3, 4].map(id => `anilist:${id}`));
@@ -17,7 +17,7 @@ it("uses one yearly sequence for popularity-ordered years and trending-ordered s
     expect(data.seasons[2]).toEqual({ movie: [], series: [] });
     expect(JSON.stringify(data)).not.toMatch(/trending|popularity/);
     expect(fetch).toHaveBeenCalledTimes(2);
-    for (const [q] of fetch.mock.calls) { expect(q).not.toMatch(/season:/); expect(q).toContain("seasonYear:2026"); expect(q).toContain("POPULARITY_DESC"); }
+    for (const [q] of fetch.mock.calls) { expect(q).toContain("format_in:[MOVIE,TV,ONA]"); expect(q).not.toMatch(/season:/); expect(q).toContain("seasonYear:2026"); expect(q).toContain("POPULARITY_DESC"); }
 });
 it("continues past unseasoned or adult-only pages but rejects repeated pages", async () => {
     const fetch = jest.spyOn(Anilist.prototype, "fetch")
@@ -50,11 +50,12 @@ it("fetches all pages, excludes adult entries, and deduplicates",async()=>{
     const catalog=new Catalog("unused");await catalog.populate(2026,Season.FALL,"series");
     expect(catalog.getMetas()).toHaveLength(51);
     expect(fetch.mock.calls[1][0]).toContain("page: 2");
+    expect(fetch.mock.calls[0][0]).toContain("format_in:[TV,ONA]");
     expect(fetch.mock.calls.every(([q])=>q.includes("isAdult:false"))).toBe(true);
 });
 
 it("splits mixed seasonal pages by format without changing order, fallback data or adult exclusion", async () => {
-    const formats = ["TV", "MOVIE", "TV_SHORT", "OVA", "SPECIAL", "ONA"];
+    const formats = ["TV", "MOVIE", "ONA", "TV", "TV", "ONA"];
     const items = formats.map((format, i) => ({ ...anime(i + 1), format, startDate: { year: 2025 }, coverImage: { large: "https://example.com/poster.jpg" } }));
     const fetch = jest.spyOn(Anilist.prototype, "fetch")
         .mockResolvedValueOnce(response(items.slice(0, 3), true))
@@ -65,14 +66,16 @@ it("splits mixed seasonal pages by format without changing order, fallback data 
     expect(catalogs.movie[0]).toEqual({ id: "anilist:2", type: "movie", name: "Title 2", releaseInfo: "2025", poster: "https://example.com/poster.jpg" });
     expect(fetch).toHaveBeenCalledTimes(2);
     for (const [q] of fetch.mock.calls) {
-        expect(q).toContain("format_in:[MOVIE,TV,TV_SHORT,OVA,SPECIAL,ONA]");
+        expect(q).toContain("format_in:[MOVIE,TV,ONA]");
         expect(q).toContain("sort:[POPULARITY_DESC,ID_DESC]");
         expect(q).toContain("isAdult:false");
     }
 });
 
-it.each([undefined, "MUSIC"])("rejects unknown mixed-feed format %s instead of misclassifying it", async format => {
-    jest.spyOn(Anilist.prototype, "fetch").mockResolvedValue(response([{ ...anime(1), format }]));
+it.each([undefined, "MUSIC", "SPECIAL", "TV_SHORT", "OVA"])("rejects unknown mixed-feed format %s instead of misclassifying it", async format => {
+    jest.spyOn(Anilist.prototype, "fetch").mockResolvedValue(response([{ ...ranked(1, "FALL"), format }]));
+    await expect(fetchYearCatalogs(2026)).rejects.toThrow("format");
+    await expect(fetchSeasonCatalogs(2026, Season.FALL, "series")).rejects.toThrow("format");
     await expect(fetchSeasonCatalogs(2026, Season.FALL)).rejects.toThrow("format");
 });
 

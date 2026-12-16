@@ -73,7 +73,7 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
     expect(result.bytes).toBeLessThan(1_000_000_000);
     const manifest = await json(".pages/paginated/manifest.json");
     expect(manifest.id).toBe("com.digizik.animes-season-addon.paginated");
-    expect(manifest.version).toBe("4.0.0");
+    expect(manifest.version).toBe("4.1.0");
     expect(manifest.name).toBe("Anime");
     for (let i = 0; i < catalogs.length; i++) {
         expect(manifest.catalogs[i].extra[0]).toEqual(catalogs[i].extra[0]);
@@ -300,13 +300,17 @@ it("discovers only available years while keeping every static offset and explici
     expect(first.files).toBeGreaterThan(0);
 });
 
-it("publishes only Kitsu matches before paging and keeps movie IDs distinct", async () => {
-    await fixture(Array.from({ length: 102 }, (_, i) => item(i)));
-    const kitsu = new Map<string,string>([["movie:1000000","kitsu:999"]]);
-    for (let i=1; i<=101; i++) kitsu.set("series:" + (1000000+i), "kitsu:" + i);
-    await buildPages({ root, kitsu });
+it("deduplicates IMDb parents before paging and keeps movie IDs distinct", async () => {
+    await fixture(Array.from({ length: 103 }, (_, i) => item(i)));
+    const links = new Map<string,string>([["movie:1000000","kitsu:999"]]);
+    for (let i=1; i<=102; i++) links.set("series:" + (1000000+i), "kitsu:" + i);
+    links.set("series:1000001", "tt43685621");
+    links.set("series:1000002", "tt43685621");
+    await buildPages({ root, links });
+    const first = await json(".pages/paginated/catalog/series/latest_anime_seasons.json");
+    expect(first.metas[0]).toEqual({ ...item(1), id: "tt43685621" });
     const next = await json(".pages/paginated/catalog/series/latest_anime_seasons/skip=100.json");
-    expect(next.metas).toEqual([{ ...item(101), id: "kitsu:101" }]);
+    expect(next.metas).toEqual([{ ...item(102), id: "kitsu:102" }]);
     expect((await json(".pages/paginated/catalog/movie/latest_anime_seasons.json")).metas).toEqual([{ ...item(0,"movie"), id:"kitsu:999" }]);
-    await verifyPages(root, { kitsu });
+    await verifyPages(root, { links });
 });

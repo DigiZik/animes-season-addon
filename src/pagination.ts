@@ -1,4 +1,4 @@
-import type { KitsuLinks } from "./mappings";
+import type { CatalogLinks } from "./mappings";
 import { promises as fs } from "fs";
 import path from "path";
 import { Meta, validateMeta } from "./native-meta";
@@ -23,7 +23,7 @@ type Manifest = {
     [key: string]: unknown;
 };
 type Source = { catalog: Catalog; genre?: string; serialized: string[]; prefixBytes: number[] };
-export type BuildOptions = { kitsu?: KitsuLinks; root?: string; maxBytes?: number };
+export type BuildOptions = { links?: CatalogLinks; root?: string; maxBytes?: number };
 export type BuildResult = { outputDir: string; pageSize: number; catalogs: number; variants: number; files: number; bytes: number };
 
 function segment(value: unknown, label: string): asserts value is string {
@@ -66,14 +66,14 @@ function validateManifest(value: any): asserts value is Manifest {
     }
 }
 
-export function uniqueMetas(items: unknown, type: string, label: string, kitsu?: KitsuLinks): Meta[] {
+export function uniqueMetas(items: unknown, type: string, label: string, links?: CatalogLinks): Meta[] {
     if (!Array.isArray(items)) throw new Error(`Invalid catalog ${label}: missing metas array.`);
     const seen = new Set<string>();
     const result: Meta[] = [];
     items.forEach((meta, index) => {
         try { validateMeta(meta, type); }
         catch (error) { throw new Error(`Invalid metadata at ${label} item ${index}: ${(error as Error).message}`); }
-        const key = kitsu ? kitsu.get(type + ":" + meta.id.slice(8)) : meta.id;
+        const key = links ? links.get(type + ":" + meta.id.slice(8)) : meta.id;
         if (!key) return;
         if (seen.has(key)) return;
         seen.add(key);
@@ -91,7 +91,7 @@ function discoverYears(catalog: Catalog) {
     return catalog.id === "anime_years_" + catalog.type && catalog.extra?.some(e => e.name === "genre" && !e.isRequired);
 }
 
-function readSources(bodies: Map<string, Buffer>, manifest: Manifest, kitsu?: KitsuLinks): Source[] {
+function readSources(bodies: Map<string, Buffer>, manifest: Manifest, links?: CatalogLinks): Source[] {
     const sources: Source[] = [];
     for (const catalog of manifest.catalogs) {
         const genre = catalog.extra?.find(extra => extra.name === "genre");
@@ -101,7 +101,7 @@ function readSources(bodies: Map<string, Buffer>, manifest: Manifest, kitsu?: Ki
             const relativePath = path.join("catalog", catalog.type,
                 option === undefined ? `${catalog.id}.json` : path.join(catalog.id, `genre=${option}.json`));
             const data = readJson(bodies, relativePath);
-            const metas = uniqueMetas(data?.metas, catalog.type, relativePath, kitsu);
+            const metas = uniqueMetas(data?.metas, catalog.type, relativePath, links);
             // AIOmetadata infers options from the unfiltered first page when its
             // imported manifest has no explicit options. Never add a dummy title.
             const serialized = metas.map((meta, index) => JSON.stringify(
@@ -172,12 +172,12 @@ export async function buildPages(options: BuildOptions = {}): Promise<BuildResul
     for (const relative of originals) originalBodies.set(relative, await fs.readFile(path.join(root, relative)));
     const manifest = readJson(originalBodies, "manifest.json");
     validateManifest(manifest);
-    const sources = readSources(originalBodies, manifest, options.kitsu);
-    if (options.kitsu && !sources.some(s => s.serialized.length)) throw new Error("No catalog entries matched Fribb");
+    const sources = readSources(originalBodies, manifest, options.links);
+    if (options.links && !sources.some(s => s.serialized.length)) throw new Error("No catalog entries matched Fribb");
     const paginated = JSON.parse(JSON.stringify(manifest)) as Manifest;
     paginated.id = PAGINATED_ID;
-    paginated.version = "4.0.0";
-    paginated.idPrefixes = options.kitsu ? ["kitsu"] : ["anilist"];
+    paginated.version = "4.1.0";
+    paginated.idPrefixes = options.links ? ["kitsu", "tt"] : ["anilist"];
     paginated.name = manifest.name;
     for (const catalog of paginated.catalogs) {
         catalog.extra = [...(catalog.extra || []).filter(extra => extra.name !== "skip"), { name: "skip", isRequired: false }];

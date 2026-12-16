@@ -1,6 +1,12 @@
 # GitHub Pages catalog performance
 
-## Kitsu export, 16 December 2026
+## Kitsu and IMDb export, 16 December 2026
+
+The TV, ONA and movie filter retained 8,187 unique AniList titles. After the Prince of Tennis II override, 6,952 mapped to Kitsu and 289 to IMDb. The remaining 946 had no usable mapping. The 64 lists contained 8,026 cards after deduplication within each list, with 7,099 distinct output IDs across all years.
+
+The verified local build contained 28,060 files totaling 201,125,867 bytes before the workflow digest marker. The earlier build below used a broader set of formats.
+
+## Previous Kitsu export, 16 December 2026
 
 The single Fribb download supplied 10,444 distinct Kitsu IDs for 11,746 unique AniList titles. Across 64 lists, the builder published 11,395 of 12,889 entries. Titles can occur in multiple lists. The builder skips missing and conflicting associations.
 

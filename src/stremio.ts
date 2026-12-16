@@ -6,7 +6,7 @@ import { fallbackMeta, Meta, TitleType, validateMeta } from "./native-meta";
 export type { Meta } from "./native-meta";
 
 export type SeasonCatalogs = Record<TitleType, Meta[]>;
-const SERIES_FORMATS = new Set(["TV", "TV_SHORT", "OVA", "SPECIAL", "ONA"]);
+const SERIES_FORMATS = new Set(["TV", "ONA"]);
 
 export async function fetchSeasonCatalogs(year: number, season: Season, onlyType?: TitleType): Promise<SeasonCatalogs> {
     const catalogs: SeasonCatalogs = { movie: [], series: [] };
@@ -22,8 +22,8 @@ export async function fetchSeasonCatalogs(year: number, season: Season, onlyType
         for (const anime of results) {
             if (typeof anime?.isAdult !== "boolean") throw new Error("Missing AniList adult classification.");
             if (anime.isAdult) continue;
-            const type = onlyType || (anime.format === "MOVIE" ? "movie" : SERIES_FORMATS.has(anime.format) ? "series" : undefined);
-            if (!type) throw new Error("Missing or unsupported AniList format.");
+            const type = anime.format === "MOVIE" ? "movie" : SERIES_FORMATS.has(anime.format) ? "series" : undefined;
+            if (!type || (onlyType && onlyType !== type)) throw new Error("Missing or unsupported AniList format.");
             const meta = fallbackMeta(anime, type, year);
             if (!seen.has(meta.id)) { seen.add(meta.id); catalogs[type].push(meta); fresh++; }
         }

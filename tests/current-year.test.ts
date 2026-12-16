@@ -87,12 +87,21 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     await write(".pages/tvdb/manifest.json", {});
     const rows = ["TV","MOVIE"].flatMap((type, n) => [0,1,2,3,99].map(i =>
         ({ type, anilist_id: 1000000 + i, kitsu_id: 1 + i + 100 * n })));
-    network.mockResolvedValueOnce(new Response(JSON.stringify(rows)));
+    const parents = [{ kitsu_id: 1, imdb_id: "tt1234567", fromSeason: 1 }];
+    const overrides = { "1000000": { id: "tt2172653", reason: "Correct the series parent" } };
+    await write("overrides.json", overrides);
+    network.mockResolvedValueOnce(new Response(JSON.stringify(rows)))
+        .mockResolvedValueOnce(new Response(JSON.stringify(parents)));
     await buildAllPages(root, today);
-    expect(network).toHaveBeenCalledTimes(1);
-    expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["kitsu"]);
+    expect(network).toHaveBeenCalledTimes(2);
+    expect(network.mock.calls[0][0]).toContain("Fribb/");
+    expect(network.mock.calls[1][0]).toContain("TheBeastLT/");
+    expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["kitsu", "tt"]);
     await expect(read(".pages/tvdb/manifest.json")).rejects.toMatchObject({ code: "ENOENT" });
-    expect((await verifyPages(root, { kitsu: (await import("../src/mappings")).kitsuIndex(rows) })).variants).toBe(64);
+    expect((await read(".pages/paginated/catalog/series/anime_years_series.json")).metas[0].id).toBe("tt2172653");
+    expect((await read(".pages/paginated/catalog/movie/anime_years_movie.json")).metas[0].id).toBe("kitsu:101");
+    await expect(read(".pages/paginated/overrides.json")).rejects.toMatchObject({ code: "ENOENT" });
+    expect((await verifyPages(root, { links: (await import("../src/mappings")).catalogIndex(rows, parents, overrides) })).variants).toBe(64);
     for (const type of ["series", "movie"]) {
         const base = `.pages/paginated/catalog/${type}/anime_years_${type}`;
         const first = await read(base + ".json");

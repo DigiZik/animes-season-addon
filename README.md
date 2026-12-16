@@ -2,7 +2,7 @@
 
 <img src="logo.png" alt="Anime Seasons logo" width="180">
 
-Browse anime by season or year using catalogs sourced from [AniList](https://anilist.co/). GitHub Pages serves only `kitsu:` catalog IDs for AIOMetadata.
+Browse anime by season or year using catalogs sourced from [AniList](https://anilist.co/). GitHub Pages serves one manifest for AIOMetadata with Kitsu IDs and selected IMDb series IDs.
 
 [![Publish catalogs](https://github.com/DigiZik/animes-season-addon/actions/workflows/update.yaml/badge.svg)](https://github.com/DigiZik/animes-season-addon/actions/workflows/update.yaml)
 
@@ -17,13 +17,13 @@ Browse anime by season or year using catalogs sourced from [AniList](https://ani
 
 3. Select the catalogs you want and save your configuration.
 
-AIOMetadata receives Kitsu IDs for both series and movies. Its own settings and mappings determine parent grouping, episode ordering and stream IDs.
+Movies always use Kitsu IDs. Most series use Kitsu IDs so AIOMetadata can apply its own mappings. The addon supplies IMDb IDs for selected series with missing associations. AIOMetadata controls episode ordering and stream IDs.
 
 **Migrating from an older import?** Refresh the paginated manifest and clear the affected catalog cache. Replace any old root or separate TVDB import with the URL above. Saved library and watch history associations may change when IDs change. The addon does not migrate them.
 
 ## Browse the catalogs
 
-Each catalog is available for **series and movies**.
+Series include AniList `TV` and `ONA`, including web releases such as donghua. Movies use separate `MOVIE` catalogs. TV shorts, specials, OVAs and music are excluded.
 
 | Catalog | Default | Filter options |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ The repository keeps explicit year options in its source manifest. Only the pagi
 
 A current-year workflow refresh fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
 
-Each build downloads the [Fribb anime list](https://github.com/Fribb/anime-lists) once. An unusable download stops publication. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online. There is no seasonal snapshot cache or automatic history refresh.
+Each build downloads the Fribb and TheBeastLT datasets once, with one retry for transient failures. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
 
 ## Troubleshooting
 
@@ -59,7 +59,7 @@ Each build downloads the [Fribb anime list](https://github.com/Fribb/anime-lists
 | Only one page of titles appears | Use the paginated manifest and an AIOmetadata page size of at most 100. Refresh the AIOmetadata catalog cache and client view. |
 | Titles don’t match the latest catalog | In AIOmetadata’s dashboard, use **Operations → Cache Management → Clear by ID** and preview the affected catalog ID before clearing it. Then reload the catalog in your client. |
 | Anime Years asks for a year | Refresh the imported manifest and clear any selected filter. |
-| Fewer titles than AniList | Refreshes exclude adult and unseasoned titles. Titles without an unambiguous Kitsu match are omitted. AIOMetadata may apply additional filters. |
+| Fewer titles than AniList | Refreshes exclude adult and unseasoned titles. Titles without a usable mapping are omitted. Shared IDs appear once per list. AIOMetadata may apply additional filters. |
 | Artwork, details or playback are missing | Check AIOMetadata’s Kitsu mapping, selected metadata provider and stream compatibility settings. The catalog includes fallback titles, posters and years when available. |
 | An update fails | Check the repository’s **Actions** tab. The last successful deployment remains available. |
 
@@ -90,9 +90,17 @@ The export supports normal first pages, explicit `skip=0`, integer offsets and b
 <details>
 <summary>How IDs and fallback metadata work</summary>
 
-The builder matches AniList IDs and media types against Fribb. It skips missing, ambiguous or shared Kitsu IDs. It keeps the first ranked occurrence of each matched ID before pagination. Titles, artwork and years come from AniList.
+The builder matches AniList IDs and media types against Fribb. It skips ambiguous or shared Kitsu IDs. For series with both Kitsu and IMDb associations, it sends Kitsu so AIOMetadata can apply your IMDb preference.
+
+If Fribb lacks an IMDb ID, the builder checks TheBeastLT for a single IMDb parent with a positive season number. It retains Kitsu if that lookup fails or the parent is associated with a movie. When Fribb has no Kitsu ID, a single unambiguous Fribb series IMDb ID can still qualify. The first ranked occurrence of each output ID wins within each list before pagination. Titles, artwork and years come from AniList.
 
 </details>
+
+## Manual series overrides
+
+Edit [overrides.json](overrides.json) to correct individual series. Use the numeric AniList ID as the key and supply an IMDb ID (`tt2172653`) or Kitsu ID (`kitsu:6501`) plus a short `reason`. The build rejects TVDB IDs, malformed IDs and blank reasons.
+
+The builder applies overrides after automatic mapping and before deduplication. They affect every list containing the series and leave movies unchanged. A build warning flags overrides that already match upstream data. Remove an entry to restore automatic mapping, or use `{}` to disable all overrides. Rebuild the site to apply changes. Episode numbering and playback still depend on AIOMetadata.
 
 ## Development
 
@@ -108,11 +116,12 @@ npm run verify:pages
 
 `npm start` refreshes the current year; `npm start -- --history` refreshes all years from 2001. History refreshes are slower and restart from the beginning if they fail. Both modes finish their requested fetches before replacing catalog sources. Changed AniList data updates the source manifest timestamp; identical refreshes do not rewrite it.
 
-The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the build’s local `.cache/fribb.json`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
+The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses both mapping datasets from `.cache/catalog-mappings.json`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
 
 ## Credits
 
-- [Fribb](https://github.com/Fribb/anime-lists) — Kitsu ID associations.
+- [Fribb](https://github.com/Fribb/anime-lists) — AniList, Kitsu and IMDb associations.
+- [TheBeastLT](https://github.com/TheBeastLT/stremio-kitsu-anime/blob/master/static/data/imdb_mapping.json) — supplementary Kitsu to IMDb season mappings.
 - [victorgveloso/animes-season-addon](https://github.com/victorgveloso/animes-season-addon) — original addon and historical catalogs.
 - [AniList](https://anilist.co/) — anime data and season membership.
 - [AIOmetadata](https://github.com/cedya77/aiometadata) and [Stremio](https://www.stremio.com/) — metadata integration and addon protocol.

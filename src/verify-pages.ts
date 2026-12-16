@@ -1,4 +1,4 @@
-import { KitsuLinks, kitsuIndex, snapshot } from "./mappings";
+import { CatalogLinks, catalogIndex, readOverrides, snapshot } from "./mappings";
 import { promises as fs } from "fs";
 import path from "path";
 import assert from "assert";
@@ -12,7 +12,7 @@ async function parallel(count: number, action: (index: number) => Promise<void>)
     }));
 }
 
-export async function verifyPages(root = process.cwd(), options: { kitsu?: KitsuLinks; output?: string; expectedId?: string } = {}) {
+export async function verifyPages(root = process.cwd(), options: { links?: CatalogLinks; output?: string; expectedId?: string } = {}) {
     const pageSize = PAGE_SIZE;
     const output = options.output || path.join(root, ".pages");
     const read = async (relative: string) => JSON.parse(await fs.readFile(path.join(output, relative), "utf8"));
@@ -22,7 +22,7 @@ export async function verifyPages(root = process.cwd(), options: { kitsu?: Kitsu
     const feed = "paginated";
     const manifest = await read("paginated/manifest.json");
     assert.equal(manifest.id, options.expectedId || "com.digizik.animes-season-addon.paginated");
-    assert.deepStrictEqual(manifest.idPrefixes, options.kitsu ? ["kitsu"] : ["anilist"]);
+    assert.deepStrictEqual(manifest.idPrefixes, options.links ? ["kitsu", "tt"] : ["anilist"]);
     assert.deepStrictEqual(original.idPrefixes, ["anilist"]);
 
     assert.equal(manifest.catalogs.length, original.catalogs.length);
@@ -50,8 +50,9 @@ export async function verifyPages(root = process.cwd(), options: { kitsu?: Kitsu
             for (const meta of source) validateMeta(meta, catalog.type);
             const seen = new Set<string>();
             let expected = source.flatMap((meta: any) => {
-                if (!options.kitsu) return [meta];
-                const id = options.kitsu.get(catalog.type + ":" + meta.id.slice(8));
+                if (!options.links) return [meta];
+                const id = options.links.get(catalog.type + ":" + meta.id.slice(8));
+                if (id) assert(/^kitsu:[1-9]\d*$/.test(id) || (catalog.type === "series" && /^tt\d{7,}$/.test(id)), "Invalid published ID: " + id);
                 return id ? [{ ...meta, id }] : [];
             }).filter((meta: any) => {
                 const key = `${meta.type}:${meta.id}`;
@@ -104,6 +105,10 @@ export async function verifyPages(root = process.cwd(), options: { kitsu?: Kitsu
 }
 
 if (require.main === module) fs.readFile(snapshot(process.cwd()), "utf8")
-    .then(data => verifyPages(process.cwd(), { kitsu: kitsuIndex(JSON.parse(data)) }))
-    .then(result => console.log(`Verified Kitsu export: ${JSON.stringify(result)}`))
+    .then(async data => {
+        const { fribb, parents } = JSON.parse(data);
+        const root = process.cwd();
+        return verifyPages(root, { links: catalogIndex(fribb, parents, await readOverrides(root)) });
+    })
+    .then(result => console.log(`Verified AIOMetadata export: ${JSON.stringify(result)}`))
     .catch(error => { console.error(error.message); process.exitCode = 1; });

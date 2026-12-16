@@ -40,7 +40,7 @@ export function query(year: number, season: Season | undefined, format?: TitleTy
     if (!Number.isSafeInteger(page) || page < 1) throw new Error("Invalid AniList page.");
     if (year < 2000 || year > (new Date()).getUTCFullYear()) throw new Error("Year must be between 2000 and now");
     const formatFilter = format === "movie" ? "format:MOVIE" : format === "series" ?
-        "format_in:[TV,TV_SHORT,OVA,SPECIAL,ONA]" : "format_in:[MOVIE,TV,TV_SHORT,OVA,SPECIAL,ONA]";
+        "format_in:[TV,ONA]" : "format_in:[MOVIE,TV,ONA]";
     return `query {
         Page(perPage: 50, page: ${page}) {
           pageInfo { hasNextPage }

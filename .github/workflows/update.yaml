@@ -47,7 +47,7 @@ jobs:
           else
             node build/src/index.js
           fi
-      - name: Build Kitsu catalogs using Fribb
+      - name: Build catalogs using Fribb and TheBeastLT
         run: |
           node build/src/build-pages.js
       - name: Verify source AniList identities
