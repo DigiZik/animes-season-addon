@@ -1,14 +1,10 @@
 # GitHub Pages catalog performance
 
-## TVDB parents with AniList fallback, 15 December 2026
+## Kitsu export, 16 December 2026
 
-The Node.js 24 build downloads one Kanso SQLite file. It published one manifest, four catalogs and 64 variants. The 12,889 source entries yielded 11,519 ranked entries after grouping within each variant. Of these, 7,323 used TVDB IDs and 4,196 used AniList IDs, with 8,054 distinct IDs overall.
+The single Fribb download supplied 10,444 distinct Kitsu IDs for 11,746 unique AniList titles. Across 64 lists, the builder published 11,395 of 12,889 entries. Titles can occur in multiple lists. The builder skips missing and conflicting associations.
 
-Generation produced 34,903 files and 329,489,837 uncompressed bytes before the workflow digest marker. The previous native build used 389,762,581 bytes, including complete copies of the source catalogs. Verification checks every generated offset and both filter orders against the source lists and the same Kanso snapshot.
-
-### Importer check
-
-AIOMetadata v4.3.1's external catalog parser ran in memory against all 11,519 cards. Stubbed metadata calls recorded the requested TVDB IDs. Simulated missing anime mappings exercised native fallback. The TVDB lookups included *Girls und Panzer* (262098), *The Prince of Tennis II* (254899), *Beyond Time’s Gaze* (472119) and *The Apothecary Diaries* (431162). This verifies importer routing only. Actual metadata, episode ordering and playback depend on the configured instance.
+The site contained 34,732 files totaling 328,508,525 bytes before the workflow digest marker. Verification checked every offset and both filter orders using the same Fribb snapshot. A separate traversal confirmed that all published IDs used the Kitsu prefix.
 
 ### Yearly query comparison
 

@@ -73,7 +73,7 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
     expect(result.bytes).toBeLessThan(1_000_000_000);
     const manifest = await json(".pages/paginated/manifest.json");
     expect(manifest.id).toBe("com.digizik.animes-season-addon.paginated");
-    expect(manifest.version).toBe("3.0.0");
+    expect(manifest.version).toBe("4.0.0");
     expect(manifest.name).toBe("Anime");
     for (let i = 0; i < catalogs.length; i++) {
         expect(manifest.catalogs[i].extra[0]).toEqual(catalogs[i].extra[0]);
@@ -300,32 +300,13 @@ it("discovers only available years while keeping every static offset and explici
     expect(first.files).toBeGreaterThan(0);
 });
 
-it("groups parents before paging, preserving rank, movies and unmapped series", async () => {
+it("publishes only Kitsu matches before paging and keeps movie IDs distinct", async () => {
     await fixture(Array.from({ length: 102 }, (_, i) => item(i)));
-    const parents = new Map([[item(0).id,"tvdb:472119"],[item(100).id,"tvdb:472119"]]);
-    await buildPages({ root, parents });
-    const first = await json(".pages/paginated/catalog/series/latest_anime_seasons.json");
-    expect(first.metas[0]).toEqual({ ...item(0), id: "tvdb:472119" });
-    expect(first.metas[1]).toEqual(item(1));
+    const kitsu = new Map<string,string>([["movie:1000000","kitsu:999"]]);
+    for (let i=1; i<=101; i++) kitsu.set("series:" + (1000000+i), "kitsu:" + i);
+    await buildPages({ root, kitsu });
     const next = await json(".pages/paginated/catalog/series/latest_anime_seasons/skip=100.json");
-    expect(next.metas).toEqual([item(101)]);
-    expect((await json(".pages/paginated/catalog/movie/latest_anime_seasons.json")).metas[0]).toEqual(item(0, "movie"));
-    await verifyPages(root, { parents });
-});
-
-it("resolves Kanso parents by direct ID then MAL rules without guessing conflicts", async () => {
-    const file = path.join(root, "fixture.db");
-    const db = new (require("node:sqlite").DatabaseSync)(file);
-    try {
-        db.exec(`CREATE TABLE anime (anilist_id, mal_id, thetvdb_id);
-            CREATE TABLE tvdb_rules (mal_id, tvdb_id);
-            INSERT INTO anime VALUES (188034,61227,NULL),(199068,62534,254899),
-                (205905,62340,472119),(213356,64398,472119),(1,1,NULL),(2,2,9),(2,3,10),(3,4,NULL);
-            INSERT INTO tvdb_rules VALUES (61227,262098),(61227,262098),(62534,411222),(1,2),(1,3);`);
-    } finally { db.close(); }
-    const { readParents } = await import("../src/kanso");
-    expect(Object.fromEntries(readParents(file))).toEqual({
-        "anilist:188034": "tvdb:262098", "anilist:199068": "tvdb:254899",
-        "anilist:205905": "tvdb:472119", "anilist:213356": "tvdb:472119"
-    });
+    expect(next.metas).toEqual([{ ...item(101), id: "kitsu:101" }]);
+    expect((await json(".pages/paginated/catalog/movie/latest_anime_seasons.json")).metas).toEqual([{ ...item(0,"movie"), id:"kitsu:999" }]);
+    await verifyPages(root, { kitsu });
 });

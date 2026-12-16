@@ -1,4 +1,4 @@
-import { databasePath, readParents } from "./kanso";
+import { KitsuLinks, kitsuIndex, snapshot } from "./mappings";
 import { promises as fs } from "fs";
 import path from "path";
 import assert from "assert";
@@ -12,7 +12,7 @@ async function parallel(count: number, action: (index: number) => Promise<void>)
     }));
 }
 
-export async function verifyPages(root = process.cwd(), options: { parents?: ReadonlyMap<string, string>; output?: string; expectedId?: string } = {}) {
+export async function verifyPages(root = process.cwd(), options: { kitsu?: KitsuLinks; output?: string; expectedId?: string } = {}) {
     const pageSize = PAGE_SIZE;
     const output = options.output || path.join(root, ".pages");
     const read = async (relative: string) => JSON.parse(await fs.readFile(path.join(output, relative), "utf8"));
@@ -22,7 +22,7 @@ export async function verifyPages(root = process.cwd(), options: { parents?: Rea
     const feed = "paginated";
     const manifest = await read("paginated/manifest.json");
     assert.equal(manifest.id, options.expectedId || "com.digizik.animes-season-addon.paginated");
-    assert.deepStrictEqual(manifest.idPrefixes, ["tvdb", "anilist"]);
+    assert.deepStrictEqual(manifest.idPrefixes, options.kitsu ? ["kitsu"] : ["anilist"]);
     assert.deepStrictEqual(original.idPrefixes, ["anilist"]);
 
     assert.equal(manifest.catalogs.length, original.catalogs.length);
@@ -49,9 +49,10 @@ export async function verifyPages(root = process.cwd(), options: { parents?: Rea
             const source = JSON.parse(sourceBytes.toString("utf8")).metas;
             for (const meta of source) validateMeta(meta, catalog.type);
             const seen = new Set<string>();
-            let expected = source.map((meta: any) => {
-                const id = catalog.type === "series" && options.parents?.get(meta.id);
-                return id ? { ...meta, id } : meta;
+            let expected = source.flatMap((meta: any) => {
+                if (!options.kitsu) return [meta];
+                const id = options.kitsu.get(catalog.type + ":" + meta.id.slice(8));
+                return id ? [{ ...meta, id }] : [];
             }).filter((meta: any) => {
                 const key = `${meta.type}:${meta.id}`;
                 if (seen.has(key)) return false;
@@ -102,6 +103,7 @@ export async function verifyPages(root = process.cwd(), options: { parents?: Rea
     return { catalogs: original.catalogs.length, variants, titles, pageSize, files, bytes };
 }
 
-if (require.main === module) verifyPages(process.cwd(), { parents: readParents(databasePath(process.cwd())) })
-    .then(result => console.log(`Verified hybrid export: ${JSON.stringify(result)}`))
+if (require.main === module) fs.readFile(snapshot(process.cwd()), "utf8")
+    .then(data => verifyPages(process.cwd(), { kitsu: kitsuIndex(JSON.parse(data)) }))
+    .then(result => console.log(`Verified Kitsu export: ${JSON.stringify(result)}`))
     .catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -2,7 +2,7 @@
 
 <img src="logo.png" alt="Anime Seasons logo" width="180">
 
-Browse anime by season or year using catalogs sourced from [AniList](https://anilist.co/). GitHub Pages serves TVDB series parents and native AniList fallback IDs for AIOMetadata.
+Browse anime by season or year using catalogs sourced from [AniList](https://anilist.co/). GitHub Pages serves only `kitsu:` catalog IDs for AIOMetadata.
 
 [![Publish catalogs](https://github.com/DigiZik/animes-season-addon/actions/workflows/update.yaml/badge.svg)](https://github.com/DigiZik/animes-season-addon/actions/workflows/update.yaml)
 
@@ -17,7 +17,7 @@ Browse anime by season or year using catalogs sourced from [AniList](https://ani
 
 3. Select the catalogs you want and save your configuration.
 
-The addon sends mapped series directly to [AIOMetadata’s standard metadata lookup](https://github.com/cedya77/aiometadata/blob/v4.3.1/addon/utils/stremthru.js#L228-L267). Unmapped series and movies enter its anime lookup with native AniList IDs. **Anime Stream Compatibility ID** controls the preferred episode ID format independently. For aired ordering, choose TVDB as the series and anime metadata provider and select Aired Order. Missing or inaccurate mappings can still affect grouping and playback.
+AIOMetadata receives Kitsu IDs for both series and movies. Its own settings and mappings determine parent grouping, episode ordering and stream IDs.
 
 **Migrating from an older import?** Refresh the paginated manifest and clear the affected catalog cache. Replace any old root or separate TVDB import with the URL above. Saved library and watch history associations may change when IDs change. The addon does not migrate them.
 
@@ -50,7 +50,7 @@ The repository keeps explicit year options in its source manifest. Only the pagi
 
 A current-year workflow refresh fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
 
-Each build downloads one [Kanso mappings database](https://github.com/Kanso-Project/database.anime.kanso/releases/latest). The build stops if the database cannot be downloaded or read. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online. There is no seasonal snapshot cache or automatic history refresh.
+Each build downloads the [Fribb anime list](https://github.com/Fribb/anime-lists) once. An unusable download stops publication. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online. There is no seasonal snapshot cache or automatic history refresh.
 
 ## Troubleshooting
 
@@ -59,8 +59,8 @@ Each build downloads one [Kanso mappings database](https://github.com/Kanso-Proj
 | Only one page of titles appears | Use the paginated manifest and an AIOmetadata page size of at most 100. Refresh the AIOmetadata catalog cache and client view. |
 | Titles don’t match the latest catalog | In AIOmetadata’s dashboard, use **Operations → Cache Management → Clear by ID** and preview the affected catalog ID before clearing it. Then reload the catalog in your client. |
 | Anime Years asks for a year | Refresh the imported manifest and clear any selected filter. |
-| Fewer titles than AniList | Refreshes exclude adult and unseasoned titles. Each catalog groups matching TVDB parents before pagination. AIOMetadata may apply additional filters. |
-| Artwork, details or playback are missing | Check AIOMetadata’s AniList mapping, selected metadata provider and stream compatibility settings. The catalog includes fallback titles, posters and years when available. |
+| Fewer titles than AniList | Refreshes exclude adult and unseasoned titles. Titles without an unambiguous Kitsu match are omitted. AIOMetadata may apply additional filters. |
+| Artwork, details or playback are missing | Check AIOMetadata’s Kitsu mapping, selected metadata provider and stream compatibility settings. The catalog includes fallback titles, posters and years when available. |
 | An update fails | Check the repository’s **Actions** tab. The last successful deployment remains available. |
 
 ## Host your own fork
@@ -90,9 +90,7 @@ The export supports normal first pages, explicit `skip=0`, integer offsets and b
 <details>
 <summary>How IDs and fallback metadata work</summary>
 
-For AniList series, the builder looks up `anime.thetvdb_id` by AniList ID. If missing, it joins `tvdb_rules` by MAL ID and uses a unique TVDB parent, including specials. Conflicting IDs at the selected priority fall back to the original AniList ID. AniList determines the movie or series type. Movies always keep their AniList IDs.
-
-Within each list, the first ranked card for a parent supplies the position, title, artwork and year. A sequel title can therefore open the parent show. Kanso season and episode numbers are ignored. AIOMetadata controls episode order and stream IDs. Specials may require enabling season zero in the client.
+The builder matches AniList IDs and media types against Fribb. It skips missing, ambiguous or shared Kitsu IDs. It keeps the first ranked occurrence of each matched ID before pagination. Titles, artwork and years come from AniList.
 
 </details>
 
@@ -110,11 +108,11 @@ npm run verify:pages
 
 `npm start` refreshes the current year; `npm start -- --history` refreshes all years from 2001. History refreshes are slower and restart from the beginning if they fail. Both modes finish their requested fetches before replacing catalog sources. Changed AniList data updates the source manifest timestamp; identical refreshes do not rewrite it.
 
-The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the build’s local `.cache/kanso.db`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
+The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the build’s local `.cache/fribb.json`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
 
 ## Credits
 
-- [Kanso](https://github.com/Kanso-Project/database.anime.kanso) — TVDB parent associations.
+- [Fribb](https://github.com/Fribb/anime-lists) — Kitsu ID associations.
 - [victorgveloso/animes-season-addon](https://github.com/victorgveloso/animes-season-addon) — original addon and historical catalogs.
 - [AniList](https://anilist.co/) — anime data and season membership.
 - [AIOmetadata](https://github.com/cedya77/aiometadata) and [Stremio](https://www.stremio.com/) — metadata integration and addon protocol.

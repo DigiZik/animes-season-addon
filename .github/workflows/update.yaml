@@ -47,7 +47,7 @@ jobs:
           else
             node build/src/index.js
           fi
-      - name: Build TVDB parents with AniList fallback
+      - name: Build Kitsu catalogs using Fribb
         run: |
           node build/src/build-pages.js
       - name: Verify source AniList identities

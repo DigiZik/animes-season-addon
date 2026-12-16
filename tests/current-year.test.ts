@@ -85,11 +85,14 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     await prepareCurrentYear(root, today);
     const network = jest.spyOn(global, "fetch").mockRejectedValue(new Error("Unexpected network request"));
     await write(".pages/tvdb/manifest.json", {});
-    await buildAllPages(root, today, new Map());
-    expect(network).not.toHaveBeenCalled();
-    expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["tvdb", "anilist"]);
+    const rows = ["TV","MOVIE"].flatMap((type, n) => [0,1,2,3,99].map(i =>
+        ({ type, anilist_id: 1000000 + i, kitsu_id: 1 + i + 100 * n })));
+    network.mockResolvedValueOnce(new Response(JSON.stringify(rows)));
+    await buildAllPages(root, today);
+    expect(network).toHaveBeenCalledTimes(1);
+    expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["kitsu"]);
     await expect(read(".pages/tvdb/manifest.json")).rejects.toMatchObject({ code: "ENOENT" });
-    expect((await verifyPages(root)).variants).toBe(64);
+    expect((await verifyPages(root, { kitsu: (await import("../src/mappings")).kitsuIndex(rows) })).variants).toBe(64);
     for (const type of ["series", "movie"]) {
         const base = `.pages/paginated/catalog/${type}/anime_years_${type}`;
         const first = await read(base + ".json");

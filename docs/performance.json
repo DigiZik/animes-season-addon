@@ -1,28 +1,21 @@
 {
-  "measuredOn": "2026-12-15",
+  "measuredOn": "2026-12-16",
   "node": "v24.12.0",
   "platform": "win32/x64",
   "artifact": {
-    "previousNativeBytes": 389762581,
-    "files": 34903,
-    "bytes": 329489837
+    "files": 34732,
+    "bytes": 328508525
   },
   "coverage": {
     "sourceEntries": 12889,
     "sourceUniqueTitles": 11746,
-    "publishedEntries": 11519,
-    "publishedUniqueIds": 8054,
-    "tvdbEntries": 7323,
-    "anilistEntries": 4196,
-    "duplicatesRemoved": 1370
+    "publishedEntries": 11395,
+    "publishedUniqueIds": 10444,
+    "kitsuEntries": 11395,
+    "omittedEntries": 1494
   },
   "build": {
     "mappingDownloads": 1,
     "variants": 64
-  },
-  "integration": {
-    "aiometadata": "4.3.1",
-    "providers": "stubbed",
-    "livePlaybackTested": false
   }
 }
