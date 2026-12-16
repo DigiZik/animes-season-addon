@@ -206,7 +206,7 @@
     {
       "id": "anilist:202717",
       "type": "movie",
-      "name": "Chiikawa: Ningyo no Shima no Himitsu",
+      "name": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202717-kHDn7BRiP9CR.jpg",
       "releaseInfo": "2026"
     },
@@ -267,17 +267,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:211232",
-      "type": "movie",
-      "name": "Majo no Tani no Yoru",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211232-Bthde3cpWCtq.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:198368",
       "type": "movie",
       "name": "Doraemon: Shin Nobita no Kaitei Kiganjou",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198368-uQ4yo55q9teU.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:211232",
+      "type": "movie",
+      "name": "Majo no Tani no Yoru",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211232-Bthde3cpWCtq.png",
       "releaseInfo": "2026"
     },
     {
