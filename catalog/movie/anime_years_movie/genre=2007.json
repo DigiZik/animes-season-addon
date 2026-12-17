@@ -120,17 +120,17 @@
       "releaseInfo": "2007"
     },
     {
-      "id": "anilist:2848",
-      "type": "movie",
-      "name": "Summer Days with Coo",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2848-byY6os6NuxRU.png",
-      "releaseInfo": "2007"
-    },
-    {
       "id": "anilist:2969",
       "type": "movie",
       "name": "Appleseed: Ex Machina",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2969-8rKdPrGZX9dt.jpg",
+      "releaseInfo": "2007"
+    },
+    {
+      "id": "anilist:2848",
+      "type": "movie",
+      "name": "Summer Days with Coo",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2848-byY6os6NuxRU.png",
       "releaseInfo": "2007"
     },
     {

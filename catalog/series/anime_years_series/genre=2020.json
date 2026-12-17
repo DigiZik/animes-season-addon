@@ -148,17 +148,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:114888",
-      "type": "series",
-      "name": "The Millionaire Detective - Balance: UNLIMITED",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114888-lgecUF3O1AWS.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:107201",
       "type": "series",
       "name": "In/Spectre",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107201-zQYOPotwmSXO.png",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:114888",
+      "type": "series",
+      "name": "The Millionaire Detective - Balance: UNLIMITED",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114888-lgecUF3O1AWS.png",
       "releaseInfo": "2020"
     },
     {
@@ -309,17 +309,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:116005",
-      "type": "series",
-      "name": "Noblesse",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116005-yfngIe9aBaJw.jpg",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:107871",
       "type": "series",
       "name": "Princess Connect! Re:Dive",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107871-ZOh7oeDd0kq9.png",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:116005",
+      "type": "series",
+      "name": "Noblesse",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116005-yfngIe9aBaJw.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -617,17 +617,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:109856",
-      "type": "series",
-      "name": "Listeners",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx109856-zDYLvuF4Vuno.jpg",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:112803",
       "type": "series",
       "name": "No Guns Life Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112803-GTBPrkKvlyV5.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:109856",
+      "type": "series",
+      "name": "Listeners",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx109856-zDYLvuF4Vuno.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -722,17 +722,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:104937",
-      "type": "series",
-      "name": "Lapis Re:LiGHTs",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104937-2TM6AffYAvxM.jpg",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:104391",
       "type": "series",
       "name": "If My Favorite Pop Idol Made It to the Budokan, I Would Die",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104391-5gOoFEMiSFg1.png",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:104937",
+      "type": "series",
+      "name": "Lapis Re:LiGHTs",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104937-2TM6AffYAvxM.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -820,17 +820,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:110130",
-      "type": "series",
-      "name": "TAMAYOMI: The Baseball Girls",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110130-QqvIQ5B2X3EJ.jpg",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:106154",
       "type": "series",
       "name": "Ghost in the Shell: SAC_2045",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx106154-14XxxKUUwh13.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:110130",
+      "type": "series",
+      "name": "TAMAYOMI: The Baseball Girls",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110130-QqvIQ5B2X3EJ.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -904,6 +904,13 @@
       "releaseInfo": "2020"
     },
     {
+      "id": "anilist:141950",
+      "type": "series",
+      "name": "False Memory",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141950-zAmZROOecLLP.jpg",
+      "releaseInfo": "2020"
+    },
+    {
       "id": "anilist:108629",
       "type": "series",
       "name": "Woodpecker Detective’s Office",
@@ -915,13 +922,6 @@
       "type": "series",
       "name": "Take My Brother Away! 4",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx120046-YWcYUdha79t5.jpg",
-      "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:141950",
-      "type": "series",
-      "name": "False Memory",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141950-zAmZROOecLLP.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -1002,17 +1002,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:123901",
-      "type": "series",
-      "name": "Kanojo, Okarishimasu Petit",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b123901-SE2GQngZ22fy.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:112033",
       "type": "series",
       "name": "Zenonzard: THE ANIMATION",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112033-OJCATuZi1FGz.png",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:123901",
+      "type": "series",
+      "name": "Kanojo, Okarishimasu Petit",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b123901-SE2GQngZ22fy.png",
       "releaseInfo": "2020"
     },
     {
@@ -1282,13 +1282,6 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:114841",
-      "type": "series",
-      "name": "Kidou Senshi Gundam G40",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114841-Dqc7DaPRdseF.jpg",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:114109",
       "type": "series",
       "name": "Dawang Bu Gaoxing",
@@ -1307,6 +1300,13 @@
       "type": "series",
       "name": "Spicy Girl",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116848-C8dwoS3QwrSs.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:114841",
+      "type": "series",
+      "name": "Kidou Senshi Gundam G40",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114841-Dqc7DaPRdseF.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -1331,18 +1331,18 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:116922",
-      "type": "series",
-      "name": "Katarina Nounai Kaigi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116922-dZAcMkAOW6wy.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:115877",
       "type": "series",
       "name": "Jintian Kaishi Zuo Mingxing",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx115877-NckVOpjicw9s.jpg",
       "releaseInfo": "2019"
+    },
+    {
+      "id": "anilist:116922",
+      "type": "series",
+      "name": "Katarina Nounai Kaigi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116922-dZAcMkAOW6wy.png",
+      "releaseInfo": "2020"
     },
     {
       "id": "anilist:162800",
@@ -1380,6 +1380,13 @@
       "releaseInfo": "2020"
     },
     {
+      "id": "anilist:121177",
+      "type": "series",
+      "name": "Wu Dong Qiankun 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121177-E9coc2I3sTVl.png",
+      "releaseInfo": "2020"
+    },
+    {
       "id": "anilist:131923",
       "type": "series",
       "name": "ID: INDEED",
@@ -1394,10 +1401,10 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:121177",
+      "id": "anilist:121684",
       "type": "series",
-      "name": "Wu Dong Qiankun 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121177-E9coc2I3sTVl.png",
+      "name": "Shiro, the Giant, and the Castle of Ice",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121684-VOEm4ipW5uoA.png",
       "releaseInfo": "2020"
     },
     {
@@ -1405,13 +1412,6 @@
       "type": "series",
       "name": "Eizouken Mini Anime",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116923-ASmRIGda4ZZb.png",
-      "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:121684",
-      "type": "series",
-      "name": "Shiro, the Giant, and the Castle of Ice",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121684-VOEm4ipW5uoA.png",
       "releaseInfo": "2020"
     },
     {
@@ -1457,6 +1457,13 @@
       "releaseInfo": "2020"
     },
     {
+      "id": "anilist:120300",
+      "type": "series",
+      "name": "Ling Long Part 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx120300-Bl2ADxY2MbdR.png",
+      "releaseInfo": "2020"
+    },
+    {
       "id": "anilist:134047",
       "type": "series",
       "name": "BLUE: line・step・brush",
@@ -1468,13 +1475,6 @@
       "type": "series",
       "name": "You Yao",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx115901-RifPwcXn4rtk.png",
-      "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:120300",
-      "type": "series",
-      "name": "Ling Long Part 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx120300-Bl2ADxY2MbdR.png",
       "releaseInfo": "2020"
     },
     {
@@ -1541,17 +1541,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:143391",
-      "type": "series",
-      "name": "Chiyuki no Fashion Check",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143391-iFj8UKciDab3.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:119924",
       "type": "series",
       "name": "Wu Shang Shen Di",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx119924-mHlNS3HujyKu.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:143391",
+      "type": "series",
+      "name": "Chiyuki no Fashion Check",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143391-iFj8UKciDab3.png",
       "releaseInfo": "2020"
     },
     {
@@ -1560,6 +1560,13 @@
       "name": "Koisuru Asteroid: KiraKira Zoukangou",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b114424-cl1NjmDfnExt.jpg",
       "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:113472",
+      "type": "series",
+      "name": "Youkai Watch Jam: Youkai Gakuen Y - N to no Souguu",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113472-eCohv2grT8J4.png",
+      "releaseInfo": "2019"
     },
     {
       "id": "anilist:124230",
@@ -1574,13 +1581,6 @@
       "name": "Don't Call Us A JUNK GAME!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx125870-P5e7zgZ0fQ7x.png",
       "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:113472",
-      "type": "series",
-      "name": "Youkai Watch Jam: Youkai Gakuen Y - N to no Souguu",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113472-eCohv2grT8J4.png",
-      "releaseInfo": "2019"
     },
     {
       "id": "anilist:119927",
@@ -1702,17 +1702,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:114562",
-      "type": "series",
-      "name": "Xue Ying Lingzhu: Qiyu Pian",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114562-1unfHq5iTWCh.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:99659",
       "type": "series",
       "name": "Chu Feng: Eden Zhi Zi",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx99659-4iWcXqN2m7GN.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:114562",
+      "type": "series",
+      "name": "Xue Ying Lingzhu: Qiyu Pian",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114562-1unfHq5iTWCh.png",
       "releaseInfo": "2020"
     },
     {
@@ -1758,17 +1758,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:127041",
-      "type": "series",
-      "name": "Monogatari wo kimi e. - Fukakai 2 Q1 Ending Animation",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx127041-HR9Q2iimt3ql.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:138687",
       "type": "series",
       "name": "\"RabbiTube\" Creator ni Chousen!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx138687-80kl9N7WQ6x1.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:127041",
+      "type": "series",
+      "name": "Monogatari wo kimi e. - Fukakai 2 Q1 Ending Animation",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx127041-HR9Q2iimt3ql.png",
       "releaseInfo": "2020"
     },
     {
@@ -1793,17 +1793,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:118630",
-      "type": "series",
-      "name": "Duel Masters King",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx118630-tSFqf4Qlgv1m.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:126650",
       "type": "series",
       "name": "Bottleman",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx126650-HLLWxMxOWGn6.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:118630",
+      "type": "series",
+      "name": "Duel Masters King",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx118630-tSFqf4Qlgv1m.png",
       "releaseInfo": "2020"
     },
     {
@@ -1877,17 +1877,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:117325",
-      "type": "series",
-      "name": "Puso Ni Comi: Okawari",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117325-f1ijlg6Ow73I.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:119926",
       "type": "series",
       "name": "Wan Jie Chun Qiu",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx119926-jnUUFCoAUglZ.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:117325",
+      "type": "series",
+      "name": "Puso Ni Comi: Okawari",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117325-f1ijlg6Ow73I.png",
       "releaseInfo": "2020"
     },
     {
@@ -2122,17 +2122,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:121215",
-      "type": "series",
-      "name": "Big Talk Youth Tour",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121215-cgBBv9wxRdAJ.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:115836",
       "type": "series",
       "name": "Music Up: Reborn",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx115836-tvTVtXuRYs55.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:121215",
+      "type": "series",
+      "name": "Big Talk Youth Tour",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121215-cgBBv9wxRdAJ.png",
       "releaseInfo": "2020"
     },
     {
@@ -2262,17 +2262,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:124243",
-      "type": "series",
-      "name": "Miao Qiansui de Chengnian Li",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124243-l3XnPAo8PL00.png",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:126168",
       "type": "series",
       "name": "Mottainai Baasan",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b126168-J8LyDc5qs4Dw.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:124243",
+      "type": "series",
+      "name": "Miao Qiansui de Chengnian Li",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124243-l3XnPAo8PL00.png",
       "releaseInfo": "2020"
     },
     {
@@ -2297,17 +2297,17 @@
       "releaseInfo": "2020"
     },
     {
-      "id": "anilist:155918",
-      "type": "series",
-      "name": "Yichang Shengwu Jianwen Lu Special",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155918-7Q2paD0Rawym.jpg",
-      "releaseInfo": "2020"
-    },
-    {
       "id": "anilist:117000",
       "type": "series",
       "name": "Guan Hai Ce 2nd Season",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117000-V92Bmf5eCZeP.jpg",
+      "releaseInfo": "2020"
+    },
+    {
+      "id": "anilist:155918",
+      "type": "series",
+      "name": "Yichang Shengwu Jianwen Lu Special",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155918-7Q2paD0Rawym.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -2332,17 +2332,17 @@
       "releaseInfo": "2019"
     },
     {
+      "id": "anilist:154156",
+      "type": "series",
+      "name": "Back to the Palace",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154156-oP087prodW6t.jpg",
+      "releaseInfo": "2020"
+    },
+    {
       "id": "anilist:119923",
       "type": "series",
       "name": "Qing Chi Hong Xiaodou Ba! 4",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b119923-vAUcL19pOWu0.jpg",
-      "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:149074",
-      "type": "series",
-      "name": "Asi Yu Xiao Liangdang",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx149074-PVM2LhqMGutn.png",
       "releaseInfo": "2020"
     },
     {
@@ -2353,17 +2353,17 @@
       "releaseInfo": "2020"
     },
     {
+      "id": "anilist:149074",
+      "type": "series",
+      "name": "Asi Yu Xiao Liangdang",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx149074-PVM2LhqMGutn.png",
+      "releaseInfo": "2020"
+    },
+    {
       "id": "anilist:200643",
       "type": "series",
       "name": "Kanojo wa Utau, Dakara Boku wa.",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b200643-9IYRuie7PsYH.png",
-      "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:154156",
-      "type": "series",
-      "name": "Back to the Palace",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154156-oP087prodW6t.jpg",
       "releaseInfo": "2020"
     },
     {
@@ -2376,7 +2376,7 @@
     {
       "id": "anilist:121392",
       "type": "series",
-      "name": "Xiao Cangshu Didi de  Chibo Richang",
+      "name": "Xiao Cangshu Didi de Chibo Richang",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121392-Fv3eBTpfE0AK.png",
       "releaseInfo": "2020"
     },
@@ -2444,6 +2444,13 @@
       "releaseInfo": "2020"
     },
     {
+      "id": "anilist:124204",
+      "type": "series",
+      "name": "Ruguo Lishi Shi Yi Qun Miao 5",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124204-2SbOm5gXfU5h.png",
+      "releaseInfo": "2020"
+    },
+    {
       "id": "anilist:120521",
       "type": "series",
       "name": "Sansan De Ezuoju Chufang",
@@ -2455,13 +2462,6 @@
       "type": "series",
       "name": "Gon De Hanta: Tata Turan Xiangdao",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx149345-G5Z5fKPLFgFy.png",
-      "releaseInfo": "2020"
-    },
-    {
-      "id": "anilist:124204",
-      "type": "series",
-      "name": "Ruguo Lishi Shi Yi Qun Miao 5",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124204-2SbOm5gXfU5h.png",
       "releaseInfo": "2020"
     },
     {

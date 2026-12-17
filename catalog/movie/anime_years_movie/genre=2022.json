@@ -169,17 +169,17 @@
       "releaseInfo": "2022"
     },
     {
-      "id": "anilist:138379",
-      "type": "movie",
-      "name": "Blue Thermal",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx138379-9oCYnGuO5bud.jpg",
-      "releaseInfo": "2022"
-    },
-    {
       "id": "anilist:117765",
       "type": "movie",
       "name": "BanG Dream! Poppin' Dream!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117765-R9vazugUMUE0.jpg",
+      "releaseInfo": "2022"
+    },
+    {
+      "id": "anilist:138379",
+      "type": "movie",
+      "name": "Blue Thermal",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx138379-9oCYnGuO5bud.jpg",
       "releaseInfo": "2022"
     },
     {
@@ -407,6 +407,13 @@
       "releaseInfo": "2022"
     },
     {
+      "id": "anilist:151779",
+      "type": "movie",
+      "name": "Boonie Bears: Back to Earth",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx151779-KhMZ4cr0IY33.png",
+      "releaseInfo": "2022"
+    },
+    {
       "id": "anilist:139669",
       "type": "movie",
       "name": "Xi Yangyang Yu Hui Tailang: Kuang Chu Weilai",
@@ -418,13 +425,6 @@
       "type": "movie",
       "name": "To the Bright Side",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx146582-Wxgdr9VeiDnw.jpg",
-      "releaseInfo": "2022"
-    },
-    {
-      "id": "anilist:151779",
-      "type": "movie",
-      "name": "Boonie Bears: Back to Earth",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx151779-KhMZ4cr0IY33.png",
       "releaseInfo": "2022"
     },
     {

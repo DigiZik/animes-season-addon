@@ -115,7 +115,7 @@
     {
       "id": "anilist:1614",
       "type": "series",
-      "name": "Captain Tsubasa",
+      "name": "Captain Tsubasa (2001)",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/1614-fRXNtx7QobbQ.jpg",
       "releaseInfo": "2001"
     },
@@ -302,17 +302,17 @@
       "releaseInfo": "2001"
     },
     {
-      "id": "anilist:4460",
-      "type": "series",
-      "name": "Kikumana",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/4460-dJTy6ocwVP1o.jpg",
-      "releaseInfo": "2001"
-    },
-    {
       "id": "anilist:799",
       "type": "series",
       "name": "Kokoro Toshokan",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/799-Ehd8ihDNBLCm.jpg",
+      "releaseInfo": "2001"
+    },
+    {
+      "id": "anilist:4460",
+      "type": "series",
+      "name": "Kikumana",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/4460-dJTy6ocwVP1o.jpg",
       "releaseInfo": "2001"
     },
     {
@@ -463,17 +463,17 @@
       "releaseInfo": "2001"
     },
     {
-      "id": "anilist:2259",
-      "type": "series",
-      "name": "Dr. Rin ni Kiitemite!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2259.jpg",
-      "releaseInfo": "2001"
-    },
-    {
       "id": "anilist:2362",
       "type": "series",
       "name": "RUN=DIM",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2362.jpg",
+      "releaseInfo": "2001"
+    },
+    {
+      "id": "anilist:2259",
+      "type": "series",
+      "name": "Dr. Rin ni Kiitemite!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2259.jpg",
       "releaseInfo": "2001"
     },
     {
@@ -554,17 +554,17 @@
       "releaseInfo": "2001"
     },
     {
-      "id": "anilist:10360",
-      "type": "series",
-      "name": "Kinniku Banzuke: Kongou-kun no Daibouken!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10360.jpg",
-      "releaseInfo": "2001"
-    },
-    {
       "id": "anilist:3290",
       "type": "series",
       "name": "Vampiyan Kids",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/3290.jpg",
+      "releaseInfo": "2001"
+    },
+    {
+      "id": "anilist:10360",
+      "type": "series",
+      "name": "Kinniku Banzuke: Kongou-kun no Daibouken!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10360.jpg",
       "releaseInfo": "2001"
     },
     {

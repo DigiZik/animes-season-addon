@@ -302,17 +302,17 @@
       "releaseInfo": "2002"
     },
     {
-      "id": "anilist:1685",
-      "type": "series",
-      "name": "Duel Masters",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1685-56q9vP5NAKd2.jpg",
-      "releaseInfo": "2002"
-    },
-    {
       "id": "anilist:327",
       "type": "series",
       "name": "Petite Princess Yucie",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx327-wiB9azurNfU3.png",
+      "releaseInfo": "2002"
+    },
+    {
+      "id": "anilist:1685",
+      "type": "series",
+      "name": "Duel Masters",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1685-56q9vP5NAKd2.jpg",
       "releaseInfo": "2002"
     },
     {

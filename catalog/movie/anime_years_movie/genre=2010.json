@@ -253,17 +253,17 @@
       "releaseInfo": "2010"
     },
     {
-      "id": "anilist:9861",
-      "type": "movie",
-      "name": "Anime Tenchou Movie",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/9861.jpg",
-      "releaseInfo": "2010"
-    },
-    {
       "id": "anilist:8134",
       "type": "movie",
       "name": "Sergeant Keroro: The Super Duper Movie 5",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx8134-mXWFfToczIbd.jpg",
+      "releaseInfo": "2010"
+    },
+    {
+      "id": "anilist:9861",
+      "type": "movie",
+      "name": "Anime Tenchou Movie",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/9861.jpg",
       "releaseInfo": "2010"
     },
     {

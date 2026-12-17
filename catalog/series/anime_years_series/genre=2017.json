@@ -337,17 +337,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:98292",
-      "type": "series",
-      "name": "NEW GAME!!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98292-jY1lqjOBBQs4.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:97663",
       "type": "series",
       "name": "Knight's & Magic",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97663-4TMJDIpm3toz.png",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:98292",
+      "type": "series",
+      "name": "NEW GAME!!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98292-jY1lqjOBBQs4.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -708,13 +708,6 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:97979",
-      "type": "series",
-      "name": "Fastest Finger First",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97979-H318A31npNCh.png",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:97984",
       "type": "series",
       "name": "Altair: A Record of Battles",
@@ -722,10 +715,10 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:99796",
+      "id": "anilist:97979",
       "type": "series",
-      "name": "GARO -VANISHING LINE-",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b99796-rzZSKHBRIn6E.png",
+      "name": "Fastest Finger First",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97979-H318A31npNCh.png",
       "releaseInfo": "2017"
     },
     {
@@ -733,6 +726,13 @@
       "type": "series",
       "name": "Angel's 3Piece!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx97683-UOTfBliOP0mK.jpg",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:99796",
+      "type": "series",
+      "name": "GARO -VANISHING LINE-",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b99796-rzZSKHBRIn6E.png",
       "releaseInfo": "2017"
     },
     {
@@ -869,18 +869,18 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:98144",
-      "type": "series",
-      "name": "MAGICAL CIRCLE GURU-GURU",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98144-HSKSb1FD5Vzm.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:98629",
       "type": "series",
       "name": "Rage of Bahamut: Genesis - Short Story",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx98629-YNcvPEHSTvBt.jpg",
       "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:98144",
+      "type": "series",
+      "name": "MAGICAL CIRCLE GURU-GURU",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98144-HSKSb1FD5Vzm.jpg",
+      "releaseInfo": "2017"
     },
     {
       "id": "anilist:100296",
@@ -953,6 +953,13 @@
       "releaseInfo": "2017"
     },
     {
+      "id": "anilist:98186",
+      "type": "series",
+      "name": "Youjo Shenki",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/98186-2s9zyDfRAvrr.png",
+      "releaseInfo": "2017"
+    },
+    {
       "id": "anilist:97853",
       "type": "series",
       "name": "Mobile Suit Gundam Thunderbolt 2",
@@ -964,13 +971,6 @@
       "type": "series",
       "name": "Atom: The Beginning",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21830-cF5rYbbDElYZ.png",
-      "releaseInfo": "2017"
-    },
-    {
-      "id": "anilist:98186",
-      "type": "series",
-      "name": "Youjo Shenki",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/98186-2s9zyDfRAvrr.png",
       "releaseInfo": "2017"
     },
     {
@@ -1303,17 +1303,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:98697",
-      "type": "series",
-      "name": "Kemono Friends: Basuteki",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx98697-kJPTG7hOrA2c.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:98069",
       "type": "series",
       "name": "Monster Strike the Anime 2nd Season",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx98069-9KME3HrudKR3.jpg",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:98697",
+      "type": "series",
+      "name": "Kemono Friends: Basuteki",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx98697-kJPTG7hOrA2c.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -1373,17 +1373,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:98739",
-      "type": "series",
-      "name": "Seizei Ganbare! Mahou Shoujo Kurumi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98739-ISLQ0gWHczaG.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:102462",
       "type": "series",
       "name": "Dou Po Cangqiong Specials",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx102462-qZ9qadiAU0zo.png",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:98739",
+      "type": "series",
+      "name": "Seizei Ganbare! Mahou Shoujo Kurumi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98739-ISLQ0gWHczaG.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -1394,17 +1394,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:100262",
-      "type": "series",
-      "name": "Monster Strike the Animation: The Fading Cosmos",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/100262-1VMMC4Usz9Ft.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:158627",
       "type": "series",
       "name": "Dungeon Meshi: Senshi no Kantan Cooking!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b158627-0MPil8prYOQu.jpg",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:100262",
+      "type": "series",
+      "name": "Monster Strike the Animation: The Fading Cosmos",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/100262-1VMMC4Usz9Ft.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -1905,17 +1905,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:119788",
-      "type": "series",
-      "name": "Chizu no Nai Bouken",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx119788-M8a37nwddoKe.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:102055",
       "type": "series",
       "name": "Mu Wang Zhi Wang: Han Tie Dou",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx102055-OhIew9o6zUvg.jpg",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:119788",
+      "type": "series",
+      "name": "Chizu no Nai Bouken",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx119788-M8a37nwddoKe.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -1933,13 +1933,6 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:102454",
-      "type": "series",
-      "name": "SLIDE",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/102454-gmr1k5Vsd0M0.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:104395",
       "type": "series",
       "name": "Marumofubiyori",
@@ -1947,10 +1940,10 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:98467",
+      "id": "anilist:102454",
       "type": "series",
-      "name": "Zo Zo Zo Zombie-kun",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/98467-F6ucY8lfuC1y.jpg",
+      "name": "SLIDE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/102454-gmr1k5Vsd0M0.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -1958,6 +1951,13 @@
       "type": "series",
       "name": "Di Ling Qu",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b110404-NDqjtDxd6V3Y.jpg",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:98467",
+      "type": "series",
+      "name": "Zo Zo Zo Zombie-kun",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/98467-F6ucY8lfuC1y.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -2136,17 +2136,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:121293",
-      "type": "series",
-      "name": "Tianxin Gege 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121293-5hXWGZonOAZo.jpg",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:129177",
       "type": "series",
       "name": "Baolie Feiche Ⅱ: Xing Neng Juexing",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129177-kiq4FmikAdlF.jpg",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:121293",
+      "type": "series",
+      "name": "Tianxin Gege 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121293-5hXWGZonOAZo.jpg",
       "releaseInfo": "2017"
     },
     {
@@ -2171,6 +2171,13 @@
       "releaseInfo": "2017"
     },
     {
+      "id": "anilist:155254",
+      "type": "series",
+      "name": "Shenming Zhi Zhou 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155254-VBj0GrAP6tBq.png",
+      "releaseInfo": "2017"
+    },
+    {
       "id": "anilist:131722",
       "type": "series",
       "name": "Pleasant Goat and Big Big Wolf: Adventures in the Sea",
@@ -2182,13 +2189,6 @@
       "type": "series",
       "name": "Yin Hu Shang Chu Qing Hou Yu",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129732-2w0GGiPkLyNh.png",
-      "releaseInfo": "2017"
-    },
-    {
-      "id": "anilist:155254",
-      "type": "series",
-      "name": "Shenming Zhi Zhou 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155254-VBj0GrAP6tBq.png",
       "releaseInfo": "2017"
     },
     {
@@ -2241,17 +2241,17 @@
       "releaseInfo": "2017"
     },
     {
-      "id": "anilist:129491",
-      "type": "series",
-      "name": "Guobao Te Gong 4",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129491-ST10rWOqgc5d.png",
-      "releaseInfo": "2017"
-    },
-    {
       "id": "anilist:188037",
       "type": "series",
       "name": "Butt Detective “Auto Rickshaw Chase in Port Town”",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b188037-M0Ri6Gg1I2tO.png",
+      "releaseInfo": "2017"
+    },
+    {
+      "id": "anilist:129491",
+      "type": "series",
+      "name": "Guobao Te Gong 4",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129491-ST10rWOqgc5d.png",
       "releaseInfo": "2017"
     },
     {

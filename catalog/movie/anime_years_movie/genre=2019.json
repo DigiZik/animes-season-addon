@@ -316,17 +316,17 @@
       "releaseInfo": "2019"
     },
     {
-      "id": "anilist:108735",
-      "type": "movie",
-      "name": "BanG Dream! FILM LIVE",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108735-eG8QTdkk1lmq.jpg",
-      "releaseInfo": "2019"
-    },
-    {
       "id": "anilist:112135",
       "type": "movie",
       "name": "In This Corner (and Other Corners) of the World",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112135-SZwCaYm8WwR0.png",
+      "releaseInfo": "2019"
+    },
+    {
+      "id": "anilist:108735",
+      "type": "movie",
+      "name": "BanG Dream! FILM LIVE",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108735-eG8QTdkk1lmq.jpg",
       "releaseInfo": "2019"
     },
     {

@@ -155,17 +155,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:153406",
-      "type": "series",
-      "name": "Tower of God Season 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx153406-dU2RLKgMUF2U.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:169755",
       "type": "series",
       "name": "BLEACH: Thousand-Year Blood War - The Conflict",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169755-Rqb7MjnzdTc6.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:153406",
+      "type": "series",
+      "name": "Tower of God Season 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx153406-dU2RLKgMUF2U.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -309,17 +309,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:156023",
-      "type": "series",
-      "name": "An Archdemon's Dilemma: How to Love Your Elf Bride",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156023-cY4NC8gCcAg7.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:164702",
       "type": "series",
       "name": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx164702-FjpM96MPdzVm.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:156023",
+      "type": "series",
+      "name": "An Archdemon's Dilemma: How to Love Your Elf Bride",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156023-cY4NC8gCcAg7.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -330,17 +330,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:158417",
-      "type": "series",
-      "name": "Go! Go! Loser Ranger!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158417-Ii0DOFwNim0A.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:162780",
       "type": "series",
       "name": "Gushing Over Magical Girls",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx162780-brAdNEROhZdG.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:158417",
+      "type": "series",
+      "name": "Go! Go! Loser Ranger!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158417-Ii0DOFwNim0A.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -407,17 +407,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:158559",
-      "type": "series",
-      "name": "2.5 Dimensional Seduction",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158559-yCnnnedsSCie.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:173693",
       "type": "series",
       "name": "Loner Life in Another World",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx173693-tRLdDE1BieXe.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:158559",
+      "type": "series",
+      "name": "2.5 Dimensional Seduction",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158559-yCnnnedsSCie.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -456,13 +456,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:163078",
-      "type": "series",
-      "name": "Jellyfish Can’t Swim in the Night",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx163078-akhThKoWpWOb.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:163135",
       "type": "series",
       "name": "DEMON LORD 2099",
@@ -470,10 +463,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:166710",
+      "id": "anilist:163078",
       "type": "series",
-      "name": "Suicide Squad ISEKAI",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166710-3G2croXhaCOm.jpg",
+      "name": "Jellyfish Can’t Swim in the Night",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx163078-akhThKoWpWOb.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -481,6 +474,13 @@
       "type": "series",
       "name": "Banished from the Hero’s Party, I Decided to Live a Quiet Life in the Countryside Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156131-aZPpDX61BIeo.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:166710",
+      "type": "series",
+      "name": "Suicide Squad ISEKAI",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166710-3G2croXhaCOm.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -582,17 +582,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:156891",
-      "type": "series",
-      "name": "The Weakest Tamer Began a Journey to Pick Up Trash",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156891-bw91QNdptQEG.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:178434",
       "type": "series",
       "name": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178434-UtRCL4WqNcgv.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:156891",
+      "type": "series",
+      "name": "The Weakest Tamer Began a Journey to Pick Up Trash",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156891-bw91QNdptQEG.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -610,17 +610,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:155890",
-      "type": "series",
-      "name": "BARTENDER Glass of God",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b155890-PN3wsgVDofhB.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:168138",
       "type": "series",
       "name": "Grandpa and Grandma Turn Young Again",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168138-jgMSP1rDkJhs.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:155890",
+      "type": "series",
+      "name": "BARTENDER Glass of God",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b155890-PN3wsgVDofhB.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -638,17 +638,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:162985",
-      "type": "series",
-      "name": "Metallic Rouge",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx162985-3J7PrG5oO67v.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:151380",
       "type": "series",
       "name": "Date A Live V",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx151380-gvN5PjrybTw2.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:162985",
+      "type": "series",
+      "name": "Metallic Rouge",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx162985-3J7PrG5oO67v.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -743,10 +743,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:155657",
+      "id": "anilist:166910",
       "type": "series",
-      "name": "Train to the End of the World",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155657-LubJGspNMDPA.jpg",
+      "name": "The Fable",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166910-wI4LacRXICtI.png",
       "releaseInfo": "2024"
     },
     {
@@ -757,10 +757,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:166910",
+      "id": "anilist:155657",
       "type": "series",
-      "name": "The Fable",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166910-wI4LacRXICtI.png",
+      "name": "Train to the End of the World",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155657-LubJGspNMDPA.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -841,17 +841,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:166522",
-      "type": "series",
-      "name": "'Tis Time for \"Torture,\" Princess",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166522-pUnBSDFzs9DD.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:169927",
       "type": "series",
       "name": "Studio Apartment, Good Lighting, Angel Included",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169927-3FwBuKn4x5LL.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:166522",
+      "type": "series",
+      "name": "'Tis Time for \"Torture,\" Princess",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166522-pUnBSDFzs9DD.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -876,17 +876,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:154963",
-      "type": "series",
-      "name": "ATRI -My Dear Moments-",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154963-Ju6Ey3P5YHs2.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:166715",
       "type": "series",
       "name": "Black Butler: Public School Arc",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166715-humnzscIw7SC.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:154963",
+      "type": "series",
+      "name": "ATRI -My Dear Moments-",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154963-Ju6Ey3P5YHs2.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -946,18 +946,18 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:157371",
-      "type": "series",
-      "name": "Bye Bye, Earth",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx157371-PisPkeSNP9HL.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:156110",
       "type": "series",
       "name": "The Daily Life of the Immortal King Season 4",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b156110-LN58r4yQpDGV.jpg",
       "releaseInfo": "2023"
+    },
+    {
+      "id": "anilist:157371",
+      "type": "series",
+      "name": "Bye Bye, Earth",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx157371-PisPkeSNP9HL.jpg",
+      "releaseInfo": "2024"
     },
     {
       "id": "anilist:171038",
@@ -1051,17 +1051,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:168500",
-      "type": "series",
-      "name": "Demon Lord, Retry! R",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168500-wwpXjBBlXDpx.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:170503",
       "type": "series",
       "name": "YATAGARASU: The Raven Does Not Choose Its Master",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170503-PCr24JL8F8f9.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:168500",
+      "type": "series",
+      "name": "Demon Lord, Retry! R",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168500-wwpXjBBlXDpx.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1170,17 +1170,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:169698",
-      "type": "series",
-      "name": "Tadaima, Okaeri",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169698-pmIhuxlGufON.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:165314",
       "type": "series",
       "name": "Pon no Michi",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx165314-oHSkxN95nSsx.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:169698",
+      "type": "series",
+      "name": "Tadaima, Okaeri",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169698-pmIhuxlGufON.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1261,17 +1261,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:176660",
-      "type": "series",
-      "name": "Sengoku Youko: The Thousandfold Chaos Arc",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176660-4sDfmx2fOZRJ.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:169692",
       "type": "series",
       "name": "KENGAN ASHURA Season 2 Part.2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169692-0ThKwgfrIpvp.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:176660",
+      "type": "series",
+      "name": "Sengoku Youko: The Thousandfold Chaos Arc",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176660-4sDfmx2fOZRJ.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1303,17 +1303,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:174070",
-      "type": "series",
-      "name": "Tasuketsu -Fate of the Majority-",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174070-mrec0spMuATz.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:171115",
       "type": "series",
       "name": "Rising Impact",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171115-IApjErPwc7oV.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:174070",
+      "type": "series",
+      "name": "Tasuketsu -Fate of the Majority-",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174070-mrec0spMuATz.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1352,17 +1352,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:173263",
-      "type": "series",
-      "name": "Tohai - Ura Rate Mahjong Tohai Roku",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx173263-c3geIX7XVEcH.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:182445",
       "type": "series",
       "name": "Scissor Seven Season 5",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182445-pHkLtguNcxWC.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:173263",
+      "type": "series",
+      "name": "Tohai - Ura Rate Mahjong Tohai Roku",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx173263-c3geIX7XVEcH.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1478,17 +1478,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:177106",
-      "type": "series",
-      "name": "Garouden: The Way of the Lone Wolf",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177106-xXjCfOXvYoa7.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:184560",
       "type": "series",
       "name": "Rising Impact Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184560-Uo7JWmrNs3sw.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:177106",
+      "type": "series",
+      "name": "Garouden: The Way of the Lone Wolf",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177106-xXjCfOXvYoa7.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1527,17 +1527,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:154195",
-      "type": "series",
-      "name": "Grendizer U",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154195-N6OlozyNN3ZN.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:175052",
       "type": "series",
       "name": "The Girl Downstairs SP",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx175052-GsqkZ8XxuNHc.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:154195",
+      "type": "series",
+      "name": "Grendizer U",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154195-N6OlozyNN3ZN.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1590,17 +1590,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:165810",
-      "type": "series",
-      "name": "The Prince of Tennis II U-17 World Cup Semifinal",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx165810-xEt3MeCRRRev.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:168105",
       "type": "series",
       "name": "Slay The Gods",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168105-NH0EUR2yHH3M.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:165810",
+      "type": "series",
+      "name": "The Prince of Tennis II U-17 World Cup Semifinal",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx165810-xEt3MeCRRRev.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1618,17 +1618,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:174439",
-      "type": "series",
-      "name": "Yu-Gi-Oh Card Game 25 Shuunen Tokubetsu Eizou: Yu-Gi-Oh! CARD GAME - THE CHRONICLES",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174439-yvywOl3pFvYX.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:175533",
       "type": "series",
       "name": "THE iDOLM@Ster SHINY COLORS Season 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx175533-p3Oq5xfbYycS.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:174439",
+      "type": "series",
+      "name": "Yu-Gi-Oh Card Game 25 Shuunen Tokubetsu Eizou: Yu-Gi-Oh! CARD GAME - THE CHRONICLES",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174439-yvywOl3pFvYX.png",
       "releaseInfo": "2024"
     },
     {
@@ -1648,7 +1648,7 @@
     {
       "id": "anilist:175473",
       "type": "series",
-      "name": "Duel Masters LOST:  Tsuioku no Suishou",
+      "name": "Duel Masters LOST: Tsuioku no Suishou",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx175473-GZVodFQ3gqJb.jpg",
       "releaseInfo": "2024"
     },
@@ -1737,6 +1737,13 @@
       "releaseInfo": "2024"
     },
     {
+      "id": "anilist:204762",
+      "type": "series",
+      "name": "Enter the Garden",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204762-5TGKxC1rY63P.jpg",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:137696",
       "type": "series",
       "name": "Another Journey to the West",
@@ -1751,13 +1758,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:204762",
-      "type": "series",
-      "name": "Enter the Garden",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204762-5TGKxC1rY63P.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:175137",
       "type": "series",
       "name": "Nights with a Cat Season 3",
@@ -1765,17 +1765,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:176529",
-      "type": "series",
-      "name": "WcDonald's",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176529-HNwNqG5EbEB7.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:172187",
       "type": "series",
       "name": "Shadowverse Flame: Arc-hen",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx172187-jy46HFMns8SD.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:176529",
+      "type": "series",
+      "name": "WcDonald's",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176529-HNwNqG5EbEB7.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -1821,17 +1821,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:168132",
-      "type": "series",
-      "name": "Zhu Xian 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168132-ts1Lo9xXrwQO.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:174702",
       "type": "series",
       "name": "Agate 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174702-bD37LmxpkB3J.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:168132",
+      "type": "series",
+      "name": "Zhu Xian 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168132-ts1Lo9xXrwQO.png",
       "releaseInfo": "2024"
     },
     {
@@ -1891,13 +1891,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:168097",
-      "type": "series",
-      "name": "Changsheng Jie",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168097-UDksSbfdb1Hm.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:185723",
       "type": "series",
       "name": "Rakshasa Street S4",
@@ -1905,17 +1898,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:174913",
+      "id": "anilist:168097",
       "type": "series",
-      "name": "Kagaku×Bouken Survival!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174913-xwwD9Q2GteBR.png",
-      "releaseInfo": "2024"
-    },
-    {
-      "id": "anilist:181837",
-      "type": "series",
-      "name": "Long Zhong Ren",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181837-T2MSItBKtYhB.png",
+      "name": "Changsheng Jie",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168097-UDksSbfdb1Hm.png",
       "releaseInfo": "2024"
     },
     {
@@ -1926,10 +1912,24 @@
       "releaseInfo": "2024"
     },
     {
+      "id": "anilist:181837",
+      "type": "series",
+      "name": "Long Zhong Ren",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181837-T2MSItBKtYhB.png",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:184373",
       "type": "series",
       "name": "éphémère",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184373-YmulsRAhpRzD.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:174913",
+      "type": "series",
+      "name": "Kagaku×Bouken Survival!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174913-xwwD9Q2GteBR.png",
       "releaseInfo": "2024"
     },
     {
@@ -1975,17 +1975,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:137718",
-      "type": "series",
-      "name": "TAISU PROJECT",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137718-SD9tFLjpHvo8.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:188453",
       "type": "series",
       "name": "Honkai: Star Rail - Cosmic Ninjutsu Inscriptions — Havoc Exorcism: Lunar Vileslayer Scroll",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188453-UXOnDvunHdgh.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:137718",
+      "type": "series",
+      "name": "TAISU PROJECT",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137718-SD9tFLjpHvo8.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2000,13 +2000,6 @@
       "type": "series",
       "name": "Horangi Deureowayo",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168630-pQdeuhnZKwFy.jpg",
-      "releaseInfo": "2024"
-    },
-    {
-      "id": "anilist:173534",
-      "type": "series",
-      "name": "Odekake Kozame × Chiba-ken Kuro Ajillo",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx173534-k3Frh32dmGMe.png",
       "releaseInfo": "2024"
     },
     {
@@ -2028,6 +2021,13 @@
       "type": "series",
       "name": "Honkai: Star Rail - Harmony Greets the New Year",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184751-XksFsaXHmfya.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:173534",
+      "type": "series",
+      "name": "Odekake Kozame × Chiba-ken Kuro Ajillo",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx173534-k3Frh32dmGMe.png",
       "releaseInfo": "2024"
     },
     {
@@ -2073,17 +2073,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:141913",
-      "type": "series",
-      "name": "Fanpai Chushihua",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141913-pLkhRAMBr9zU.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:174722",
       "type": "series",
       "name": "Fabulous Beasts 3",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174722-0FYs0b6zALL1.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:141913",
+      "type": "series",
+      "name": "Fanpai Chushihua",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141913-pLkhRAMBr9zU.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2150,10 +2150,24 @@
       "releaseInfo": "2024"
     },
     {
+      "id": "anilist:182556",
+      "type": "series",
+      "name": "Big Brother 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182556-ezf3TL6U9Lyc.jpg",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:156095",
       "type": "series",
       "name": "Xuwu Bianjing",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156095-cWGfaBKBt8bK.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:179916",
+      "type": "series",
+      "name": "Ling Wu Dalu",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b179916-DAODMjpQq5ba.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2164,20 +2178,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:182556",
-      "type": "series",
-      "name": "Big Brother 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182556-ezf3TL6U9Lyc.jpg",
-      "releaseInfo": "2024"
-    },
-    {
-      "id": "anilist:185722",
-      "type": "series",
-      "name": "Zanting! Zhi Xu Chongzu",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185722-u61YRksNdMAF.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:182563",
       "type": "series",
       "name": "Wanmei Shijie Movie: Huo Zhi Huijin",
@@ -2185,10 +2185,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:179916",
+      "id": "anilist:185722",
       "type": "series",
-      "name": "Ling Wu Dalu",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b179916-DAODMjpQq5ba.jpg",
+      "name": "Zanting! Zhi Xu Chongzu",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185722-u61YRksNdMAF.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2241,17 +2241,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:141856",
-      "type": "series",
-      "name": "Da Yuzhou Shidai",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141856-jbSZrqFiGEGq.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:185725",
       "type": "series",
       "name": "Dushi Gu Xian Yi",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185725-wRWiiEMSe81E.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:141856",
+      "type": "series",
+      "name": "Da Yuzhou Shidai",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141856-jbSZrqFiGEGq.png",
       "releaseInfo": "2024"
     },
     {
@@ -2262,17 +2262,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:156079",
-      "type": "series",
-      "name": "Yiren Jun Moxie",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156079-ofJrxC7tNjX4.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:156103",
       "type": "series",
       "name": "Hui Ming: Fenghuo Sanyue",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156103-MwIw1xSkE0rf.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:156079",
+      "type": "series",
+      "name": "Yiren Jun Moxie",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156079-ofJrxC7tNjX4.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2283,17 +2283,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:141883",
-      "type": "series",
-      "name": "Blader Soul",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141883-oiU5rEinGMnz.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:185727",
       "type": "series",
       "name": "Spy x Sect",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185727-1LogBq4yisA3.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:141883",
+      "type": "series",
+      "name": "Blader Soul",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141883-oiU5rEinGMnz.png",
       "releaseInfo": "2024"
     },
     {
@@ -2325,17 +2325,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:141923",
-      "type": "series",
-      "name": "Shen Zhiyi Jiao",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b141923-4cUcS64ZU1tu.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:141917",
       "type": "series",
       "name": "Hu x He Yao Shi Lu",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b141917-ZgKG6xguurtP.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:141923",
+      "type": "series",
+      "name": "Shen Zhiyi Jiao",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b141923-4cUcS64ZU1tu.png",
       "releaseInfo": "2024"
     },
     {
@@ -2374,13 +2374,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:177496",
-      "type": "series",
-      "name": "The Hidden Sect Leader",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177496-AQJHIUfCNM0J.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:168243",
       "type": "series",
       "name": "Wu Ni",
@@ -2388,10 +2381,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:168240",
+      "id": "anilist:177496",
       "type": "series",
-      "name": "San Xiu Zhi Wang",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168240-tfl4b3BAwny9.png",
+      "name": "The Hidden Sect Leader",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177496-AQJHIUfCNM0J.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2402,10 +2395,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:177444",
+      "id": "anilist:168240",
       "type": "series",
-      "name": "Wangu Kuang Di",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b177444-bysrYkQw63oS.jpg",
+      "name": "San Xiu Zhi Wang",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx168240-tfl4b3BAwny9.png",
       "releaseInfo": "2024"
     },
     {
@@ -2413,6 +2406,13 @@
       "type": "series",
       "name": "A Moment but Forever",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166418-rqnQuBVIXQ9F.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:177444",
+      "type": "series",
+      "name": "Wangu Kuang Di",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b177444-bysrYkQw63oS.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2493,11 +2493,11 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:137747",
+      "id": "anilist:166414",
       "type": "series",
-      "name": "Zhen Dao Ge 2",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137747-1oWrwORG8ZDb.png",
-      "releaseInfo": "2023"
+      "name": "Tianting Banzhuan Xia",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166414-WwOsXWoYrZBu.jpg",
+      "releaseInfo": "2024"
     },
     {
       "id": "anilist:155315",
@@ -2507,11 +2507,11 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:166414",
+      "id": "anilist:137747",
       "type": "series",
-      "name": "Tianting Banzhuan Xia",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx166414-WwOsXWoYrZBu.jpg",
-      "releaseInfo": "2024"
+      "name": "Zhen Dao Ge 2",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137747-1oWrwORG8ZDb.png",
+      "releaseInfo": "2023"
     },
     {
       "id": "anilist:137649",
@@ -2535,6 +2535,13 @@
       "releaseInfo": "2024"
     },
     {
+      "id": "anilist:181834",
+      "type": "series",
+      "name": "Lu Di Jian Xian",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181834-h74RmcZl5E85.png",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:189834",
       "type": "series",
       "name": "Naoe-kun wa Yasesasetai. (ONA)",
@@ -2542,10 +2549,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:181834",
+      "id": "anilist:177061",
       "type": "series",
-      "name": "Lu Di Jian Xian",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181834-h74RmcZl5E85.png",
+      "name": "Elise's Karute",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177061-qFIEElZkT7G3.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:185669",
+      "type": "series",
+      "name": "Nanashi Kaidan 3rd Season",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185669-FSL1iKgP3a25.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2563,24 +2577,17 @@
       "releaseInfo": "2023"
     },
     {
-      "id": "anilist:177061",
-      "type": "series",
-      "name": "Elise's Karute",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177061-qFIEElZkT7G3.png",
-      "releaseInfo": "2024"
-    },
-    {
-      "id": "anilist:185669",
-      "type": "series",
-      "name": "Nanashi Kaidan 3rd Season",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185669-FSL1iKgP3a25.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:137647",
       "type": "series",
       "name": "Taiping Tianshu: Jiang Hun Juexing",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137647-LHL0fGXBiwOp.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:184372",
+      "type": "series",
+      "name": "Wujin Shenyu",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b184372-inoc4rq0yNYs.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2598,10 +2605,10 @@
       "releaseInfo": "2023"
     },
     {
-      "id": "anilist:184372",
+      "id": "anilist:185831",
       "type": "series",
-      "name": "Wujin Shenyu",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b184372-inoc4rq0yNYs.jpg",
+      "name": "Wo Neng Wuxian Dunwu",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185831-t4q34qk75wY9.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2609,13 +2616,6 @@
       "type": "series",
       "name": "Xiaolü He Xiaolan 5",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b175744-2tUXCbA6ZVhN.jpg",
-      "releaseInfo": "2024"
-    },
-    {
-      "id": "anilist:185831",
-      "type": "series",
-      "name": "Wo Neng Wuxian Dunwu",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185831-t4q34qk75wY9.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2633,6 +2633,13 @@
       "releaseInfo": "2024"
     },
     {
+      "id": "anilist:129770",
+      "type": "series",
+      "name": "Yun Zhong Ju San Zi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129770-aa1W54Veibuc.jpg",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:179213",
       "type": "series",
       "name": "Shaonian Bai Ma Zui Chun Feng 2nd Season",
@@ -2647,13 +2654,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:129770",
-      "type": "series",
-      "name": "Yun Zhong Ju San Zi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129770-aa1W54Veibuc.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:166411",
       "type": "series",
       "name": "Jian Xian Zaici 2",
@@ -2661,17 +2661,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:183158",
-      "type": "series",
-      "name": "Yishi Du Zun 2nd Season",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183158-GhweT1oLbjH3.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:184812",
       "type": "series",
       "name": "Gendai Goyaku",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx184812-ZDipzujs3a3l.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:183158",
+      "type": "series",
+      "name": "Yishi Du Zun 2nd Season",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx183158-GhweT1oLbjH3.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2689,13 +2689,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:180847",
-      "type": "series",
-      "name": "PIHOTEK",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180847-tCqKbXL5AeSg.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:200373",
       "type": "series",
       "name": "Ootsuchi Chou Kagura Dai Hammer",
@@ -2703,10 +2696,24 @@
       "releaseInfo": "2024"
     },
     {
+      "id": "anilist:180847",
+      "type": "series",
+      "name": "PIHOTEK",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180847-tCqKbXL5AeSg.png",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:137710",
       "type": "series",
       "name": "Save Me",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137710-eJI94g52R8Lx.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:207031",
+      "type": "series",
+      "name": "Sayonara End Roll (Short Douga)",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207031-JIarjrtzKSwy.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2731,10 +2738,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:207031",
+      "id": "anilist:186758",
       "type": "series",
-      "name": "Sayonara End Roll (Short Douga)",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207031-JIarjrtzKSwy.jpg",
+      "name": "Lord of Infinite Realms",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186758-gsVYvkynGx81.png",
       "releaseInfo": "2024"
     },
     {
@@ -2745,13 +2752,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:186758",
-      "type": "series",
-      "name": "Lord of Infinite Realms",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b186758-gsVYvkynGx81.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:185749",
       "type": "series",
       "name": "Wo de Wei Xin Tong Longgong",
@@ -2759,17 +2759,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:178620",
-      "type": "series",
-      "name": "Lucky Bunny Lunny & Mx. Birthday",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178620-UYRapfqCdEvo.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:178125",
       "type": "series",
       "name": "Rokurou no Daibouken",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b178125-jJyWHqYzE5qB.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:178620",
+      "type": "series",
+      "name": "Lucky Bunny Lunny & Mx. Birthday",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178620-UYRapfqCdEvo.png",
       "releaseInfo": "2024"
     },
     {
@@ -2801,13 +2801,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:174912",
-      "type": "series",
-      "name": "Dokonjou Gaeru Yanen",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174912-hdYmFAB1zBUk.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:168178",
       "type": "series",
       "name": "Kaiju Yi Zuo Shan 2",
@@ -2819,6 +2812,13 @@
       "type": "series",
       "name": "Man Huang Xian Jie",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b185750-ZFf24RMQa5VN.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:174912",
+      "type": "series",
+      "name": "Dokonjou Gaeru Yanen",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174912-hdYmFAB1zBUk.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -2850,13 +2850,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:155323",
-      "type": "series",
-      "name": "Wangu Xie Di",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155323-Z3XJF1vK0Bs9.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:185796",
       "type": "series",
       "name": "Xian Ji Xun Zong",
@@ -2875,6 +2868,13 @@
       "type": "series",
       "name": "Xian Yu Ge 2",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156106-ZSOvK9VFoASl.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:155323",
+      "type": "series",
+      "name": "Wangu Xie Di",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx155323-Z3XJF1vK0Bs9.png",
       "releaseInfo": "2024"
     },
     {
@@ -2983,17 +2983,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:206151",
-      "type": "series",
-      "name": "Shan Shantian Tianjian",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206151-Davj34HxW0f3.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:198702",
       "type": "series",
       "name": "Shi Wang Zhe A? 3",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198702-ZL04KWvRl9Vp.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:206151",
+      "type": "series",
+      "name": "Shan Shantian Tianjian",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206151-Davj34HxW0f3.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -3039,13 +3039,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:199412",
-      "type": "series",
-      "name": "Fuji Lieren",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b199412-9XVz18eEvUio.png",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:206159",
       "type": "series",
       "name": "Balala Xiao Mo Xian: Xing Yuan Die Qi 2",
@@ -3053,10 +3046,24 @@
       "releaseInfo": "2023"
     },
     {
+      "id": "anilist:199412",
+      "type": "series",
+      "name": "Fuji Lieren",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b199412-9XVz18eEvUio.png",
+      "releaseInfo": "2024"
+    },
+    {
       "id": "anilist:196241",
       "type": "series",
       "name": "Onaka ga Guuguu Island",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196241-wxDhKa5DVhwa.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:214888",
+      "type": "series",
+      "name": "Balala Xiao Mo Xian: Yao Xing Shouhu Zhe 1",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b214888-Ui0HMPUCmXFc.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -3071,13 +3078,6 @@
       "type": "series",
       "name": "Pleasant Goat and Big Big Wolf: Explore Wolffy's Mind",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx196247-ShQh4dEcdlsV.png",
-      "releaseInfo": "2024"
-    },
-    {
-      "id": "anilist:214888",
-      "type": "series",
-      "name": "Balala Xiao Mo Xian: Yao Xing Shouhu Zhe 1",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b214888-Ui0HMPUCmXFc.jpg",
       "releaseInfo": "2024"
     }
   ]

@@ -218,17 +218,17 @@
       "releaseInfo": "2006"
     },
     {
-      "id": "anilist:6939",
-      "type": "movie",
-      "name": "The Laws of Eternity",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/6939.jpg",
-      "releaseInfo": "2006"
-    },
-    {
       "id": "anilist:102073",
       "type": "movie",
       "name": "The Hell: Two Kinds of Life",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx102073-Fm5vAEYJaPfU.jpg",
+      "releaseInfo": "2006"
+    },
+    {
+      "id": "anilist:6939",
+      "type": "movie",
+      "name": "The Laws of Eternity",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/6939.jpg",
       "releaseInfo": "2006"
     },
     {

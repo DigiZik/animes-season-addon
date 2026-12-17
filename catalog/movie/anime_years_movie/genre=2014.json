@@ -414,17 +414,17 @@
       "releaseInfo": "2014"
     },
     {
-      "id": "anilist:20550",
-      "type": "movie",
-      "name": "Shimajirou to Kujira no Uta",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20550-48v9LEeSNVPH.jpg",
-      "releaseInfo": "2014"
-    },
-    {
       "id": "anilist:98893",
       "type": "movie",
       "name": "Spo-chan Taiketsu: Youkai Daikessen",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98893-QLO8UuRU3dtw.png",
+      "releaseInfo": "2014"
+    },
+    {
+      "id": "anilist:20550",
+      "type": "movie",
+      "name": "Shimajirou to Kujira no Uta",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20550-48v9LEeSNVPH.jpg",
       "releaseInfo": "2014"
     },
     {

@@ -176,13 +176,6 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:176218",
-      "type": "movie",
-      "name": "Dead Dead Demon's Dededededestruction Koushou",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176218-kkYx4siBXa3s.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:166476",
       "type": "movie",
       "name": "Love Live! Nijigasaki High School Idol Club The Movie – Finale – Chapter 1",
@@ -190,10 +183,10 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:171608",
+      "id": "anilist:176218",
       "type": "movie",
-      "name": "Kuramerukagari",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171608-ptzZZt2djIkL.jpg",
+      "name": "Dead Dead Demon's Dededededestruction Koushou",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176218-kkYx4siBXa3s.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -201,6 +194,13 @@
       "type": "movie",
       "name": "Garden of Remembrance",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx151017-8MWy0MiwEiC5.jpg",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:171608",
+      "type": "movie",
+      "name": "Kuramerukagari",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171608-ptzZZt2djIkL.jpg",
       "releaseInfo": "2024"
     },
     {
@@ -213,7 +213,7 @@
     {
       "id": "anilist:158641",
       "type": "movie",
-      "name": "GHOST CAT ANZU",
+      "name": "Ghost Cat Anzu",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158641-U6U1cGjI1pTM.png",
       "releaseInfo": "2024"
     },
@@ -316,17 +316,17 @@
       "releaseInfo": "2024"
     },
     {
-      "id": "anilist:156727",
-      "type": "movie",
-      "name": "i☆Ris the Movie: Full Energy!!",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156727-dySorVrt1aEz.jpg",
-      "releaseInfo": "2024"
-    },
-    {
       "id": "anilist:182241",
       "type": "movie",
       "name": "BanG Dream! It's MyGO!!!!!: Utau, Bokura ni Nareru Uta & FILM LIVE",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182241-0CqKdLrXSh1E.png",
+      "releaseInfo": "2024"
+    },
+    {
+      "id": "anilist:156727",
+      "type": "movie",
+      "name": "i☆Ris the Movie: Full Energy!!",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156727-dySorVrt1aEz.jpg",
       "releaseInfo": "2024"
     },
     {

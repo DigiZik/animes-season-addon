@@ -8,17 +8,17 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:21507",
-      "type": "series",
-      "name": "Mob Psycho 100",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21507-6YUSbh2m0N1p.jpg",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:21355",
       "type": "series",
       "name": "Re:ZERO -Starting Life in Another World-",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21355-wRVUrGxpvIQQ.jpg",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:21507",
+      "type": "series",
+      "name": "Mob Psycho 100",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21507-6YUSbh2m0N1p.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -428,17 +428,17 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:97716",
-      "type": "series",
-      "name": "Tawawa on Monday",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97716-KEnqtszrv2vw.jpg",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:21340",
       "type": "series",
       "name": "Magical Girl Raising Project",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21340-0fOhJK8Qynmy.jpg",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:97716",
+      "type": "series",
+      "name": "Tawawa on Monday",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97716-KEnqtszrv2vw.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -1464,17 +1464,17 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:97916",
-      "type": "series",
-      "name": "Mutsugo to Ouma no Monogatari",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/97916-lVjajMKdTQSu.jpg",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:97967",
       "type": "series",
       "name": "Chiryokumaru",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/97967-Iw02ocsJMWAJ.jpg",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:97916",
+      "type": "series",
+      "name": "Mutsugo to Ouma no Monogatari",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/97916-lVjajMKdTQSu.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -1562,17 +1562,17 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:102376",
-      "type": "series",
-      "name": "Jun Lin Chengxia",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx102376-LoZH7I8kIPB0.jpg",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:121989",
       "type": "series",
       "name": "Alita de Shi Lian",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121989-ph8fpgbOOnEI.png",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:102376",
+      "type": "series",
+      "name": "Jun Lin Chengxia",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx102376-LoZH7I8kIPB0.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -1611,17 +1611,17 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:102101",
-      "type": "series",
-      "name": "Master of Torque 3",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b102101-WwLirjf8KkzY.jpg",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:102054",
       "type": "series",
       "name": "Mu Wang Zhi Wang: Qi Lin Jue",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b102054-7zzlLKsiMyGR.jpg",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:102101",
+      "type": "series",
+      "name": "Master of Torque 3",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b102101-WwLirjf8KkzY.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -1779,6 +1779,13 @@
       "releaseInfo": "2016"
     },
     {
+      "id": "anilist:129175",
+      "type": "series",
+      "name": "Jijia Shou Shen: Baolie Feiche",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129175-dgPX4emQWmnm.jpg",
+      "releaseInfo": "2016"
+    },
+    {
       "id": "anilist:103361",
       "type": "series",
       "name": "Shiwan Ge Leng Xiaohua 3",
@@ -1790,13 +1797,6 @@
       "type": "series",
       "name": "Nami Hexin - 2016 Xinnian Tebie Ban",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/102780-28iw0X7kjKzP.jpg",
-      "releaseInfo": "2016"
-    },
-    {
-      "id": "anilist:129175",
-      "type": "series",
-      "name": "Jijia Shou Shen: Baolie Feiche",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129175-dgPX4emQWmnm.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -1814,17 +1814,17 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:135460",
-      "type": "series",
-      "name": "Oniku Daisuki! Zeushi-kun (3-ki): Suteki na Hamburger",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b135460-kH22u2JY44hQ.png",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:177443",
       "type": "series",
       "name": "Megaton-kyuu Musashi Pilot",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b177443-hq6YikguZfka.jpg",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:135460",
+      "type": "series",
+      "name": "Oniku Daisuki! Zeushi-kun (3-ki): Suteki na Hamburger",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b135460-kH22u2JY44hQ.png",
       "releaseInfo": "2016"
     },
     {
@@ -1856,18 +1856,18 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:121197",
-      "type": "series",
-      "name": "Jing-Ju Cats Part 1",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121197-z5o0xnsg5y99.jpg",
-      "releaseInfo": "2015"
-    },
-    {
       "id": "anilist:108576",
       "type": "series",
       "name": "Shengsi Huifang",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108576-jZQH8Gngz4na.jpg",
       "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:121197",
+      "type": "series",
+      "name": "Jing-Ju Cats Part 1",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121197-z5o0xnsg5y99.jpg",
+      "releaseInfo": "2015"
     },
     {
       "id": "anilist:103351",
@@ -1975,13 +1975,6 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:131721",
-      "type": "series",
-      "name": "Pleasant Goat and Big Big Wolf: The Little Detective",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131721-rPlMuFRRYoN1.jpg",
-      "releaseInfo": "2016"
-    },
-    {
       "id": "anilist:179759",
       "type": "series",
       "name": "Mirai e no Tegami: Kono Michi no Tochuu kara",
@@ -1989,10 +1982,10 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:131754",
+      "id": "anilist:131721",
       "type": "series",
-      "name": "Pleasant Goat Fun Class: Sports are Fun",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131754-6vEyVJxSfY7E.jpg",
+      "name": "Pleasant Goat and Big Big Wolf: The Little Detective",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131721-rPlMuFRRYoN1.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -2003,10 +1996,10 @@
       "releaseInfo": "2016"
     },
     {
-      "id": "anilist:150580",
+      "id": "anilist:131754",
       "type": "series",
-      "name": "Yichan Xiao Heshang",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx150580-JNRJsRni5pNZ.jpg",
+      "name": "Pleasant Goat Fun Class: Sports are Fun",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131754-6vEyVJxSfY7E.jpg",
       "releaseInfo": "2016"
     },
     {
@@ -2014,6 +2007,13 @@
       "type": "series",
       "name": "Pleasant Goat Fun Class: Animals & Plants",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131753-EqQo9BNTxbjF.png",
+      "releaseInfo": "2016"
+    },
+    {
+      "id": "anilist:150580",
+      "type": "series",
+      "name": "Yichan Xiao Heshang",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx150580-JNRJsRni5pNZ.jpg",
       "releaseInfo": "2016"
     },
     {

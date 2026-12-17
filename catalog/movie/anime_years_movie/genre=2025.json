@@ -36,17 +36,17 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:181449",
-      "type": "movie",
-      "name": "VIRGIN PUNK Clockwork Girl",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181449-OciICz3Pgl29.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:181839",
       "type": "movie",
       "name": "Miss Kobayashi's Dragon Maid: A lonely dragon wants to be loved",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181839-pgM02tCNM2ae.png",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:181449",
+      "type": "movie",
+      "name": "VIRGIN PUNK Clockwork Girl",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181449-OciICz3Pgl29.jpg",
       "releaseInfo": "2025"
     },
     {
@@ -157,7 +157,7 @@
     {
       "id": "anilist:186181",
       "type": "movie",
-      "name": "Fushigi ‌no ‌Kuni ‌de ‌Alice to: Dive ‌in ‌Wonderland",
+      "name": "Dive in Wonderland",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186181-DhRuSGRg4oTL.jpg",
       "releaseInfo": "2025"
     },
@@ -169,17 +169,17 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:185714",
-      "type": "movie",
-      "name": "Aldnoah.Zero (Re+)",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185714-YYhn41FIOfmM.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:163788",
       "type": "movie",
       "name": "Your Letter",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx163788-Wum8nKlWpcQj.png",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:185714",
+      "type": "movie",
+      "name": "Aldnoah.Zero (Re+)",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185714-YYhn41FIOfmM.jpg",
       "releaseInfo": "2025"
     },
     {
@@ -295,13 +295,6 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:162682",
-      "type": "movie",
-      "name": "Kaitou Queen no Yuuga na Vacances",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx162682-HxgVCRRBRykN.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:191403",
       "type": "movie",
       "name": "Aikatsu! × PriPara THE MOVIE -Deai no Kiseki-",
@@ -309,10 +302,10 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:194879",
+      "id": "anilist:162682",
       "type": "movie",
-      "name": "Mumei no Jinsei",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b194879-Vpu1bN1PuYcJ.jpg",
+      "name": "Kaitou Queen no Yuuga na Vacances",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx162682-HxgVCRRBRykN.jpg",
       "releaseInfo": "2025"
     },
     {
@@ -320,6 +313,13 @@
       "type": "movie",
       "name": "Summer Pockets: The Girl Who Forgot Summer Vacation",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206611-mUgYGyHxPzrk.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:194879",
+      "type": "movie",
+      "name": "Mumei no Jinsei",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b194879-Vpu1bN1PuYcJ.jpg",
       "releaseInfo": "2025"
     },
     {
@@ -344,13 +344,6 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:193294",
-      "type": "movie",
-      "name": "Toritsukare Otoko",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx193294-cWRDRpwqGYDA.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:206609",
       "type": "movie",
       "name": "Summer Pockets: A Lifetime's Worth of Summer Breaks",
@@ -358,10 +351,10 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:177518",
+      "id": "anilist:193294",
       "type": "movie",
-      "name": "Odekake Kozame: Tokai no Otomodachi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177518-jv8sDYLdEsmb.png",
+      "name": "Toritsukare Otoko",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx193294-cWRDRpwqGYDA.jpg",
       "releaseInfo": "2025"
     },
     {
@@ -372,10 +365,10 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:194706",
+      "id": "anilist:177518",
       "type": "movie",
-      "name": "Bousei no Volicia Dai Ni Shou: Gunjou",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194706-MJ5gea97481Z.jpg",
+      "name": "Odekake Kozame: Tokai no Otomodachi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177518-jv8sDYLdEsmb.png",
       "releaseInfo": "2025"
     },
     {
@@ -383,6 +376,13 @@
       "type": "movie",
       "name": "LOCA!",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208055-MYa7If5ksFhp.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:194706",
+      "type": "movie",
+      "name": "Bousei no Volicia Dai Ni Shou: Gunjou",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194706-MJ5gea97481Z.jpg",
       "releaseInfo": "2025"
     },
     {
@@ -442,17 +442,17 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:188522",
-      "type": "movie",
-      "name": "Sumikko Gurashi: Sora no Ookoku to Futari no Ko",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188522-7SmOUONrHvrL.png",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:206500",
       "type": "movie",
       "name": "Gwangjang",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206500-8Zks97lLikes.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:188522",
+      "type": "movie",
+      "name": "Sumikko Gurashi: Sora no Ookoku to Futari no Ko",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188522-7SmOUONrHvrL.png",
       "releaseInfo": "2025"
     },
     {
@@ -512,17 +512,17 @@
       "releaseInfo": "2025"
     },
     {
-      "id": "anilist:199354",
-      "type": "movie",
-      "name": "Fei Ren Zai: Xian Shi Wan Jia",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b199354-ZunL66n4MWmY.jpg",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "anilist:205601",
       "type": "movie",
       "name": "Chinpui: Eri-sama no Good Luck",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205601-mckK4XIcwHlt.jpg",
+      "releaseInfo": "2025"
+    },
+    {
+      "id": "anilist:199354",
+      "type": "movie",
+      "name": "Fei Ren Zai: Xian Shi Wan Jia",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b199354-ZunL66n4MWmY.jpg",
       "releaseInfo": "2025"
     },
     {
