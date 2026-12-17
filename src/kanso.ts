@@ -43,7 +43,6 @@ export function readCandidates(file: string): Candidate[] {
 }
 
 const repo = "Kanso-Project/database.anime.kanso";
-const limit = 32 * 1024 * 1024;
 const hash = (data: Buffer) => createHash("sha256").update(data).digest("hex");
 
 async function latest() {
@@ -55,7 +54,7 @@ async function latest() {
     const asset = assets?.find((entry: { name: string }) => entry.name === "anime_mappings.db");
     if (typeof tag !== "string" || !/^v\d{4}\.\d{2}\.\d{2}$/.test(tag) ||
         !/^sha256:[a-f0-9]{64}$/.test(asset?.digest) || !Number.isSafeInteger(asset.size) ||
-        asset.size < 1 || asset.size > limit) throw new Error("Invalid Kanso release metadata");
+        asset.size < 1) throw new Error("Invalid Kanso release metadata");
     return { tag, digest: asset.digest.slice(7) as string, size: asset.size as number };
 }
 
@@ -75,7 +74,7 @@ async function download(tag: string, digest: string, size: number) {
     return data;
 }
 
-export async function loadKanso(root: string, minimum = 1, status?: (version: string, mode: string) => void): Promise<Candidate[]> {
+export async function loadKanso(root: string, status?: (version: string, mode: string) => void): Promise<Candidate[]> {
     const dir = path.join(root, ".cache", "kanso");
     await fs.mkdir(dir, { recursive: true });
     const saved = (await fs.readdir(dir)).filter(name => /^v\d{4}\.\d{2}\.\d{2}-[a-f0-9]{64}\.db$/.test(name)).sort().reverse();
@@ -83,18 +82,12 @@ export async function loadKanso(root: string, minimum = 1, status?: (version: st
     const marker = path.join(dir, "last-verified");
     const last = await fs.readFile(marker, "utf8").catch(() => "");
     if (saved.includes(last)) saved.unshift(...saved.splice(saved.indexOf(last), 1));
-    const checked = (file: string) => {
-        const rows = readCandidates(file);
-        if (rows.filter(row => !row.mixed_movie && isImdb(row.imdb_id)).length < minimum)
-            throw new Error("Kanso candidate count below minimum " + minimum);
-        return rows;
-    };
     const cached = async (name: string) => {
         const file = path.join(dir, name);
-        if ((await fs.stat(file)).size > limit || !name.endsWith("-" + hash(await fs.readFile(file)) + ".db")) {
+        if (!name.endsWith("-" + hash(await fs.readFile(file)) + ".db")) {
             throw new Error("Kanso cache checksum mismatch");
         }
-        return checked(file);
+        return readCandidates(file);
     };
     try {
         const { tag, digest, size } = await latest();
@@ -112,7 +105,7 @@ export async function loadKanso(root: string, minimum = 1, status?: (version: st
         const temp = path.join(dir, `${name}.${process.pid}.tmp`);
         try {
             await fs.writeFile(temp, data);
-            const rows = checked(temp);
+            const rows = readCandidates(temp);
             await fs.rename(temp, path.join(dir, name));
             await fs.writeFile(marker, name);
             console.log(`Verified Kanso ${tag} (${rows.length} candidates)`);

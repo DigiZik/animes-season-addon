@@ -42,10 +42,8 @@ function validOverrideId(value: unknown): value is string {
     return /^kitsu:[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value.slice(6)));
 }
 
-// Keep Kitsu when AIOMetadata already has a parent. Only fill gaps in Fribb.
-export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknown = {}, kanso: Candidate[] = [], decisions?: Decisions): CatalogLinks {
-    const links = kitsuIndex(fribb);
-    if (!Array.isArray(fribb) || !Array.isArray(parents)) throw new Error("Invalid mapping datasets");
+export function parentIndex(parents: unknown) {
+    if (!Array.isArray(parents)) throw new Error("Invalid TheBeastLT data");
     const byKitsu = new Map<string, string | null>();
     for (const row of parents) {
         if (!Number.isSafeInteger(row?.kitsu_id) || row.kitsu_id <= 0) continue;
@@ -55,6 +53,15 @@ export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknow
         byKitsu.set(key, previous === undefined || previous === id ? id : null);
     }
     if (![...byKitsu.values()].some(Boolean)) throw new Error("No usable TheBeastLT series mappings");
+
+    return byKitsu;
+}
+
+// Keep Kitsu when AIOMetadata already has a parent. Only fill gaps in Fribb.
+export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknown = {}, kanso: Candidate[] = [], decisions?: Decisions): CatalogLinks {
+    if (!Array.isArray(fribb)) throw new Error("Invalid Fribb data");
+    const links = kitsuIndex(fribb);
+    const byKitsu = parentIndex(parents);
 
     // Collect provider IDs for each source and each proposed parent, including
     // Fribb rows without an AniList match.

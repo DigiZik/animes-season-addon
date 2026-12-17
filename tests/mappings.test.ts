@@ -9,10 +9,13 @@ it("rejects conflicting Kitsu rows, invalid IDs and ownership across types", () 
     expect(index.get("series:5")).toBe("kitsu:50");
 });
 
-it("rejects an oversized streamed body without relying on Content-Length", async () => {
-    const network = jest.spyOn(global, "fetch").mockResolvedValue(new Response(new Uint8Array(16 * 1024 * 1024 + 1)));
-    await expect(downloadMappings()).rejects.toThrow("16 MiB");
-    expect(network).toHaveBeenCalledTimes(1);
+it("accepts valid JSON above the former size cap and handles compressed wire lengths", async () => {
+    const network = jest.spyOn(global, "fetch")
+        .mockResolvedValueOnce(new Response(" ".repeat(16 * 1024 * 1024) + "[]"))
+        .mockResolvedValueOnce(new Response("[]", { headers: { "content-encoding": "gzip", "content-length": "22" } }));
+    await expect(downloadMappings()).resolves.toEqual([]);
+    await expect(downloadMappings()).resolves.toEqual([]);
+    expect(network).toHaveBeenCalledTimes(2);
 });
 
 it("rejects unusable Fribb data", () => {
@@ -30,9 +33,9 @@ it.each(["network", "429", "503"])("retries a transient %s failure only once", a
     expect(timer).toHaveBeenCalledWith(expect.any(Function), failure === "network" ? 2000 : 3000);
 });
 
-it("does not retry malformed, forbidden, oversized or excessively delayed responses", async () => {
+it("does not retry malformed, forbidden, length-mismatched or excessively delayed responses", async () => {
     const network = jest.spyOn(global, "fetch");
-    for (const response of [new Response("invalid"), new Response("forbidden", { status: 403 }), new Response("", { headers: { "content-length": String(17 * 1024 * 1024) } }), new Response("retry", { status: 429, headers: { "Retry-After": "120" } })]) {
+    for (const response of [new Response("invalid"), new Response("forbidden", { status: 403 }), new Response("[]", { headers: { "content-length": "12" } }), new Response("retry", { status: 429, headers: { "Retry-After": "120" } })]) {
         network.mockResolvedValueOnce(response);
         await expect(downloadMappings()).rejects.toThrow();
     }
@@ -210,10 +213,20 @@ describe("Kanso release cache", () => {
             .get("series:128979")).toBe("kitsu:41217");
     });
 
-    it("does not promote a release missing most usable candidates", async () => {
+    it("accepts a smaller release and falls back to it if the next release is unusable", async () => {
+        const file = path.join(root, "fixture.db");
+        const db = new DatabaseSync(file);
+        try {
+            db.exec("INSERT INTO anime VALUES (7,8,9,10,'TV','tt1234568',11,12,'show',1)");
+            offer("v2026.12.01", await fs.readFile(file));
+            db.exec("DELETE FROM anime");
+        } finally { db.close(); }
+        expect(await loadKanso(root)).toHaveLength(2);
         offer("v2026.12.02");
-        await expect(loadKanso(root, 2)).rejects.toThrow("below minimum");
-        expect(await fs.readdir(dir)).toEqual([]);
+        expect(await loadKanso(root)).toHaveLength(1);
+        offer("v2026.12.03", await fs.readFile(file));
+        expect(await loadKanso(root)).toHaveLength(1);
+        expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("fallback v2026.12.02"));
     });
 
     it("fails safely with no verified copy", async () => {
@@ -335,7 +348,7 @@ it("retries interrupted streams", async () => {
 });
 
 it("guards coverage and populated filters across year rollover", () => {
-    const prev = { ids: {}, conflicts: 0, kanso: 5000, catalogs: { "year/2026/movie": 9, "season/2026/FALL/movie": 2 }, coverage: 90 };
+    const prev = { ids: {}, conflicts: 0, catalogs: { "year/2026/movie": 9, "season/2026/FALL/movie": 2 }, coverage: 90 };
     const next = { ...prev, coverage: 87, catalogs: { "year/2026/movie": 9, "season/2027/FALL/movie": 0 } };
     expect(regressions(next, prev)).toEqual([]);
     expect(regressions({ ...next, coverage: 86.99 }, prev)).toHaveLength(1);
@@ -343,25 +356,33 @@ it("guards coverage and populated filters across year rollover", () => {
     expect(regressions({ ...next, catalogs: { "year/2026/movie": 0 } }, prev)).toHaveLength(1);
 });
 
-it.each(["fribb", "parents"] as const)("validates %s cache, sends ETags and falls back on truncation", async provider => {
+it.each(["fribb", "parents"] as const)("accepts smaller %s updates, revalidates ETags and rejects unusable replacements", async provider => {
     const fs = require("fs").promises;
     const path = require("path");
     const root = await fs.mkdtemp(path.join(require("os").tmpdir(), "mapping-test-"));
     try {
-        const rows = Array.from({ length: provider === "fribb" ? 41000 : 7000 },
+        const rows = Array.from({ length: 10 },
             (_, n) => provider === "fribb" ? row(n + 1, n + 1) : parent(n + 1));
         const network = jest.spyOn(global, "fetch").mockResolvedValueOnce(new Response(JSON.stringify(rows), { headers: { etag: '"one"' } }))
             .mockResolvedValueOnce(new Response(null, { status: 304 }))
             .mockResolvedValueOnce(new Response(JSON.stringify(rows.slice(0, 3))))
+            .mockResolvedValueOnce(new Response("[]"))
+            .mockResolvedValueOnce(new Response(JSON.stringify([{ kitsu_id: 1 }])))
             .mockResolvedValueOnce(new Response("bad"));
         jest.spyOn(console, "warn").mockImplementation(() => {});
         const copy = await dataset(root, provider);
         await saveVerified(root, provider, copy);
         expect((await dataset(root, provider)).mode).toBe("unchanged");
         expect(network.mock.calls[1][1]?.headers).toEqual({ "If-None-Match": '"one"' });
-        expect((await dataset(root, provider)).mode).toBe("fallback");
+        const smaller = await dataset(root, provider);
+        expect(smaller.mode).toBe("downloaded");
+        expect(smaller.rows).toHaveLength(3);
+        await saveVerified(root, provider, smaller);
+        for (let attempt = 0; attempt < 2; attempt++) {
+            expect(await dataset(root, provider)).toMatchObject({ mode: "fallback", rows: smaller.rows });
+        }
         await saveVerified(root, provider, { ...copy, digest: "bad" });
         await expect(dataset(root, provider)).rejects.toThrow();
-        expect(network.mock.calls[3][1]?.headers).toEqual({});
+        expect(network.mock.calls[5][1]?.headers).toEqual({});
     } finally { await fs.rm(root, { recursive: true, force: true }); }
 });

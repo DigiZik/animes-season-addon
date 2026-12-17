@@ -9,13 +9,12 @@ type Baseline = {
     catalogs: Record<string, number>;
     coverage: number;
     conflicts: number;
-    kanso: number;
 };
 
 export async function previousBuild(root: string): Promise<Baseline | undefined> {
     try {
         const data = JSON.parse(await fs.readFile(path.join(root, ".cache/verified/baseline.json"), "utf8"));
-        if (!data.ids || !data.catalogs || !Number.isFinite(data.coverage) || !Number.isInteger(data.kanso))
+        if (!data.ids || !data.catalogs || !Number.isFinite(data.coverage))
             throw new Error("Invalid mapping baseline");
         return data;
     } catch (error) {
@@ -36,7 +35,7 @@ export function regressions(current: Baseline, previous?: Baseline) {
 }
 
 export async function report(root: string, year: number, links: CatalogLinks, decisions: Decisions,
-    previous: Baseline | undefined, kanso: number, datasets: Record<string, string>) {
+    previous: Baseline | undefined, datasets: Record<string, string>) {
     const titles = new Map<string, string>();
     const ids: Baseline["ids"] = {}, catalogs: Baseline["catalogs"] = {};
     const errors: string[] = [];
@@ -71,7 +70,7 @@ export async function report(root: string, year: number, links: CatalogLinks, de
     const mapped = entries.filter(e => e.id).length;
     const conflicts = entries.filter(e => e.reason && /conflict|ambiguous|movie association/i.test(e.reason)).length;
     const coverage = entries.length ? 100 * mapped / entries.length : 0;
-    const baseline = { ids, catalogs, coverage, conflicts, kanso };
+    const baseline = { ids, catalogs, coverage, conflicts };
     errors.push(...regressions(baseline, previous));
     const warning = previous && conflicts > previous.conflicts + Math.max(5, previous.conflicts * 0.25)
         ? "Warning - mapping conflicts have increased significantly" : "";

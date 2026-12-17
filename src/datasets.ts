@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
-import { isImdb } from "./identity";
+import { kitsuIndex, parentIndex } from "./mappings";
 
 const urls = {
     fribb: "https://raw.githubusercontent.com/Fribb/anime-lists/master/anime-list-full.json",
@@ -10,7 +10,6 @@ const urls = {
 type Provider = keyof typeof urls;
 type Copy = { rows: unknown[]; digest: string; etag?: string; downloaded: string };
 const digest = (rows: unknown[]) => createHash("sha256").update(JSON.stringify(rows)).digest("hex");
-const limit = 16 * 1024 * 1024;
 class InvalidData extends Error {}
 
 async function request(url: string, cached?: Copy): Promise<{ rows: unknown; etag?: string } | undefined> {
@@ -31,18 +30,12 @@ async function request(url: string, cached?: Copy): Promise<{ rows: unknown; eta
                 if (delay > 60000 || (response.status !== 429 && response.status < 500)) throw new InvalidData(message);
                 throw new Error(message);
             }
-            if (Number(response.headers.get("content-length")) > limit || !response.body) {
-                await response.body?.cancel();
-                throw new InvalidData("Invalid or oversized mapping dataset");
-            }
-            const chunks: Uint8Array[] = [];
-            let bytes = 0;
-            for await (const chunk of response.body as any) {
-                bytes += chunk.length;
-                if (bytes > limit) throw new InvalidData("Mapping dataset exceeds 16 MiB");
-                chunks.push(chunk);
-            }
-            return { rows: JSON.parse(Buffer.concat(chunks, bytes).toString("utf8")),
+            // Fetch decodes compressed bodies, whose Content-Length is the wire size.
+            const length = response.headers.get("content-length");
+            const data = await response.arrayBuffer();
+            if (length !== null && !response.headers.has("content-encoding") && data.byteLength !== Number(length))
+                throw new InvalidData("Mapping download length mismatch");
+            return { rows: JSON.parse(Buffer.from(data).toString("utf8")),
                 etag: response.headers.get("etag") || undefined };
         } catch (error) {
             if (attempt || error instanceof InvalidData || error instanceof SyntaxError) throw error;
@@ -55,18 +48,10 @@ export async function downloadMappings(url = urls.fribb) {
     return (await request(url))?.rows;
 }
 
-function usable(provider: Provider, rows: any[]) {
-    return rows.filter(r => Number.isSafeInteger(r?.kitsu_id) && r.kitsu_id > 0 &&
-        (provider === "fribb" ? Number.isSafeInteger(r.anilist_id) && r.anilist_id > 0 && typeof r.type === "string" :
-            isImdb(r.imdb_id) && Number.isSafeInteger(r.fromSeason) && r.fromSeason > 0)).length;
-}
-
-// Floor counts cover cold builds. Compare both raw and usable rows on warm builds.
-export function validateRows(provider: Provider, rows: unknown, previous?: unknown[]): asserts rows is unknown[] {
-    const [total, valid] = provider === "fribb" ? [40072, 17735] : [6776, 3695];
-    if (!Array.isArray(rows) || rows.length < 0.9 * Math.max(total, previous?.length ?? 0) ||
-        usable(provider, rows) < 0.9 * Math.max(valid, previous ? usable(provider, previous) : 0))
-        throw new InvalidData(provider + " row count or usable mappings dropped by more than 10%");
+function validateRows(provider: Provider, rows: unknown): asserts rows is unknown[] {
+    // Use the resolver's actual rules, including ambiguity and ownership checks.
+    if (provider === "fribb") kitsuIndex(rows);
+    else parentIndex(rows);
 }
 
 export async function dataset(root: string, provider: Provider) {
@@ -85,7 +70,7 @@ export async function dataset(root: string, provider: Provider) {
         const result = await request(urls[provider], cached);
         if (!result && cached) return { ...cached, mode: "unchanged" };
         const rows = result?.rows;
-        validateRows(provider, rows, cached?.rows);
+        validateRows(provider, rows);
         const hash = digest(rows);
         return { rows, digest: hash, etag: result?.etag, mode: "downloaded",
             downloaded: cached?.digest === hash ? cached.downloaded : new Date().toISOString() };

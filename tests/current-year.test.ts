@@ -91,11 +91,7 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     const parents = [{ kitsu_id: 1, imdb_id: "tt1234567", fromSeason: 1 }];
     const overrides = { "1000000": "tt2172653" };
     await write("overrides.json", overrides);
-    // Exercise the real download and cold-start checks with additional non-catalog records.
-    const filler = Array.from({ length: 37000 }, (_, i) => ({ type: "TV", anilist_id: i + 1, kitsu_id: i + 20000 }));
-    network.mockImplementation(async url => String(url).includes("Fribb/")
-        ? new Response(JSON.stringify([...rows, ...filler]))
-        : new Response(JSON.stringify([...parents, ...filler.slice(0, 6200).map(({ kitsu_id }) => ({ ...parents[0], kitsu_id }))])));
+    network.mockImplementation(async url => new Response(JSON.stringify(String(url).includes("Fribb/") ? rows : parents)));
     jest.spyOn(kanso, "loadKanso").mockResolvedValue([]);
     await buildAllPages(root, today);
     expect(network).toHaveBeenCalledTimes(2);
