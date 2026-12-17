@@ -50,13 +50,17 @@ The repository keeps explicit year options in its source manifest. Only the pagi
 
 A current-year workflow refresh fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
 
-Each build checks Fribb and TheBeastLT, sending conditional requests when a verified copy and ETag are available. Transient network failures, including interrupted response bodies, get one retry. A failed update can use the previous validated dataset. If neither is usable, publication stops. Each Pages build also checks GitHub for the latest stable Kanso release. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
+Every Pages build checks Fribb, TheBeastLT and the latest stable Kanso release concurrently. For Fribb and TheBeastLT, the build sends conditional requests when a verified copy and ETag are available. An HTTP 304 response reuses that copy. Transient network failures, including interrupted response bodies, get one retry. A failed update can use the previous validated dataset. If neither is usable, publication stops. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
 
 ### Mapping reports and safeguards
 
 Open the workflow run summary for provider status, coverage, conflicts and changes since the last verified build. Download the **mapping-report** artifact within 14 days and search `mappings.json` by title or numeric `anilistId`. Each entry includes the resolved `id` (null if unmapped), source and any recorded rejection. Counts are per unique source title before pagination and parent deduplication. The report stays outside the Pages site. Locally, open `.cache/report/mappings.json` after a build.
 
-The build rejects Fribb or TheBeastLT updates if total or usable row counts fall more than 10% below the reference. It applies the same tolerance to usable Kanso candidates. Reference counts use the previous verified data with floors based on the December 2026 snapshot. JSON cache copies use locally computed SHA-256 checksums. Kanso uses the digest published with its release.
+All three databases can grow or shrink without a fixed file-size cap, minimum row count or percentage cutoff. For example, a release with 30% fewer entries can pass if the mappings are usable and the resulting catalogs pass verification.
+
+Fribb must provide an unambiguous AniList-to-Kitsu mapping. TheBeastLT must provide a valid Kitsu-to-IMDb series mapping with a positive season. Kanso must pass release checksum, SQLite integrity, schema and show-candidate checks. The JSON caches use locally computed SHA-256 checksums. Kanso uses the digest and byte count published with each release.
+
+If a provider is unavailable or its data is invalid, the build tries that provider's verified cache. A catalog regression after resolving valid inputs stops publication and leaves the last deployment online. The next build checks all three sources again.
 
 Publication stops if mapping coverage drops more than three percentage points from the previous verified build (88.57% reference on a cold start), a populated filter becomes empty in the same year, or a list of at least ten titles loses all mappings. A new year can start with empty seasons. An increase in ambiguous or conflicting matches above both five titles and 25% produces a warning. Review upstream changes and the report before adjusting these thresholds.
 
