@@ -1,10 +1,11 @@
+import { Decisions, isImdb } from "./identity";
 import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 
 export type Candidate = {
     anilist_id: number; mal_id: number; anidb_id: number | null; kitsu_id: number | null;
-    anime_media_type: string; imdb_id: string; thetvdb_id: number; themoviedb_id: number;
+    mixed_movie?: number; anime_media_type: string; imdb_id: string; thetvdb_id: number; themoviedb_id: number;
 };
 
 // Without Kitsu, require an independently reviewed AniList/TVDB/IMDb triple.
@@ -24,7 +25,9 @@ export function readCandidates(file: string): Candidate[] {
         db.exec("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON");
         if (db.prepare("PRAGMA quick_check").get()?.quick_check !== "ok") throw new Error("Invalid Kanso SQLite database");
         const rows: Candidate[] = db.prepare(`
-            SELECT anilist_id, mal_id, anidb_id, kitsu_id, anime_media_type, imdb_id, thetvdb_id, themoviedb_id
+            SELECT anilist_id, mal_id, anidb_id, kitsu_id, anime_media_type, imdb_id, thetvdb_id, themoviedb_id,
+                   imdb_id IN (SELECT imdb_id FROM anime WHERE global_media_type = 'movie'
+                               OR anime_media_type = 'MOVIE') AS mixed_movie
             FROM anime
             WHERE global_media_type = 'show' AND anime_media_type IN ('TV','ONA')
               AND anilist_id > 0 AND mal_id > 0 AND thetvdb_id > 0 AND themoviedb_id > 0
@@ -34,7 +37,7 @@ export function readCandidates(file: string): Candidate[] {
               AND NOT EXISTS (SELECT 1 FROM tvdb_rules r WHERE r.mal_id = anime.mal_id
                               AND (r.season = 0 OR r.tvdb_id <> anime.thetvdb_id))
         `).all();
-        if (!rows.length || !rows.some(row => /^tt(?!0+$)\d{7,}$/.test(row.imdb_id))) throw new Error("No Kanso show candidates");
+        if (!rows.length || !rows.some(row => !row.mixed_movie && isImdb(row.imdb_id))) throw new Error("No Kanso show candidates");
         return rows;
     } finally { db.close(); }
 }
@@ -72,7 +75,7 @@ async function download(tag: string, digest: string, size: number) {
     return data;
 }
 
-export async function loadKanso(root: string): Promise<Candidate[]> {
+export async function loadKanso(root: string, minimum = 1, status?: (version: string, mode: string) => void): Promise<Candidate[]> {
     const dir = path.join(root, ".cache", "kanso");
     await fs.mkdir(dir, { recursive: true });
     const saved = (await fs.readdir(dir)).filter(name => /^v\d{4}\.\d{2}\.\d{2}-[a-f0-9]{64}\.db$/.test(name)).sort().reverse();
@@ -80,12 +83,18 @@ export async function loadKanso(root: string): Promise<Candidate[]> {
     const marker = path.join(dir, "last-verified");
     const last = await fs.readFile(marker, "utf8").catch(() => "");
     if (saved.includes(last)) saved.unshift(...saved.splice(saved.indexOf(last), 1));
+    const checked = (file: string) => {
+        const rows = readCandidates(file);
+        if (rows.filter(row => !row.mixed_movie && isImdb(row.imdb_id)).length < minimum)
+            throw new Error("Kanso candidate count below minimum " + minimum);
+        return rows;
+    };
     const cached = async (name: string) => {
         const file = path.join(dir, name);
         if ((await fs.stat(file)).size > limit || !name.endsWith("-" + hash(await fs.readFile(file)) + ".db")) {
             throw new Error("Kanso cache checksum mismatch");
         }
-        return readCandidates(file);
+        return checked(file);
     };
     try {
         const { tag, digest, size } = await latest();
@@ -94,6 +103,7 @@ export async function loadKanso(root: string): Promise<Candidate[]> {
             try {
                 const rows = await cached(name);
                 if (name !== last) await fs.writeFile(marker, name);
+                status?.(tag, "cached");
                 console.log(`Using verified Kanso cache ${tag}`);
                 return rows;
             } catch (error) { console.warn("Refreshing invalid Kanso cache", error); }
@@ -102,12 +112,20 @@ export async function loadKanso(root: string): Promise<Candidate[]> {
         const temp = path.join(dir, `${name}.${process.pid}.tmp`);
         try {
             await fs.writeFile(temp, data);
-            const rows = readCandidates(temp);
+            const rows = checked(temp);
             await fs.rename(temp, path.join(dir, name));
             await fs.writeFile(marker, name);
             console.log(`Verified Kanso ${tag} (${rows.length} candidates)`);
-            // Retain the previous verified release as a backup.
-            for (const old of saved.filter(n => n !== name).slice(1)) {
+            status?.(tag, "downloaded");
+            let haveBackup = false;
+            for (const old of saved.filter(n => n !== name)) {
+                if (!haveBackup) {
+                    try {
+                        await cached(old);
+                        haveBackup = true;
+                        continue;
+                    } catch (error) { console.warn("Discarding damaged backup", error); }
+                }
                 await fs.unlink(path.join(dir, old)).catch(error => console.warn("Kanso cache cleanup failed", error));
             }
             return rows;
@@ -116,6 +134,7 @@ export async function loadKanso(root: string): Promise<Candidate[]> {
         for (const name of saved) {
             try {
                 const rows = await cached(name);
+                status?.(name.split("-")[0], "fallback");
                 console.warn(`Kanso update failed (${(error as Error).message}). Using verified fallback ${name}.`);
                 return rows;
             } catch (invalid) { console.warn("Skipping invalid Kanso cache", invalid); }
@@ -125,7 +144,7 @@ export async function loadKanso(root: string): Promise<Candidate[]> {
 }
 
 export function applyKanso(links: Map<string, string | null>, rows: Candidate[], fribb: any[],
-    parents: ReadonlyMap<string, string | null>, films: Set<string>) {
+    parents: ReadonlyMap<string, string | null>, films: Set<string>, decisions?: Decisions) {
     const candidates = new Map(rows.map(row => [row.anilist_id, row]));
     const byImdb = new Map<string, Candidate[]>();
     const matched = new Set<number>();
@@ -161,12 +180,19 @@ export function applyKanso(links: Map<string, string | null>, rows: Candidate[],
     for (const id of matched) {
         const c = candidates.get(id)!;
         const imdb = c.imdb_id;
-        if (blocked.has(id) || films.has(imdb) ||
-            typeof imdb !== "string" || !/^tt(?!0+$)\d{7,}$/.test(imdb)) continue;
         const key = "series:" + id, current = links.get(key);
-        if (current === undefined && c.kitsu_id === null) {
-            if (!reviewed.has(`${id}/${c.thetvdb_id}/${imdb}`)) continue;
-        } else if (!current || current !== "kitsu:" + c.kitsu_id || parents.has(current)) continue;
+        const missing = current === undefined && c.kitsu_id === null;
+        if (!missing && (!current || current !== "kitsu:" + c.kitsu_id || parents.has(current))) continue;
+        if (blocked.has(id) || films.has(imdb) || c.mixed_movie || !isImdb(imdb)) {
+            decisions?.set(key, { source: current ? "Kitsu" : "Unmapped", rejected: imdb,
+                reason: c.mixed_movie || films.has(imdb) ? "Movie association" : "Conflicting or invalid Kanso parent" });
+            continue;
+        }
+        if (missing && !reviewed.has(`${id}/${c.thetvdb_id}/${imdb}`)) {
+            decisions?.set(key, { source: "Unmapped", rejected: imdb, reason: "No reviewed Kitsu-less match" });
+            continue;
+        }
         links.set(key, imdb);
+        decisions?.set(key, { source: "Kanso" });
     }
 }

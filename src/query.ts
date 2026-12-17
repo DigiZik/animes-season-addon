@@ -1,5 +1,3 @@
-import type { TitleType } from "./native-meta";
-
 export enum Season {
     WINTER = "WINTER", // January to March
     SPRING = "SPRING", // April to June
@@ -9,11 +7,6 @@ export enum Season {
 
 const SEASON_LABELS: Record<Season, string> = { WINTER: "WINTER (Jan - Mar)", SPRING: "SPRING (Apr - Jun)", SUMMER: "SUMMER (Jul - Sep)", FALL: "FALL (Oct - Dec)" };
 export const seasonLabel = (season: Season): string => SEASON_LABELS[season];
-export function seasonFromLabel(label: string): Season {
-    const season = (Object.keys(SEASON_LABELS) as Season[]).find(key => SEASON_LABELS[key] === label);
-    if (!season) throw new Error("Invalid season label.");
-    return season;
-}
 
 export const SEASONS = [Season.WINTER, Season.SPRING, Season.SUMMER, Season.FALL];
 
@@ -33,20 +26,18 @@ export function monthToSeason(month: number): Season {
 /**
  * Generate query string for GraphQL based on template and arguments
  * @param year Queried year
- * @param season Queried season
+ * @param page One-based page number
  * @returns The query string
  */
-export function query(year: number, season: Season | undefined, format?: TitleType, page = 1): string{
+export function query(year: number, page = 1): string{
     if (!Number.isSafeInteger(page) || page < 1) throw new Error("Invalid AniList page.");
     if (year < 2000 || year > (new Date()).getUTCFullYear()) throw new Error("Year must be between 2000 and now");
-    const formatFilter = format === "movie" ? "format:MOVIE" : format === "series" ?
-        "format_in:[TV,ONA]" : "format_in:[MOVIE,TV,ONA]";
     return `query {
         Page(perPage: 50, page: ${page}) {
           pageInfo { hasNextPage }
-          media(seasonYear:${year}, ${season ? `season:${season}, ` : ""}sort:[POPULARITY_DESC,ID_DESC], type:ANIME, isAdult:false, ${formatFilter}) {
+          media(seasonYear:${year}, sort:[POPULARITY_DESC,ID_DESC], type:ANIME, isAdult:false, format_in:[MOVIE,TV,ONA]) {
             id
-            ${season ? "" : "season trending popularity"}
+            season trending popularity
             format
             isAdult
             title {

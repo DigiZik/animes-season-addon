@@ -106,7 +106,10 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
 });
 
 it.each([0, 1, 99, 100, 101, 200])("handles %i items including empty and exact full pages", async count => {
-    await fixture(Array.from({ length: count }, (_, i) => item(i)));
+    // Only the unfiltered route is under test. Keep full filter coverage in the integration cases.
+    await write("manifest.json", { id: "boundary", version: "1.0.0", name: "Boundary", idPrefixes: ["anilist"],
+        catalogs: [{ ...catalog("series"), extra: [], extraSupported: [] }] });
+    await write("catalog/series/latest_anime_seasons.json", { metas: Array.from({ length: count }, (_, i) => item(i)) });
     await buildPages({ root });
     const base = ".pages/paginated/catalog/series/latest_anime_seasons";
     expect((await json(`${base}.json`)).metas).toHaveLength(Math.min(PAGE_SIZE, count));
@@ -175,7 +178,7 @@ it("rejects invalid manifests, unsafe paths, and oversized sites", async () => {
     await expect(buildPages({ root })).rejects.toThrow("Invalid manifest");
 });
 
-it.each([20, 50, 100])("traverses the full 2025 archive in %i-item client windows", async clientSize => {
+it("traverses one 2025 archive in 20, 50 and 100-item client windows", async () => {
     const sourcePath = path.resolve(__dirname, "../../catalog/series/anime_years_series/genre=2025.json");
     const data = JSON.parse(await fs.readFile(sourcePath, "utf8"));
     expect(data.metas.length).toBeGreaterThan(PAGE_SIZE);
@@ -193,15 +196,17 @@ it.each([20, 50, 100])("traverses the full 2025 archive in %i-item client window
         return true;
     });
     expect(expected).toHaveLength(new Set(data.metas.map((meta: any) => meta.id)).size);
-    const collected = [];
-    for (let skip = 0; skip < expected.length; skip += clientSize) {
-        const page = await json(`.pages/paginated/catalog/series/anime_years_series/skip=${skip}&genre=2025.json`);
-        expect(page.metas).toEqual(expected.slice(skip, skip + PAGE_SIZE));
-        collected.push(...page.metas.slice(0, clientSize));
+    for (const clientSize of [20, 50, 100]) {
+        const collected = [];
+        for (let skip = 0; skip < expected.length; skip += clientSize) {
+            const page = await json(`.pages/paginated/catalog/series/anime_years_series/skip=${skip}&genre=2025.json`);
+            expect(page.metas).toEqual(expected.slice(skip, skip + PAGE_SIZE));
+            collected.push(...page.metas.slice(0, clientSize));
+        }
+        expect(collected).toEqual(expected);
+        const terminal = Math.ceil(expected.length / clientSize) * clientSize;
+        expect(await json(`.pages/paginated/catalog/series/anime_years_series/skip=${terminal}&genre=2025.json`)).toEqual({ metas: [] });
     }
-    expect(collected).toEqual(expected);
-    const terminal = Math.ceil(expected.length / clientSize) * clientSize;
-    expect(await json(`.pages/paginated/catalog/series/anime_years_series/skip=${terminal}&genre=2025.json`)).toEqual({ metas: [] });
 });
 
 it("serves first pages, both parameter orders, arbitrary offsets, and terminal JSON over HTTP", async () => {

@@ -86,18 +86,22 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     await prepareCurrentYear(root, today);
     const network = jest.spyOn(global, "fetch").mockRejectedValue(new Error("Unexpected network request"));
     await write(".pages/tvdb/manifest.json", {});
-    const rows = ["TV","MOVIE"].flatMap((type, n) => [0,1,2,3,99].map(i =>
+    const rows = ["TV","MOVIE"].flatMap((type, n) => [0,1,2,3,99,...Array.from({ length: 25 }, (_, i) => i + 2001)].map(i =>
         ({ type, anilist_id: 1000000 + i, kitsu_id: 1 + i + 100 * n })));
     const parents = [{ kitsu_id: 1, imdb_id: "tt1234567", fromSeason: 1 }];
     const overrides = { "1000000": "tt2172653" };
     await write("overrides.json", overrides);
-    network.mockResolvedValueOnce(new Response(JSON.stringify(rows)))
-        .mockResolvedValueOnce(new Response(JSON.stringify(parents)));
+    // Exercise the real download and cold-start checks with additional non-catalog records.
+    const filler = Array.from({ length: 37000 }, (_, i) => ({ type: "TV", anilist_id: i + 1, kitsu_id: i + 20000 }));
+    network.mockImplementation(async url => String(url).includes("Fribb/")
+        ? new Response(JSON.stringify([...rows, ...filler]))
+        : new Response(JSON.stringify([...parents, ...filler.slice(0, 6200).map(({ kitsu_id }) => ({ ...parents[0], kitsu_id }))])));
     jest.spyOn(kanso, "loadKanso").mockResolvedValue([]);
     await buildAllPages(root, today);
     expect(network).toHaveBeenCalledTimes(2);
-    expect(network.mock.calls[0][0]).toContain("Fribb/");
-    expect(network.mock.calls[1][0]).toContain("TheBeastLT/");
+    const diagnostics = await read(".cache/report/mappings.json");
+    expect(diagnostics.coverage).toBe(100);
+    expect(diagnostics.entries).toContainEqual(expect.objectContaining({ key: "series:1000000", source: "Override", id: "tt2172653" }));
     expect((await read(".pages/paginated/manifest.json")).idPrefixes).toEqual(["kitsu", "tt"]);
     await expect(read(".pages/tvdb/manifest.json")).rejects.toMatchObject({ code: "ENOENT" });
     expect((await read(".pages/paginated/catalog/series/anime_years_series.json")).metas[0].id).toBe("tt2172653");

@@ -1,3 +1,4 @@
+import { Decisions, isImdb } from "./identity";
 import { applyKanso, Candidate } from "./kanso";
 import { promises as fs } from "fs";
 import path from "path";
@@ -5,8 +6,6 @@ import path from "path";
 export type CatalogLinks = ReadonlyMap<string, string | null>;
 export const snapshot = (root: string) => path.join(root, ".cache", "catalog-mappings.json");
 const SERIES_TYPES = new Set(["TV", "TV_SHORT", "OVA", "ONA", "SPECIAL"]);
-const PARENTS_URL = "https://raw.githubusercontent.com/TheBeastLT/stremio-kitsu-anime/master/static/data/imdb_mapping.json";
-const URL = "https://raw.githubusercontent.com/Fribb/anime-lists/master/anime-list-full.json";
 
 export function kitsuIndex(rows: unknown): Map<string, string | null> {
     if (!Array.isArray(rows)) throw new Error("Invalid Fribb data");
@@ -38,26 +37,28 @@ export async function readOverrides(root: string): Promise<unknown> {
 }
 
 function validOverrideId(value: unknown): value is string {
+    if (isImdb(value)) return true;
     if (typeof value !== "string") return false;
-    if (/^tt\d{7,}$/.test(value)) return /[1-9]/.test(value);
     return /^kitsu:[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value.slice(6)));
 }
 
 // Keep Kitsu when AIOMetadata already has a parent. Only fill gaps in Fribb.
-export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknown = {}, kanso: Candidate[] = []): CatalogLinks {
+export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknown = {}, kanso: Candidate[] = [], decisions?: Decisions): CatalogLinks {
     const links = kitsuIndex(fribb);
     if (!Array.isArray(fribb) || !Array.isArray(parents)) throw new Error("Invalid mapping datasets");
     const byKitsu = new Map<string, string | null>();
-    const valid = (id: unknown): id is string => typeof id === "string" && /^tt\d{7,}$/.test(id);
     for (const row of parents) {
         if (!Number.isSafeInteger(row?.kitsu_id) || row.kitsu_id <= 0) continue;
         const key = "kitsu:" + row.kitsu_id;
-        const id = valid(row.imdb_id) && Number.isSafeInteger(row.fromSeason) && row.fromSeason > 0 ? row.imdb_id : null;
+        const id = isImdb(row.imdb_id) && Number.isSafeInteger(row.fromSeason) && row.fromSeason > 0 ? row.imdb_id : null;
         const previous = byKitsu.get(key);
         byKitsu.set(key, previous === undefined || previous === id ? id : null);
     }
     if (![...byKitsu.values()].some(Boolean)) throw new Error("No usable TheBeastLT series mappings");
 
+    // Collect provider IDs for each source and each proposed parent, including
+    // Fribb rows without an AniList match.
+    const providers = new Map<number | string, { tvdb: Set<number>; tmdb: Set<number> }>();
     const films = new Set<string>();
     const blocked = new Set<number>();
     const series = new Map<number, Set<unknown>>();
@@ -65,8 +66,15 @@ export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknow
         const format = String(row?.type || "").toUpperCase().replace(/[ -]/g, "_");
         const ids = Array.isArray(row?.imdb_id) ? row.imdb_id : row?.imdb_id == null ? [] : [row.imdb_id];
         const id = row?.anilist_id;
+        for (const key of [id, ...ids.filter(isImdb)]) {
+            if (!key) continue;
+            const refs = providers.get(key) ?? { tvdb: new Set<number>(), tmdb: new Set<number>() };
+            if (row.tvdb_id) refs.tvdb.add(row.tvdb_id);
+            if (row.themoviedb_id?.tv) refs.tmdb.add(row.themoviedb_id.tv);
+            providers.set(key, refs);
+        }
         if (format === "MOVIE" || (row?.themoviedb_id?.movie && !row.themoviedb_id.tv)) {
-            for (const imdb of ids) if (valid(imdb)) films.add(imdb);
+            for (const imdb of ids) if (isImdb(imdb)) films.add(imdb);
             blocked.add(id);
         } else if (SERIES_TYPES.has(format) && Number.isSafeInteger(id) && id > 0) {
             const candidates = series.get(id) ?? new Set<unknown>();
@@ -81,9 +89,22 @@ export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknow
         // A null link means conflicting or malformed Kitsu data, not an absent ID.
         if (kitsu === null || (kitsu && candidates.size)) continue;
         const imdb = kitsu ? byKitsu.get(kitsu) : candidates.size === 1 ? candidates.values().next().value : null;
-        if (valid(imdb) && !films.has(imdb)) links.set(key, imdb);
+        if (!isImdb(imdb)) {
+            if (kitsu && byKitsu.has(kitsu)) decisions?.set(key, { source: "Kitsu", reason: "Invalid or ambiguous TheBeastLT mapping" });
+            continue;
+        }
+        const source = providers.get(id), target = providers.get(imdb);
+        const conflict = (["tvdb", "tmdb"] as const).some(provider =>
+            new Set([...(source?.[provider] ?? []), ...(target?.[provider] ?? [])]).size > 1);
+        if (films.has(imdb) || conflict) {
+            decisions?.set(key, { source: kitsu ? "Kitsu" : "Unmapped", rejected: imdb,
+                reason: films.has(imdb) ? "Movie association" : "Conflicting TVDB or TMDB parents" });
+            continue;
+        }
+        links.set(key, imdb);
+        decisions?.set(key, { source: kitsu ? "TheBeastLT" : "Fribb IMDb" });
     }
-    if (kanso.length) applyKanso(links, kanso, fribb, byKitsu, films);
+    if (kanso.length) applyKanso(links, kanso, fribb, byKitsu, films, decisions);
     // Apply series corrections last so they also cover absent or ambiguous mappings.
     if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
         throw new Error("Expected an object keyed by AniList series ID in overrides.json");
@@ -99,48 +120,7 @@ export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknow
             console.warn(`Review override for AniList ${source}: upstream already maps to ${target}.`);
         }
         links.set(key, target);
+        decisions?.set(key, { source: "Override" });
     }
     return links;
-}
-
-export async function downloadDatasets() {
-    const [fribb, parents] = await Promise.all([downloadMappings(), downloadMappings(PARENTS_URL)]);
-    return { fribb, parents };
-}
-
-export async function downloadMappings(url = URL): Promise<unknown> {
-    let response!: Response;
-    // One retry only for transient request failures; parsing and size errors stay fatal.
-    for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-            response = await fetch(url, { signal: AbortSignal.timeout(30000), redirect: "error" });
-        } catch {
-            if (attempt) throw new Error("Anime cross-reference network request failed.");
-            await new Promise(resolve => setTimeout(resolve, 2000));
-            continue;
-        }
-        if (response.ok) break;
-        await response.body?.cancel();
-        const retry = response.headers.get("retry-after");
-        const delay = retry ? (/^\d+$/.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now()) : 2000;
-        const wait = Number.isFinite(delay) ? Math.max(2000, delay) : 2000;
-        const retryable = response.status === 429 || response.status >= 500;
-        if (attempt || !retryable || wait > 60000) {
-            throw new Error(`Anime cross-reference download failed (HTTP ${response.status}).`);
-        }
-        await new Promise(resolve => setTimeout(resolve, wait));
-    }
-    const limit = 16 * 1024 * 1024;
-    if (Number(response.headers.get("content-length")) > limit || !response.body) {
-        await response.body?.cancel();
-        throw new Error("Invalid or oversized Anime mapping dataset.");
-    }
-    let bytes = 0;
-    const chunks: Uint8Array[] = [];
-    for await (const chunk of response.body as any) {
-        bytes += chunk.length;
-        if (bytes > limit) throw new Error("Anime mapping dataset exceeds 16 MiB.");
-        chunks.push(chunk);
-    }
-    return JSON.parse(Buffer.concat(chunks, bytes).toString("utf8"));
 }

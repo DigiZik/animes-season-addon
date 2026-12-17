@@ -54,6 +54,13 @@ jobs:
           path: .cache/kanso
           key: kanso-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: kanso-v2-
+      - name: Restore verified mappings and coverage baseline
+        id: mappings
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/verified
+          key: mappings-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mappings-v1-
       - name: Build catalogs using Fribb, TheBeastLT and Kanso
         run: |
           node build/src/build-pages.js
@@ -61,6 +68,21 @@ jobs:
         run: npm run verify:ids
       - name: Verify every published catalog and filter
         run: npm run verify:pages
+      - name: Upload mapping diagnostics
+        if: always() && hashFiles('.cache/report/mappings.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping-report-${{ github.run_attempt }}
+          path: .cache/report/mappings.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Cache verified mappings and coverage baseline
+        if: steps.mappings.outputs.cache-matched-key != format('mappings-v1-{0}', hashFiles('.cache/verified/*'))
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/verified
+          key: mappings-v1-${{ hashFiles('.cache/verified/*') }}
       - name: Cache verified Kanso releases
         if: steps.kanso.outputs.cache-matched-key != format('kanso-v2-{0}', hashFiles('.cache/kanso/*'))
         uses: actions/cache/save@v4

@@ -1,4 +1,6 @@
-import { catalogIndex, kitsuIndex, downloadMappings, readOverrides } from "../src/mappings";
+import { downloadMappings, dataset, saveVerified } from "../src/datasets";
+import { regressions } from "../src/report";
+import { catalogIndex, kitsuIndex, readOverrides } from "../src/mappings";
 afterEach(() => { jest.restoreAllMocks(); });
 const row = (id: number, kitsu?: unknown, imdb?: unknown, type = "TV") => ({ anilist_id: id, kitsu_id: kitsu, imdb_id: imdb, type });
 it("rejects conflicting Kitsu rows, invalid IDs and ownership across types", () => {
@@ -55,8 +57,7 @@ describe("Kanso IMDb fallback", () => {
     const parents = [parent(1)];
 
     it("groups all seven Martial Universe installments without manual overrides", async () => {
-        const overrides = await readOverrides(process.cwd());
-        expect(overrides).toEqual({ "199068": "tt2172653" });
+        const overrides = {};
         const candidates = [[107744,42326,39024],[121177,43289,42266],[122670,45076,49570],
             [153495,48242,57183],[185748,49520,60541],[202660,50398,62249],[206215,50979,62717]]
             .map(([anilist_id, kitsu_id, mal_id]) => ({ ...candidate, anilist_id, kitsu_id, mal_id }));
@@ -182,6 +183,39 @@ describe("Kanso release cache", () => {
         expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("fallback v2026.12.02"));
     });
 
+    it("keeps the valid backup when rotating away from a corrupt current release", async () => {
+        for (const tag of ["v2026.12.01", "v2026.12.02"]) {
+            offer(tag);
+            await loadKanso(root);
+        }
+        const damage = async () => fs.writeFile(path.join(dir, await fs.readFile(path.join(dir, "last-verified"), "utf8")), "bad");
+        await damage();
+        offer("v2026.12.03");
+        await loadKanso(root);
+        await damage();
+        await loadKanso(root);
+        expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("fallback v2026.12.01"));
+    });
+
+    it("detects a movie sharing an IMDb ID even with null TVDB", async () => {
+        const file = path.join(root, "fixture.db");
+        const db = new DatabaseSync(file);
+        try {
+            db.exec("INSERT INTO anime VALUES (128979,22,33,41217,'TV','tt8714784',318966,8,'show',1);" +
+                "INSERT INTO anime VALUES (NULL,23,34,NULL,'MOVIE','tt8714784',NULL,9,'movie',NULL)");
+        } finally { db.close(); }
+        offer("v2026.12.02", await fs.readFile(file));
+        const rows = await loadKanso(root);
+        expect(catalogIndex([{ ...row(128979, 41217), mal_id: 22 }], [parent(1)], {}, rows)
+            .get("series:128979")).toBe("kitsu:41217");
+    });
+
+    it("does not promote a release missing most usable candidates", async () => {
+        offer("v2026.12.02");
+        await expect(loadKanso(root, 2)).rejects.toThrow("below minimum");
+        expect(await fs.readdir(dir)).toEqual([]);
+    });
+
     it("fails safely with no verified copy", async () => {
         network.mockResolvedValueOnce(release("v2026.12.01")).mockResolvedValueOnce(new Response("bad"));
         await expect(loadKanso(root)).rejects.toThrow("checksum mismatch");
@@ -195,7 +229,7 @@ describe("manual series overrides", () => {
     const correction = "tt2172653";
 
     it("uses the configured Prince of Tennis II correction without changing earlier seasons", async () => {
-        const links = catalogIndex(rows, parents, await readOverrides(process.cwd()));
+        const links = catalogIndex(rows, parents, { "199068": correction });
         expect(links.get("series:199068")).toBe("tt2172653");
         expect(links.get("series:140187")).toBe("kitsu:45312");
         expect(catalogIndex(rows, parents, {}).get("series:199068")).toBe("kitsu:51007");
@@ -266,4 +300,68 @@ it("rejects ambiguous, malformed, unseasoned and movie parent associations", () 
 
 it.each([null, {}, [], [parent(1, "bad")]])("fails the build for unusable parent data %j", parents => {
     expect(() => catalogIndex([row(1, 1)], parents)).toThrow();
+});
+
+it("validates the local overrides without pinning user preferences", async () => {
+    const overrides = await readOverrides(process.cwd());
+    expect(() => catalogIndex([row(1, 1)], [parent(1)], overrides)).not.toThrow();
+});
+
+it.each([
+    [101046, 41018, 344194, 286853, "tt4219142"],
+    [101424, 41143, 345377, 308036, "tt8256136"],
+] as const)("retains Kitsu for conflicting TVDB parents on AniList %i", (id, kitsu, tvdb, other, imdb) => {
+    const links = catalogIndex([{ ...row(id, kitsu), tvdb_id: tvdb }, { ...row(2, 2, imdb), tvdb_id: other }],
+        [parent(kitsu, imdb)]);
+    expect(links.get("series:" + id)).toBe("kitsu:" + kitsu);
+});
+
+it("rejects TMDB conflicts and all-zero IMDb IDs", () => {
+    const links = catalogIndex([{ ...row(1, 1), themoviedb_id: { tv: 1 } },
+        { ...row(2, 2, "tt1234567"), themoviedb_id: { tv: 2 } }, row(3, 3), row(4, undefined, "tt0000000")],
+        [parent(1, "tt1234567"), parent(3, "tt0000000")]);
+    expect(links.get("series:1")).toBe("kitsu:1");
+    expect(links.get("series:3")).toBe("kitsu:3");
+    expect(links.has("series:4")).toBe(false);
+});
+
+it("retries interrupted streams", async () => {
+    const body = new ReadableStream({ start(controller) { controller.error(new Error("disconnect")); } });
+    const network = jest.spyOn(global, "fetch").mockResolvedValueOnce(new Response(body))
+        .mockResolvedValueOnce(new Response("[]"));
+    jest.spyOn(global, "setTimeout").mockImplementation(((cb: () => void) => { cb(); return 0; }) as any);
+    await expect(downloadMappings()).resolves.toEqual([]);
+    expect(network).toHaveBeenCalledTimes(2);
+});
+
+it("guards coverage and populated filters across year rollover", () => {
+    const prev = { ids: {}, conflicts: 0, kanso: 5000, catalogs: { "year/2026/movie": 9, "season/2026/FALL/movie": 2 }, coverage: 90 };
+    const next = { ...prev, coverage: 87, catalogs: { "year/2026/movie": 9, "season/2027/FALL/movie": 0 } };
+    expect(regressions(next, prev)).toEqual([]);
+    expect(regressions({ ...next, coverage: 86.99 }, prev)).toHaveLength(1);
+    expect(regressions({ ...next, coverage: 70 })).toHaveLength(1);
+    expect(regressions({ ...next, catalogs: { "year/2026/movie": 0 } }, prev)).toHaveLength(1);
+});
+
+it.each(["fribb", "parents"] as const)("validates %s cache, sends ETags and falls back on truncation", async provider => {
+    const fs = require("fs").promises;
+    const path = require("path");
+    const root = await fs.mkdtemp(path.join(require("os").tmpdir(), "mapping-test-"));
+    try {
+        const rows = Array.from({ length: provider === "fribb" ? 41000 : 7000 },
+            (_, n) => provider === "fribb" ? row(n + 1, n + 1) : parent(n + 1));
+        const network = jest.spyOn(global, "fetch").mockResolvedValueOnce(new Response(JSON.stringify(rows), { headers: { etag: '"one"' } }))
+            .mockResolvedValueOnce(new Response(null, { status: 304 }))
+            .mockResolvedValueOnce(new Response(JSON.stringify(rows.slice(0, 3))))
+            .mockResolvedValueOnce(new Response("bad"));
+        jest.spyOn(console, "warn").mockImplementation(() => {});
+        const copy = await dataset(root, provider);
+        await saveVerified(root, provider, copy);
+        expect((await dataset(root, provider)).mode).toBe("unchanged");
+        expect(network.mock.calls[1][1]?.headers).toEqual({ "If-None-Match": '"one"' });
+        expect((await dataset(root, provider)).mode).toBe("fallback");
+        await saveVerified(root, provider, { ...copy, digest: "bad" });
+        await expect(dataset(root, provider)).rejects.toThrow();
+        expect(network.mock.calls[3][1]?.headers).toEqual({});
+    } finally { await fs.rm(root, { recursive: true, force: true }); }
 });

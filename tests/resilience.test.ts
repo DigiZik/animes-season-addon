@@ -1,6 +1,5 @@
 import { Anilist, AnilistApiError } from "../src/request";
-import { Catalog } from "../src/stremio";
-import { Season } from "../src/query";
+import { fetchYearCatalogs } from "../src/stremio";
 
 describe("Anilist.fetch error handling", () => {
     afterEach(() => jest.restoreAllMocks());
@@ -31,22 +30,18 @@ describe("Anilist.fetch error handling", () => {
     });
 });
 
-describe("Catalog.populate error propagation", () => {
+describe("fetchYearCatalogs error propagation", () => {
     afterEach(() => jest.restoreAllMocks());
 
     it("propagates AnilistApiError instead of silently leaving metas empty", async () => {
         jest.spyOn(Anilist.prototype, "fetch").mockRejectedValue(new AnilistApiError("Anilist API request failed (403): outage"));
-        const catalog = new Catalog("unused-test-path.json");
 
-        await expect(catalog.populate(2026, Season.FALL, "series")).rejects.toThrow(AnilistApiError);
-        expect(catalog.getMetas()).toEqual([]);
+        await expect(fetchYearCatalogs(2026)).rejects.toThrow(AnilistApiError);
     });
 
     it("resolves normally with empty metas when Anilist legitimately reports zero anime this season", async () => {
         jest.spyOn(Anilist.prototype, "fetch").mockResolvedValue({ data: { Page: { pageInfo: { hasNextPage: false }, media: [] } } });
-        const catalog = new Catalog("unused-test-path.json");
 
-        await expect(catalog.populate(2026, Season.FALL, "series")).resolves.toBeUndefined();
-        expect(catalog.getMetas()).toEqual([]);
+        await expect(fetchYearCatalogs(2026)).resolves.toMatchObject({ annual: { series: [], movie: [] } });
     });
 });

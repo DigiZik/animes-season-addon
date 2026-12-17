@@ -1,15 +1,15 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { monthToSeason } from "./query";
-import { fetchYearCatalogs, Manifest } from "./stremio";
+import { fetchYearCatalogs, readManifest } from "./stremio";
 import { Meta, validateMeta } from "./native-meta";
 import { yearCatalogs } from "./current-year";
 export async function refreshCatalogs(root = process.cwd(), today = new Date(), history = false,
     fetchYear = fetchYearCatalogs) {
     const yearNow = today.getUTCFullYear();
-    const manifest = await Manifest.fromFile(path.join(root, "manifest.json"));
+    const manifest = await readManifest(path.join(root, "manifest.json"));
     const pending: { file: string; metas: Meta[] }[] = [];
-    const lastYear = manifest.getLastUpdate().getUTCFullYear();
+    const lastYear = manifest.lastUpdatedAt.getUTCFullYear();
     // At rollover, finalize the previous year (and any missed years) once.
     const firstYear = history ? 2001 : Number.isInteger(lastYear) && lastYear >= 2001 && lastYear <= yearNow ? lastYear : yearNow;
     let fetched = 0;
@@ -21,14 +21,21 @@ export async function refreshCatalogs(root = process.cwd(), today = new Date(), 
         fetched++;
     }
     // Finish all requested fetches before replacing any catalog sources.
-    let changed = false;
+    const changes: { file: string; body: string }[] = [];
     for (const entry of pending) {
         const file = path.join(root, entry.file), body = JSON.stringify({ metas: entry.metas }, null, 2) + "\n";
         let previous: string | undefined;
         try { previous = await fs.readFile(file, "utf8"); } catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
-        if (body !== previous) { await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(file, body); changed = true; }
+        const samePeriod = entry.file.includes("anime_years_") || yearNow === lastYear;
+        if (previous && samePeriod && entry.file.includes("/genre=") && !entry.metas.length &&
+            JSON.parse(previous).metas.length) throw new Error("Refusing to empty populated catalog " + entry.file);
+        if (body !== previous) changes.push({ file, body });
     }
-    if (changed || yearNow !== manifest.getLastUpdate().getUTCFullYear() || monthToSeason(manifest.getLastUpdate().getUTCMonth()) !== monthToSeason(today.getUTCMonth())) await manifest.update(today);
+    for (const { file, body } of changes) {
+        await fs.mkdir(path.dirname(file), { recursive: true });
+        await fs.writeFile(file, body);
+    }
+    if (changes.length || yearNow !== manifest.lastUpdatedAt.getUTCFullYear() || monthToSeason(manifest.lastUpdatedAt.getUTCMonth()) !== monthToSeason(today.getUTCMonth())) await manifest.update(today);
     console.log(`Refresh complete: ${fetched} years fetched (movies and series together).`);
     return { fetched, firstYear, yearNow };
 }

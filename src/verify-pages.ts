@@ -1,3 +1,5 @@
+import { saveVerified } from "./datasets";
+import { isImdb } from "./identity";
 import { CatalogLinks, catalogIndex, readOverrides, snapshot } from "./mappings";
 import { promises as fs } from "fs";
 import path from "path";
@@ -52,7 +54,7 @@ export async function verifyPages(root = process.cwd(), options: { links?: Catal
             let expected = source.flatMap((meta: any) => {
                 if (!options.links) return [meta];
                 const id = options.links.get(catalog.type + ":" + meta.id.slice(8));
-                if (id) assert(/^kitsu:[1-9]\d*$/.test(id) || (catalog.type === "series" && /^tt\d{7,}$/.test(id)), "Invalid published ID: " + id);
+                if (id) assert(/^kitsu:[1-9]\d*$/.test(id) || (catalog.type === "series" && isImdb(id)), "Invalid published ID: " + id);
                 return id ? [{ ...meta, id }] : [];
             }).filter((meta: any) => {
                 const key = `${meta.type}:${meta.id}`;
@@ -106,10 +108,15 @@ export async function verifyPages(root = process.cwd(), options: { links?: Catal
 
 if (require.main === module) fs.readFile(snapshot(process.cwd()), "utf8")
     .then(async data => {
-        const { fribb, parents, kanso } = JSON.parse(data);
+        const { fribb, parents, kanso, fribbInfo, parentInfo, baseline } = JSON.parse(data);
         assert(Array.isArray(kanso) && kanso.length, "Missing Kanso snapshot");
         const root = process.cwd();
-        return verifyPages(root, { links: catalogIndex(fribb, parents, await readOverrides(root), kanso) });
+        const result = await verifyPages(root, { links: catalogIndex(fribb, parents, await readOverrides(root), kanso) });
+        assert(baseline && fribbInfo && parentInfo, "Rebuild Pages before promoting the cache");
+        await saveVerified(root, "fribb", { rows: fribb, ...fribbInfo });
+        await saveVerified(root, "parents", { rows: parents, ...parentInfo });
+        await saveVerified(root, "baseline", baseline);
+        return result;
     })
     .then(result => console.log(`Verified AIOMetadata export: ${JSON.stringify(result)}`))
     .catch(error => { console.error(error.message); process.exitCode = 1; });

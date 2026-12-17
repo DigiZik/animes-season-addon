@@ -77,6 +77,16 @@ it("finalizes last year at rollover once, then returns to one current-year query
     expect(fetch.mock.calls.every(([year]) => year === 2027)).toBe(true);
 });
 
+it("blocks an unexpectedly empty existing year before any file is changed", async () => {
+    const fetch = fakeYearFetch();
+    await refreshCatalogs(root, today, false, fetch);
+    const data = await fetch(2026);
+    data.annual.series = [];
+    const writes = jest.spyOn(fs, "writeFile");
+    await expect(refreshCatalogs(root, today, false, async () => data)).rejects.toThrow("Refusing to empty");
+    expect(writes).not.toHaveBeenCalled();
+});
+
 it("dates changed data accurately but does not rewrite identical refreshes", async () => {
     const fetch = fakeYearFetch();
     await refreshCatalogs(root, today, false, fetch);
@@ -86,7 +96,7 @@ it("dates changed data accurately but does not rewrite identical refreshes", asy
     await refreshCatalogs(root, tomorrow, false, fetch);
     expect(write).not.toHaveBeenCalled();
     expect(await read("manifest.json")).toEqual(before);
-    const changed = await fetch(2026); changed.annual = { movie: [{ id: "anilist:99", type: "movie", name: "New movie" }], series: [] }; fetch.mockResolvedValueOnce(changed);
+    const changed = await fetch(2026); changed.annual = { movie: [{ id: "anilist:99", type: "movie", name: "New movie" }], series: changed.annual.series }; fetch.mockResolvedValueOnce(changed);
     await refreshCatalogs(root, tomorrow, false, fetch);
     expect((await read("manifest.json")).lastUpdatedAt).toBe(tomorrow.toISOString());
     expect((await read("manifest.json")).version).not.toBe(before.version);
