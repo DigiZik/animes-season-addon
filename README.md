@@ -38,6 +38,17 @@ Refreshes fetch every AniList page once per year with adult titles excluded, the
 
 The default-season calendar uses UTC dates: January–March for Winter, April–June for Spring, July–September for Summer, and October–December for Fall. December stays in Fall; January selects Winter of the new year. Season options always appear in Winter, Spring, Summer, Fall order.
 
+### Live catalog JSON
+
+Open the [live manifest](https://digizik.github.io/animes-season-addon/paginated/manifest.json) to see the catalog IDs and supported filters. Use the links below to inspect the titles served by GitHub Pages.
+
+| Catalog | Series | Movies |
+| --- | --- | --- |
+| Current season | [Series JSON](https://digizik.github.io/animes-season-addon/paginated/catalog/series/anime_seasons_series.json) | [Movie JSON](https://digizik.github.io/animes-season-addon/paginated/catalog/movie/anime_seasons_movie.json) |
+| Current year | [Series JSON](https://digizik.github.io/animes-season-addon/paginated/catalog/series/anime_years_series.json) | [Movie JSON](https://digizik.github.io/animes-season-addon/paginated/catalog/movie/anime_years_movie.json) |
+
+Find a title by `name` in the `metas` array. Its `id` is the Kitsu or IMDb ID the addon sends to AIOMetadata. Each page contains up to 100 titles. For example, [the next page of current-year series](https://digizik.github.io/animes-season-addon/paginated/catalog/series/anime_years_series/skip=100.json) starts at `skip=100`. Increase the offset by 100 until `metas` is empty.
+
 ### Automatic year options in AIOmetadata
 
 The paginated manifest leaves Anime Years options open. AIOmetadata discovers years from a small `genres` field on the first title of the unfiltered year catalog. All years from 2001 through the refreshed year have static pages. Seasons keep explicit options.
