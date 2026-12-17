@@ -47,13 +47,26 @@ jobs:
           else
             node build/src/index.js
           fi
-      - name: Build catalogs using Fribb and TheBeastLT
+      - name: Restore last verified Kanso database
+        id: kanso
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/kanso
+          key: kanso-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kanso-v2-
+      - name: Build catalogs using Fribb, TheBeastLT and Kanso
         run: |
           node build/src/build-pages.js
       - name: Verify source AniList identities
         run: npm run verify:ids
       - name: Verify every published catalog and filter
         run: npm run verify:pages
+      - name: Cache verified Kanso releases
+        if: steps.kanso.outputs.cache-matched-key != format('kanso-v2-{0}', hashFiles('.cache/kanso/*'))
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/kanso
+          key: kanso-v2-${{ hashFiles('.cache/kanso/*') }}
       - name: Commit updated source catalogs
         shell: bash
         run: |

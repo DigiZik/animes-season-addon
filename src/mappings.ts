@@ -1,3 +1,4 @@
+import { applyKanso, Candidate } from "./kanso";
 import { promises as fs } from "fs";
 import path from "path";
 
@@ -43,7 +44,7 @@ function validOverrideId(value: unknown): value is string {
 }
 
 // Keep Kitsu when AIOMetadata already has a parent. Only fill gaps in Fribb.
-export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknown = {}): CatalogLinks {
+export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknown = {}, kanso: Candidate[] = []): CatalogLinks {
     const links = kitsuIndex(fribb);
     if (!Array.isArray(fribb) || !Array.isArray(parents)) throw new Error("Invalid mapping datasets");
     const byKitsu = new Map<string, string | null>();
@@ -82,22 +83,22 @@ export function catalogIndex(fribb: unknown, parents: unknown, overrides: unknow
         const imdb = kitsu ? byKitsu.get(kitsu) : candidates.size === 1 ? candidates.values().next().value : null;
         if (valid(imdb) && !films.has(imdb)) links.set(key, imdb);
     }
+    if (kanso.length) applyKanso(links, kanso, fribb, byKitsu, films);
     // Apply series corrections last so they also cover absent or ambiguous mappings.
     if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
         throw new Error("Expected an object keyed by AniList series ID in overrides.json");
     }
-    for (const [source, entry] of Object.entries(overrides)) {
+    for (const [source, target] of Object.entries(overrides)) {
         if (!/^[1-9]\d*$/.test(source) || !Number.isSafeInteger(Number(source)) ||
-            !validOverrideId(entry?.id) || typeof entry.reason !== "string" || !entry.reason.trim() ||
-            Object.keys(entry).some(field => field !== "id" && field !== "reason")) {
-            throw new Error(`Invalid overrides.json entry for ${source}. Expected a numeric AniList ID, an IMDb or Kitsu id and a reason.`);
+            !validOverrideId(target)) {
+            throw new Error(`Invalid overrides.json entry for ${source}. Expected a numeric AniList ID and an IMDb or Kitsu ID.`);
         }
         const key = "series:" + source;
         const upstream = series.get(Number(source));
-        if (links.get(key) === entry.id || (upstream?.size === 1 && upstream.has(entry.id))) {
-            console.warn(`Review override for AniList ${source}: upstream already maps to ${entry.id}.`);
+        if (links.get(key) === target || (upstream?.size === 1 && upstream.has(target))) {
+            console.warn(`Review override for AniList ${source}: upstream already maps to ${target}.`);
         }
-        links.set(key, entry.id);
+        links.set(key, target);
     }
     return links;
 }

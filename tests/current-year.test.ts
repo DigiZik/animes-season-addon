@@ -1,3 +1,4 @@
+import * as kanso from "../src/kanso";
 import { promises as fs } from "fs";
 import path from "path";
 import os from "os";
@@ -88,10 +89,11 @@ it("publishes equivalent default and explicit current-year pages at fixed size 1
     const rows = ["TV","MOVIE"].flatMap((type, n) => [0,1,2,3,99].map(i =>
         ({ type, anilist_id: 1000000 + i, kitsu_id: 1 + i + 100 * n })));
     const parents = [{ kitsu_id: 1, imdb_id: "tt1234567", fromSeason: 1 }];
-    const overrides = { "1000000": { id: "tt2172653", reason: "Correct the series parent" } };
+    const overrides = { "1000000": "tt2172653" };
     await write("overrides.json", overrides);
     network.mockResolvedValueOnce(new Response(JSON.stringify(rows)))
         .mockResolvedValueOnce(new Response(JSON.stringify(parents)));
+    jest.spyOn(kanso, "loadKanso").mockResolvedValue([]);
     await buildAllPages(root, today);
     expect(network).toHaveBeenCalledTimes(2);
     expect(network.mock.calls[0][0]).toContain("Fribb/");

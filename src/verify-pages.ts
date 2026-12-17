@@ -106,9 +106,10 @@ export async function verifyPages(root = process.cwd(), options: { links?: Catal
 
 if (require.main === module) fs.readFile(snapshot(process.cwd()), "utf8")
     .then(async data => {
-        const { fribb, parents } = JSON.parse(data);
+        const { fribb, parents, kanso } = JSON.parse(data);
+        assert(Array.isArray(kanso) && kanso.length, "Missing Kanso snapshot");
         const root = process.cwd();
-        return verifyPages(root, { links: catalogIndex(fribb, parents, await readOverrides(root)) });
+        return verifyPages(root, { links: catalogIndex(fribb, parents, await readOverrides(root), kanso) });
     })
     .then(result => console.log(`Verified AIOMetadata export: ${JSON.stringify(result)}`))
     .catch(error => { console.error(error.message); process.exitCode = 1; });

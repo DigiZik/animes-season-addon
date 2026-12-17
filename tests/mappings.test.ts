@@ -46,10 +46,153 @@ it("stops after the second transient failure", async () => {
 
 const parent = (kitsu_id: number, imdb_id = "tt43685621", fromSeason = 1) => ({ kitsu_id, imdb_id, fromSeason });
 
+describe("Kanso IMDb fallback", () => {
+    const candidate = {
+        anilist_id: 206215, kitsu_id: 50979, mal_id: 62717, anidb_id: null,
+        imdb_id: "tt11379008", thetvdb_id: 365782, themoviedb_id: 87007, anime_media_type: "ONA",
+    };
+    const source = { ...row(206215, 50979, undefined, "ONA"), mal_id: 62717 };
+    const parents = [parent(1)];
+
+    it("groups all seven Martial Universe installments without manual overrides", async () => {
+        const overrides = await readOverrides(process.cwd());
+        expect(overrides).toEqual({ "199068": "tt2172653" });
+        const candidates = [[107744,42326,39024],[121177,43289,42266],[122670,45076,49570],
+            [153495,48242,57183],[185748,49520,60541],[202660,50398,62249],[206215,50979,62717]]
+            .map(([anilist_id, kitsu_id, mal_id]) => ({ ...candidate, anilist_id, kitsu_id, mal_id }));
+        const rows = candidates.map(c => ({ ...row(c.anilist_id, c.kitsu_id, undefined, "ONA"), mal_id: c.mal_id }));
+        const links = catalogIndex(rows, parents, overrides, candidates);
+        for (const c of candidates) expect(links.get("series:" + c.anilist_id)).toBe("tt11379008");
+    });
+
+    it("respects Fribb, TheBeastLT, conflicting entries and manual overrides", () => {
+        const key = "series:206215";
+        const known = { ...source, imdb_id: "tt1234567" };
+        expect(catalogIndex([known], parents, {}, [candidate]).get(key)).toBe("kitsu:50979");
+        expect(catalogIndex([source], [parent(50979)], {}, [candidate]).get(key)).toBe("tt43685621");
+        expect(catalogIndex([source], [...parents, parent(50979), parent(50979, "tt1234567")], {}, [candidate]).get(key)).toBe("kitsu:50979");
+        expect(catalogIndex([source], parents, { "206215": "kitsu:10" }, [candidate]).get(key)).toBe("kitsu:10");
+        const film = row(42, 52, [candidate.imdb_id], "MOVIE");
+        const links = catalogIndex([source, film], parents, {}, [candidate]);
+        expect(links.get(key)).toBe("kitsu:50979");
+        expect(links.get("movie:42")).toBe("kitsu:52");
+    });
+
+    it.each([{ mal_id: 2 }, { kitsu_id: 99 }, { anime_media_type: "TV" },
+        { imdb_id: "tvdb:365782" }, { imdb_id: "tt11379008svg" }])("ignores mismatches %j", change => {
+        expect(catalogIndex([source], parents, {}, [{ ...candidate, ...change }]).get("series:206215")).toBe("kitsu:50979");
+    });
+
+    it("isolates a conflicting TMDB association from other seasons of the same parent", () => {
+        const anchor = { ...row(1, 10, [candidate.imdb_id]), themoviedb_id: { tv: 87007 } };
+        const other = { ...source, anilist_id: 2, kitsu_id: 20, mal_id: 22 };
+        const conflicting = { ...candidate, ...other, imdb_id: candidate.imdb_id, themoviedb_id: 999 };
+        const links = catalogIndex([source, anchor, other], parents, {}, [candidate, conflicting]);
+        expect(links.get("series:2")).toBe("kitsu:20");
+        expect(links.get("series:206215")).toBe("tt11379008");
+    });
+
+    it("requires a reviewed triple when Kitsu is absent", () => {
+        const missing = { ...source, anilist_id: 205290, kitsu_id: undefined, mal_id: 62728 };
+        const reviewed = { ...candidate, anilist_id: 205290, mal_id: 62728, kitsu_id: null, thetvdb_id: 452275, imdb_id: "tt33132245" };
+        const input = [missing, row(42, 52)];
+        expect(catalogIndex(input, parents, {}, [reviewed]).get("series:205290")).toBe("tt33132245");
+        expect(catalogIndex(input, parents, {}, [{ ...reviewed, imdb_id: "tt1234567" }]).has("series:205290")).toBe(false);
+    });
+});
+
+describe("Kanso release cache", () => {
+    const { DatabaseSync } = require("node:sqlite");
+    const { createHash } = require("crypto");
+    const { loadKanso } = require("../src/kanso");
+    const fs = require("fs").promises;
+    const path = require("path");
+    let root: string, dir: string, data: Buffer;
+    let network: jest.SpyInstance;
+    const json = (value: unknown) => new Response(JSON.stringify(value));
+    const release = (version: string, bytes: Buffer = data) => json({
+        tag_name: version, assets: [{ name: "anime_mappings.db", size: bytes.length,
+            digest: "sha256:" + createHash("sha256").update(bytes).digest("hex") }]
+    });
+    const offer = (version: string, bytes = data) => network.mockResolvedValueOnce(release(version, bytes))
+        .mockResolvedValueOnce(new Response(bytes));
+
+    beforeEach(async () => {
+        root = await fs.mkdtemp(path.join(require("os").tmpdir(), "kanso-test-"));
+        dir = path.join(root, ".cache", "kanso");
+        const file = path.join(root, "fixture.db");
+        const db = new DatabaseSync(file);
+        try {
+            db.exec(`CREATE TABLE anime(anilist_id, mal_id, anidb_id, kitsu_id, anime_media_type,
+                imdb_id, thetvdb_id, themoviedb_id, global_media_type, thetvdb_season);
+                CREATE TABLE tvdb_rules(mal_id, tvdb_id, season);
+                INSERT INTO anime VALUES (1,2,3,4,'ONA','tt1234567',5,6,'show',1);`);
+        } finally { db.close(); }
+        data = await fs.readFile(file);
+        network = jest.spyOn(global, "fetch").mockRejectedValue(new Error("offline"));
+        jest.spyOn(console, "warn").mockImplementation(() => {});
+        jest.spyOn(console, "log").mockImplementation(() => {});
+    });
+    afterEach(async () => { await fs.rm(root, { recursive: true, force: true }); });
+
+    it("checks latest on every build, reuses verified bytes and repairs corrupt cache", async () => {
+        offer("v2026.12.01");
+        const result = await loadKanso(root);
+        expect(result[0].imdb_id).toBe("tt1234567");
+        expect(network.mock.calls[0][0]).toMatch(/releases\/latest$/);
+        expect(network.mock.calls[1][0]).toMatch(/v2026.12.01\/anime_mappings.db$/);
+        network.mockResolvedValueOnce(release("v2026.12.01"));
+        expect(await loadKanso(root)).toEqual(result);
+        expect(network).toHaveBeenCalledTimes(3);
+        await fs.writeFile(path.join(dir, await fs.readFile(path.join(dir, "last-verified"), "utf8")), "broken");
+        await expect(loadKanso(root)).rejects.toThrow("offline");
+        offer("v2026.12.01");
+        expect(await loadKanso(root)).toEqual(result);
+        expect(network).toHaveBeenCalledTimes(6);
+    });
+
+    it("retains the last good database on missing metadata, HTTP failure, bad hashes or invalid SQLite", async () => {
+        offer("v2026.12.01");
+        const result = await loadKanso(root);
+        const before = await fs.readdir(dir);
+        network.mockResolvedValueOnce(json({ tag_name: "v2026.12.02", assets: [] }));
+        expect(await loadKanso(root)).toEqual(result);
+        network.mockResolvedValueOnce(release("v2026.12.02")).mockResolvedValueOnce(new Response("", { status: 503 }));
+        expect(await loadKanso(root)).toEqual(result);
+        network.mockResolvedValueOnce(release("v2026.12.02")).mockResolvedValueOnce(new Response(Buffer.alloc(data.length)));
+        expect(await loadKanso(root)).toEqual(result);
+        offer("v2026.12.02", Buffer.from("not SQLite"));
+        expect(await loadKanso(root)).toEqual(result);
+        expect(await fs.readdir(dir)).toEqual(before);
+        expect(console.warn).toHaveBeenCalledTimes(4);
+    });
+
+    it("updates automatically, keeps two releases and skips damaged fallback files", async () => {
+        for (const tag of ["v2026.12.01", "v2026.12.02", "v2026.12.03"]) {
+            offer(tag);
+            await loadKanso(root);
+        }
+        const files = (await fs.readdir(dir)).filter((name: string) => name.endsWith(".db")).sort();
+        expect(files).toHaveLength(2);
+        expect(files[0]).toMatch(/^v2026.12.02-/);
+        await loadKanso(root);
+        expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("fallback v2026.12.03"));
+        await fs.writeFile(path.join(dir, files[1]), "damaged");
+        await loadKanso(root);
+        expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("fallback v2026.12.02"));
+    });
+
+    it("fails safely with no verified copy", async () => {
+        network.mockResolvedValueOnce(release("v2026.12.01")).mockResolvedValueOnce(new Response("bad"));
+        await expect(loadKanso(root)).rejects.toThrow("checksum mismatch");
+        expect(await fs.readdir(dir)).toEqual([]);
+    });
+});
+
 describe("manual series overrides", () => {
     const rows = [row(199068, 51007, ["tt15660128"]), row(140187, 45312, ["tt2172653"])];
     const parents = [parent(51007, "tt15660128")];
-    const correction = { id: "tt2172653", reason: "Use the series parent" };
+    const correction = "tt2172653";
 
     it("uses the configured Prince of Tennis II correction without changing earlier seasons", async () => {
         const links = catalogIndex(rows, parents, await readOverrides(process.cwd()));
@@ -60,7 +203,7 @@ describe("manual series overrides", () => {
 
     it("supports Kitsu and fills missing links before catalog deduplication", () => {
         const links = catalogIndex(rows, parents, {
-            "199068": { id: "kitsu:6501", reason: "Use first season" },
+            "199068": "kitsu:6501",
             "99": correction,
         });
         expect(links.get("series:199068")).toBe("kitsu:6501");
@@ -72,16 +215,16 @@ describe("manual series overrides", () => {
         const warning = jest.spyOn(console, "warn").mockImplementation(() => undefined);
         const links = catalogIndex(rows, parents, { "140187": correction });
         expect(warning).toHaveBeenCalledWith(expect.stringContaining("140187"));
-        expect(links.get("series:140187")).toBe(correction.id);
+        expect(links.get("series:140187")).toBe(correction);
     });
 
     it.each(["tvdb:254899", "tt15660128svg", "tt123", "tt0000000", "kitsu:0", "kitsu:12:3", "anilist:1", 42])(
         "rejects unsupported or malformed target %j", id => {
-            expect(() => catalogIndex(rows, parents, { "199068": { ...correction, id } })).toThrow("overrides.json");
+            expect(() => catalogIndex(rows, parents, { "199068": id })).toThrow("overrides.json");
         });
 
     it.each([null, [], { "01": correction }, { "0": correction }, { "199068": null },
-        { "199068": { ...correction, reason: " " } }, { "199068": { ...correction, extra: 1 } }])(
+        { "199068": " " }, { "199068": { id: correction } }])(
         "rejects invalid override configuration %j", input => {
             expect(() => catalogIndex(rows, parents, input)).toThrow("overrides.json");
         });
