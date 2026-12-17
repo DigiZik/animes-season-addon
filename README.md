@@ -50,7 +50,15 @@ The repository keeps explicit year options in its source manifest. Only the pagi
 
 A current-year workflow refresh fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
 
-Each build downloads the Fribb and TheBeastLT datasets once, with one retry for transient failures. Each Pages build also checks GitHub for the latest stable Kanso release. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
+Each build checks Fribb and TheBeastLT, sending conditional requests when a verified copy and ETag are available. Transient network failures, including interrupted response bodies, get one retry. A failed update can use the previous validated dataset. If neither is usable, publication stops. Each Pages build also checks GitHub for the latest stable Kanso release. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
+
+### Mapping reports and safeguards
+
+Open the workflow run summary for provider status, coverage, conflicts and changes since the last verified build. Download the **mapping-report** artifact within 14 days and search `mappings.json` by title or numeric `anilistId`. Each entry includes the resolved `id` (null if unmapped), source and any recorded rejection. Counts are per unique source title before pagination and parent deduplication. The report stays outside the Pages site. Locally, open `.cache/report/mappings.json` after a build.
+
+The build rejects Fribb or TheBeastLT updates if total or usable row counts fall more than 10% below the reference. It applies the same tolerance to usable Kanso candidates. Reference counts use the previous verified data with floors based on the December 2026 snapshot. JSON cache copies use locally computed SHA-256 checksums. Kanso uses the digest published with its release.
+
+Publication stops if mapping coverage drops more than three percentage points from the previous verified build (88.57% reference on a cold start), a populated filter becomes empty in the same year, or a list of at least ten titles loses all mappings. A new year can start with empty seasons. An increase in ambiguous or conflicting matches above both five titles and 25% produces a warning. Review upstream changes and the report before adjusting these thresholds.
 
 ## Troubleshooting
 
@@ -92,7 +100,7 @@ The export supports normal first pages, explicit `skip=0`, integer offsets and b
 
 The builder matches AniList IDs and media types against Fribb. It skips ambiguous or shared Kitsu IDs. For series with both Kitsu and IMDb associations, it sends Kitsu so AIOMetadata can apply your IMDb preference.
 
-If Fribb lacks an IMDb ID, the builder checks TheBeastLT for a single IMDb parent with a positive season number. It retains Kitsu for ambiguous, movie or conflicting associations. When Fribb has no Kitsu ID, a single unambiguous Fribb series IMDb ID can still qualify. The first ranked occurrence of each output ID wins within each list before pagination. Titles, artwork and years come from AniList.
+If Fribb lacks an IMDb ID, the builder checks TheBeastLT for a single IMDb parent with a positive season number. It retains Kitsu for ambiguous, movie or conflicting associations, including conflicting TVDB or TMDB parent IDs. When Fribb has no Kitsu ID, a single unambiguous Fribb series IMDb ID can still qualify. The first ranked occurrence of each output ID wins within each list before pagination. Titles, artwork and years come from AniList.
 
 </details>
 
@@ -106,7 +114,7 @@ Without a Kitsu match, Kanso must also match one of the ten independently review
 
 On each build, the updater requests [the latest release](https://github.com/Kanso-Project/database.anime.kanso/releases/latest) and checks the tag, asset size and GitHub SHA-256 digest for `anime_mappings.db`. It downloads the database only when a matching verified copy is unavailable. It checks SQLite integrity, required columns and usable show records before promoting the download. No version edits or additional runtime requests are needed.
 
-The local cache in `.cache/kanso/` retains the current database and one backup. GitHub Actions restores the cache before building and saves changes after Pages verification. If an update fails, the build logs a warning and uses the last verified copy that still passes validation. If none is available, publication stops and the previous site stays online. Database files stay out of the published site. Updates run on the existing push and manual workflow triggers.
+The local cache in `.cache/kanso/` retains the current database and one backup. GitHub Actions restores the cache before building and saves changes after Pages verification. If an update fails, the build logs a warning and uses the last verified copy that still passes validation. If none is available, publication stops and the previous site stays online. Database files stay out of the published site. Updates run on pushes to main and workflow dispatches. An external scheduler can dispatch the workflow with `refresh_catalogs` enabled. Forks need their own scheduler for automatic AniList refreshes.
 
 ## Manual series overrides
 
@@ -128,7 +136,7 @@ npm run verify:pages
 
 `npm start` refreshes the current year; `npm start -- --history` refreshes all years from 2001. History refreshes are slower and restart from the beginning if they fail. Both modes finish their requested fetches before replacing catalog sources. Changed AniList data updates the source manifest timestamp; identical refreshes do not rewrite it.
 
-The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the mapping snapshot from `.cache/catalog-mappings.json`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
+The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the mapping snapshot from `.cache/catalog-mappings.json`. Successful Pages verification saves the JSON datasets and coverage baseline to `.cache/verified/`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
 
 ## Credits
 
