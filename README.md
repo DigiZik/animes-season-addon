@@ -50,7 +50,7 @@ The repository keeps explicit year options in its source manifest. Only the pagi
 
 A current-year workflow refresh fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
 
-Each build downloads the Fribb and TheBeastLT datasets once, with one retry for transient failures. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
+Each build downloads the Fribb and TheBeastLT datasets once, with one retry for transient failures. Each Pages build also checks GitHub for the latest stable Kanso release. The workflow skips deployment when the published content digest matches the verified build. If fetching, building or validation fails, publishing stops and the previous Pages deployment stays online.
 
 ## Troubleshooting
 
@@ -92,13 +92,25 @@ The export supports normal first pages, explicit `skip=0`, integer offsets and b
 
 The builder matches AniList IDs and media types against Fribb. It skips ambiguous or shared Kitsu IDs. For series with both Kitsu and IMDb associations, it sends Kitsu so AIOMetadata can apply your IMDb preference.
 
-If Fribb lacks an IMDb ID, the builder checks TheBeastLT for a single IMDb parent with a positive season number. It retains Kitsu if that lookup fails or the parent is associated with a movie. When Fribb has no Kitsu ID, a single unambiguous Fribb series IMDb ID can still qualify. The first ranked occurrence of each output ID wins within each list before pagination. Titles, artwork and years come from AniList.
+If Fribb lacks an IMDb ID, the builder checks TheBeastLT for a single IMDb parent with a positive season number. It retains Kitsu for ambiguous, movie or conflicting associations. When Fribb has no Kitsu ID, a single unambiguous Fribb series IMDb ID can still qualify. The first ranked occurrence of each output ID wins within each list before pagination. Titles, artwork and years come from AniList.
 
 </details>
 
+### Kanso fallback
+
+Kanso supplies only IMDb series IDs when Fribb and TheBeastLT lack a parent. Existing Kitsu matches require agreement on AniList, MAL, Kitsu and media type between Fribb and Kanso. The builder rejects season zero, movie associations and conflicting identifiers. TVDB and TMDB IDs are used for validation only.
+
+Without a Kitsu match, Kanso must also match one of the ten independently reviewed AniList/TVDB/IMDb combinations in [src/kanso.ts](src/kanso.ts). The builder ignores the known incorrect Idol Land PriPara association with `tt3803820`.
+
+### Automatic Kanso updates
+
+On each build, the updater requests [the latest release](https://github.com/Kanso-Project/database.anime.kanso/releases/latest) and checks the tag, asset size and GitHub SHA-256 digest for `anime_mappings.db`. It downloads the database only when a matching verified copy is unavailable. It checks SQLite integrity, required columns and usable show records before promoting the download. No version edits or additional runtime requests are needed.
+
+The local cache in `.cache/kanso/` retains the current database and one backup. GitHub Actions restores the cache before building and saves changes after Pages verification. If an update fails, the build logs a warning and uses the last verified copy that still passes validation. If none is available, publication stops and the previous site stays online. Database files stay out of the published site. Updates run on the existing push and manual workflow triggers.
+
 ## Manual series overrides
 
-Edit [overrides.json](overrides.json) to correct individual series. Use the numeric AniList ID as the key and supply an IMDb ID (`tt2172653`) or Kitsu ID (`kitsu:6501`) plus a short `reason`. The build rejects TVDB IDs, malformed IDs and blank reasons.
+Edit [overrides.json](overrides.json) to correct individual series. Use the numeric AniList ID as the key and supply an IMDb ID (`tt2172653`) or Kitsu ID (`kitsu:6501`) as the value, one pair per line. For example, `"206215": "tt11379008"` maps season 7 to its parent. The build rejects TVDB IDs and malformed IDs.
 
 The builder applies overrides after automatic mapping and before deduplication. They affect every list containing the series and leave movies unchanged. A build warning flags overrides that already match upstream data. Remove an entry to restore automatic mapping, or use `{}` to disable all overrides. Rebuild the site to apply changes. Episode numbering and playback still depend on AIOMetadata.
 
@@ -116,11 +128,12 @@ npm run verify:pages
 
 `npm start` refreshes the current year; `npm start -- --history` refreshes all years from 2001. History refreshes are slower and restart from the beginning if they fail. Both modes finish their requested fetches before replacing catalog sources. Changed AniList data updates the source manifest timestamp; identical refreshes do not rewrite it.
 
-The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses both mapping datasets from `.cache/catalog-mappings.json`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
+The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the mapping snapshot from `.cache/catalog-mappings.json`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
 
 ## Credits
 
 - [Fribb](https://github.com/Fribb/anime-lists) — AniList, Kitsu and IMDb associations.
+- [Kanso](https://github.com/Kanso-Project/database.anime.kanso/releases/latest) — IMDb parent fallback.
 - [TheBeastLT](https://github.com/TheBeastLT/stremio-kitsu-anime/blob/master/static/data/imdb_mapping.json) — supplementary Kitsu to IMDb season mappings.
 - [victorgveloso/animes-season-addon](https://github.com/victorgveloso/animes-season-addon) — original addon and historical catalogs.
 - [AniList](https://anilist.co/) — anime data and season membership.
