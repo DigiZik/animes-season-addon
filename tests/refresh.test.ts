@@ -12,7 +12,7 @@ const read = async (file: string) => JSON.parse(await fs.readFile(path.join(root
 beforeEach(async () => {
     root = await fs.mkdtemp(path.join(os.tmpdir(), "refresh-simple-"));
     const manifest = JSON.parse(await fs.readFile(path.resolve(__dirname, "../../manifest.json"), "utf8"));
-    manifest.lastUpdatedAt = today.toISOString();
+    await fs.writeFile(path.join(root, "refresh-state.json"), JSON.stringify({ year: 2026, season: "FALL" }));
     await fs.writeFile(path.join(root, "manifest.json"), JSON.stringify(manifest));
     jest.spyOn(console, "log").mockImplementation(() => undefined);
 });
@@ -70,7 +70,7 @@ it("a late fetch failure leaves catalog sources and manifest unchanged", async (
 it("finalizes last year at rollover once, then returns to one current-year query", async () => {
     const fetch = fakeYearFetch(), now = new Date("2027-01-01T00:30:00Z");
     expect((await refreshCatalogs(root, now, false, fetch)).fetched).toBe(2);
-    expect((await read("manifest.json")).catalogs.find((c: any) => c.id === "anime_years_series").extra[0].options[0]).toBe("2027");
+    expect(await read("refresh-state.json")).toEqual({ year: 2027, season: "WINTER" });
     expect((await read("catalog/series/anime_years_series/genre=2026.json")).metas[0].id).toBe("anilist:2026");
     fetch.mockClear();
     expect((await refreshCatalogs(root, now, false, fetch)).fetched).toBe(1);
@@ -87,7 +87,7 @@ it("blocks an unexpectedly empty existing year before any file is changed", asyn
     expect(writes).not.toHaveBeenCalled();
 });
 
-it("dates changed data accurately but does not rewrite identical refreshes", async () => {
+it("keeps the manifest static for changed data but does not rewrite identical refreshes", async () => {
     const fetch = fakeYearFetch();
     await refreshCatalogs(root, today, false, fetch);
     const before = await read("manifest.json");
@@ -98,8 +98,8 @@ it("dates changed data accurately but does not rewrite identical refreshes", asy
     expect(await read("manifest.json")).toEqual(before);
     const changed = await fetch(2026); changed.annual = { movie: [{ id: "anilist:99", type: "movie", name: "New movie" }], series: changed.annual.series }; fetch.mockResolvedValueOnce(changed);
     await refreshCatalogs(root, tomorrow, false, fetch);
-    expect((await read("manifest.json")).lastUpdatedAt).toBe(tomorrow.toISOString());
-    expect((await read("manifest.json")).version).not.toBe(before.version);
+    expect(await read("manifest.json")).toEqual(before);
+    expect((await read("catalog/movie/anime_years_movie.json")).metas[0].id).toBe("anilist:99");
 });
 
 it.each([
@@ -134,16 +134,15 @@ it.each([
     }
 });
 
-it("updates the refresh date at a season boundary even when every season has identical cards", async () => {
+it("updates the refresh period at a season boundary even when every season has identical cards", async () => {
     const fetch = fakeYearFetch();
     await refreshCatalogs(root, new Date("2026-03-31T12:30:00Z"), false, fetch);
     const before = await read("manifest.json");
     const now = new Date("2026-04-01T12:30:00Z");
     await refreshCatalogs(root, now, false, fetch);
     const after = await read("manifest.json");
-    expect(after.lastUpdatedAt).toBe(now.toISOString());
-    expect(after.version).not.toBe(before.version);
-    expect(after.catalogs.map((c: any) => c.extra[0].options)).toEqual(before.catalogs.map((c: any) => c.extra[0].options));
+    expect(after).toEqual(before);
+    expect(await read("refresh-state.json")).toEqual({ year: 2026, season: "SPRING" });
     const writes = jest.spyOn(fs, "writeFile");
     await refreshCatalogs(root, new Date("2026-04-02T12:30:00Z"), false, fetch);
     expect(writes).not.toHaveBeenCalled();

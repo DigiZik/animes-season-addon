@@ -27,6 +27,7 @@ it("validates catalog writes instead of silently dropping bad entries", async ()
     await fs.mkdir(path.join(root, "catalog/movie"), { recursive: true });
     const file = path.join(root, "catalog/movie/anime_years_movie.json"); await fs.writeFile(file, "previous");
     try {
+        await fs.copyFile("refresh-state.json", path.join(root, "refresh-state.json"));
         await fs.copyFile("manifest.json", path.join(root, "manifest.json"));
         const invalid = { movie: [{ id: "tt40145204", type: "movie" as const, name: "Wrong ID" }], series: [] };
         await expect(refreshCatalogs(root, new Date(), false, async () => ({

@@ -73,7 +73,8 @@ it("traverses all four catalogs and filters with fixed 100-item responses", asyn
     expect(result.bytes).toBeLessThan(1_000_000_000);
     const manifest = await json(".pages/paginated/manifest.json");
     expect(manifest.id).toBe("com.digizik.animes-season-addon.paginated");
-    expect(manifest.version).toBe("4.1.0");
+    expect(manifest.version).toBe("1.20.1");
+    expect(manifest.lastUpdatedAt).toBeUndefined();
     expect(manifest.name).toBe("Anime");
     for (let i = 0; i < catalogs.length; i++) {
         expect(manifest.catalogs[i].extra[0]).toEqual(catalogs[i].extra[0]);
@@ -318,4 +319,28 @@ it("deduplicates IMDb parents before paging and keeps movie IDs distinct", async
     expect(next.metas).toEqual([{ ...item(102), id: "kitsu:102" }]);
     expect((await json(".pages/paginated/catalog/movie/latest_anime_seasons.json")).metas).toEqual([{ ...item(0,"movie"), id:"kitsu:999" }]);
     await verifyPages(root, { links });
+});
+
+it("publishes new archive years without changing either manifest", async () => {
+    await fixture([]);
+    const manifest = await json("manifest.json");
+    const archive = catalog("series", true);
+    manifest.catalogs = [{ ...archive, extra: [{ name: "genre", isRequired: false }] }];
+    await write("manifest.json", manifest);
+    const source = await fs.readFile(path.join(root, "manifest.json"), "utf8");
+    const route = "catalog/series/anime_years_series";
+    let previous: string | undefined;
+    for (const year of [2001, 2002]) {
+        await write("refresh-state.json", { year, season: "WINTER" });
+        const data = { metas: [item(year)] };
+        await write(route + ".json", data);
+        await write(route + "/genre=" + year + ".json", data);
+        await buildPages({ root });
+        const body = await fs.readFile(path.join(root, ".pages/paginated/manifest.json"), "utf8");
+        if (previous) expect(body).toBe(previous);
+        previous = body;
+        expect(await fs.readFile(path.join(root, "manifest.json"), "utf8")).toBe(source);
+        expect((await json(".pages/paginated/" + route + ".json")).metas[0].genres[0]).toBe(String(year));
+        expect((await verifyPages(root)).variants).toBe(year - 1999);
+    }
 });

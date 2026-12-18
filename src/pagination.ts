@@ -1,3 +1,4 @@
+import { expandYears } from "./refresh-state";
 import type { CatalogLinks } from "./mappings";
 import { promises as fs } from "fs";
 import path from "path";
@@ -171,12 +172,13 @@ export async function buildPages(options: BuildOptions = {}): Promise<BuildResul
     const originalBodies = new Map<string, Buffer>();
     for (const relative of originals) originalBodies.set(relative, await fs.readFile(path.join(root, relative)));
     const manifest = readJson(originalBodies, "manifest.json");
+    await expandYears(root, manifest);
     validateManifest(manifest);
     const sources = readSources(originalBodies, manifest, options.links);
     if (options.links && !sources.some(s => s.serialized.length)) throw new Error("No catalog entries matched Fribb");
     const paginated = JSON.parse(JSON.stringify(manifest)) as Manifest;
     paginated.id = PAGINATED_ID;
-    paginated.version = "4.1.0";
+    delete paginated.lastUpdatedAt;
     paginated.idPrefixes = options.links ? ["kitsu", "tt"] : ["anilist"];
     paginated.name = manifest.name;
     for (const catalog of paginated.catalogs) {

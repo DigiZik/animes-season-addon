@@ -21,7 +21,7 @@ async function fixture() {
     const catalogs = [];
     for (const type of ["series", "movie"]) {
         catalogs.push({ type, id: `anime_seasons_${type}`, name: `Anime Seasons (${type === "movie" ? "Movie" : "Series"})`, extra: [{ name: "genre", options: seasons, isRequired: false }], extraSupported: ["genre"] });
-        catalogs.push({ type, id: `anime_years_${type}`, name: `Anime Years (${type === "movie" ? "Movie" : "Series"})`, extra: [{ name: "genre", options: Array.from({ length: 26 }, (_, i) => String(2026 - i)), isRequired: false }], extraSupported: ["genre"] });
+        catalogs.push({ type, id: `anime_years_${type}`, name: `Anime Years (${type === "movie" ? "Movie" : "Series"})`, extra: [{ name: "genre", isRequired: false }], extraSupported: ["genre"] });
         const seasonal = seasons.map((season, index) => [meta(type, index), { ...meta(type, 99), name: `First occurrence in ${season}` }]);
         await write(`catalog/${type}/anime_seasons_${type}.json`, { metas: seasonal[3] });
         for (let index = 0; index < seasons.length; index++) {
@@ -32,7 +32,8 @@ async function fixture() {
         await write(`catalog/${type}/anime_years_${type}/genre=2026.json`, { metas: annual });
         for (let year = 2001; year <= 2025; year++) await write(`catalog/${type}/anime_years_${type}/genre=${year}.json`, { metas: [meta(type, year)] });
     }
-    await write("manifest.json", { id: "original", name: "Anime", version: "1.20.1", catalogs, types: ["series", "movie"], resources: ["catalog"], idPrefixes: ["anilist"], lastUpdatedAt: today.toISOString() });
+    await write("manifest.json", { id: "original", name: "Anime", version: "1.20.1", catalogs, types: ["series", "movie"], resources: ["catalog"], idPrefixes: ["anilist"] });
+    await write("refresh-state.json", { year: 2026, season: "FALL" });
 }
 
 beforeEach(async () => { root = await fs.mkdtemp(path.join(os.tmpdir(), "anime-year-test-")); await fixture(); });

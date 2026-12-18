@@ -1,15 +1,16 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { readPeriod } from "./refresh-state";
 import { monthToSeason } from "./query";
-import { fetchYearCatalogs, readManifest } from "./stremio";
+import { fetchYearCatalogs } from "./stremio";
 import { Meta, validateMeta } from "./native-meta";
 import { yearCatalogs } from "./current-year";
 export async function refreshCatalogs(root = process.cwd(), today = new Date(), history = false,
     fetchYear = fetchYearCatalogs) {
     const yearNow = today.getUTCFullYear();
-    const manifest = await readManifest(path.join(root, "manifest.json"));
+    const { year: lastYear, season: lastSeason } = await readPeriod(root);
+    const season = monthToSeason(today.getUTCMonth());
     const pending: { file: string; metas: Meta[] }[] = [];
-    const lastYear = manifest.lastUpdatedAt.getUTCFullYear();
     // At rollover, finalize the previous year (and any missed years) once.
     const firstYear = history ? 2001 : Number.isInteger(lastYear) && lastYear >= 2001 && lastYear <= yearNow ? lastYear : yearNow;
     let fetched = 0;
@@ -17,7 +18,7 @@ export async function refreshCatalogs(root = process.cwd(), today = new Date(), 
         console.log(`Fetching ${year}`);
         const data = await fetchYear(year);
         for (const datasets of [data.annual, ...data.seasons]) for (const type of ["series", "movie"] as const) datasets[type].forEach(meta => validateMeta(meta, type));
-        pending.push(...yearCatalogs(year, data, year === yearNow ? monthToSeason(today.getUTCMonth()) : undefined).sources);
+        pending.push(...yearCatalogs(year, data, year === yearNow ? season : undefined).sources);
         fetched++;
     }
     // Finish all requested fetches before replacing any catalog sources.
@@ -35,7 +36,9 @@ export async function refreshCatalogs(root = process.cwd(), today = new Date(), 
         await fs.mkdir(path.dirname(file), { recursive: true });
         await fs.writeFile(file, body);
     }
-    if (changes.length || yearNow !== manifest.lastUpdatedAt.getUTCFullYear() || monthToSeason(manifest.lastUpdatedAt.getUTCMonth()) !== monthToSeason(today.getUTCMonth())) await manifest.update(today);
+    if (yearNow !== lastYear || season !== lastSeason) {
+        await fs.writeFile(path.join(root, "refresh-state.json"), `{ "year": ${yearNow}, "season": "${season}" }\n`);
+    }
     console.log(`Refresh complete: ${fetched} years fetched (movies and series together).`);
     return { fetched, firstYear, yearNow };
 }

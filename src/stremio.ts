@@ -1,5 +1,4 @@
-import { promises as fs } from "fs";
-import { Season, query, SEASONS, seasonLabel } from "./query";
+import { Season, query, SEASONS } from "./query";
 import { Anilist } from "./request";
 import { fallbackMeta, Meta, TitleType } from "./native-meta";
 export type { Meta } from "./native-meta";
@@ -47,34 +46,4 @@ export async function fetchYearCatalogs(year: number): Promise<YearCatalogs> {
     const seasons = SEASONS.map(season => split(rows.filter(row => row.season === season).sort((a, b) =>
         b.trending - a.trending || b.popularity - a.popularity || Number(b.meta.id.slice(8)) - Number(a.meta.id.slice(8)))));
     return { annual, seasons };
-}
-
-type SourceManifest = {
-    version: string;
-    lastUpdatedAt: string;
-    catalogs: { id: string; type: TitleType; extra: { name: string; options: string[]; isRequired: boolean }[] }[];
-};
-
-export async function readManifest(file: string) {
-    const data: SourceManifest = JSON.parse(await fs.readFile(file, "utf8"));
-    return {
-        lastUpdatedAt: new Date(data.lastUpdatedAt),
-        async update(today: Date) {
-            data.lastUpdatedAt = today.toISOString();
-            const [major, minor, patch] = data.version.split(".");
-            data.version = [major, Number(minor) + 1, patch].join(".");
-            const years = Array.from({ length: today.getUTCFullYear() - 2000 }, (_, i) => String(today.getUTCFullYear() - i));
-            for (const catalog of data.catalogs) {
-                const genre = catalog.extra.find(extra => extra.name === "genre");
-                if (!genre) throw new Error("Missing genre filter for " + catalog.id);
-                if (catalog.id === "anime_years_" + catalog.type) {
-                    genre.options = years;
-                    genre.isRequired = false;
-                } else if (catalog.id === "anime_seasons_" + catalog.type) {
-                    genre.options = SEASONS.map(seasonLabel);
-                }
-            }
-            await fs.writeFile(file, JSON.stringify(data, null, 2) + "\n");
-        },
-    };
 }

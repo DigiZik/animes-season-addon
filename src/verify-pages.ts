@@ -1,3 +1,4 @@
+import { expandYears } from "./refresh-state";
 import { saveVerified } from "./datasets";
 import { isImdb } from "./identity";
 import { CatalogLinks, catalogIndex, readOverrides, snapshot } from "./mappings";
@@ -19,10 +20,13 @@ export async function verifyPages(root = process.cwd(), options: { links?: Catal
     const output = options.output || path.join(root, ".pages");
     const read = async (relative: string) => JSON.parse(await fs.readFile(path.join(output, relative), "utf8"));
     const original = JSON.parse(await fs.readFile(path.join(root, "manifest.json"), "utf8"));
+    await expandYears(root, original);
     let variants = 0;
     let titles = 0;
     const feed = "paginated";
     const manifest = await read("paginated/manifest.json");
+    assert.equal(manifest.version, original.version);
+    assert(!("lastUpdatedAt" in manifest));
     assert.equal(manifest.id, options.expectedId || "com.digizik.animes-season-addon.paginated");
     assert.deepStrictEqual(manifest.idPrefixes, options.links ? ["kitsu", "tt"] : ["anilist"]);
     assert.deepStrictEqual(original.idPrefixes, ["anilist"]);

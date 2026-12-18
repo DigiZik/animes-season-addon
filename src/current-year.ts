@@ -1,9 +1,10 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { readPeriod } from "./refresh-state";
 import assert from "assert";
 import { isDeepStrictEqual } from "util";
 import { uniqueMetas } from "./pagination";
-import { SEASONS, Season, seasonLabel, monthToSeason } from "./query";
+import { SEASONS, Season, seasonLabel } from "./query";
 import type { YearCatalogs } from "./stremio";
 import type { Meta } from "./native-meta";
 
@@ -34,16 +35,15 @@ export async function prepareCurrentYear(root = process.cwd(), today = new Date(
     if (!Number.isInteger(year) || year < 2001) throw new Error("Invalid current year.");
     const read = async (file: string) => JSON.parse(await fs.readFile(path.join(root, file), "utf8"));
     const manifest = await read("manifest.json");
-    if (new Date(manifest.lastUpdatedAt).getUTCFullYear() !== year) {
+    const { year: refreshedYear, season: defaultSeason } = await readPeriod(root);
+    if (refreshedYear !== year) {
         throw new Error(`Seasonal data is not marked as ${year}. Run the workflow with Refresh AniList data enabled before publishing the new year.`);
     }
-    const years = Array.from({ length: year - 2000 }, (_, index) => String(year - index));
-    const defaultSeason = monthToSeason(new Date(manifest.lastUpdatedAt).getUTCMonth());
     for (const type of ["series", "movie"]) {
         const catalog = manifest.catalogs?.find((entry: any) => entry.type === type && entry.id === `anime_years_${type}`);
         const genre = catalog?.extra?.find((extra: any) => extra.name === "genre");
         assert(genre && !genre.isRequired, `Missing optional Anime Years filter for ${type}. Refresh AniList data before publishing.`);
-        assert.deepStrictEqual(genre.options, years, `Stale Anime Years options for ${type}. Refresh AniList data before publishing.`);
+        assert.strictEqual(genre.options, undefined, `Stale Anime Years options for ${type}. Refresh AniList data before publishing.`);
         const seasonal = manifest.catalogs.find((entry: any) => entry.type === type && entry.id === `anime_seasons_${type}`);
         assert.deepStrictEqual(seasonal?.extra?.find((extra: any) => extra.name === "genre")?.options, SEASONS.map(seasonLabel), "Invalid season option order.");
     }

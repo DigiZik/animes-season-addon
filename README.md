@@ -55,9 +55,11 @@ The paginated manifest leaves Anime Years options open. AIOmetadata discovers ye
 
 Existing imports must be removed and re-imported once to discard saved year options. Later years can appear without another import after AIOmetadata refreshes its discovery cache (up to seven days, plus client caching). Inferred years appear oldest first. An empty current-year list temporarily has no discoverable options. Some clients may show these year labels as the first title's genres; clients requiring explicit manifest options may not show a year selector.
 
-The repository keeps explicit year options in its source manifest. Only the paginated manifest is published.
+Both manifests leave year options open. The builder generates the archive range in memory from 2001 through the last refreshed year. Only the paginated manifest is published.
 
 ## Updates
+
+The source `manifest.json` defines the release version. Change it manually for a release. Daily updates and season or year rollovers keep the published manifest stable, including the catalog IDs and URLs. Existing imports continue to use the same endpoints.
 
 A current-year workflow refresh fetches the current year once and derives all four seasons. At year rollover it also finalizes the previous year. Older years keep their committed data until a manual history refresh. Trending is a snapshot at refresh time.
 
@@ -149,7 +151,7 @@ npm run verify:ids
 npm run verify:pages
 ```
 
-`npm start` refreshes the current year; `npm start -- --history` refreshes all years from 2001. History refreshes are slower and restart from the beginning if they fail. Both modes finish their requested fetches before replacing catalog sources. Changed AniList data updates the source manifest timestamp; identical refreshes do not rewrite it.
+`npm start` refreshes the current year; `npm start -- --history` refreshes all years from 2001. History refreshes are slower and restart from the beginning if they fail. Both modes finish their requested fetches before replacing catalog sources. Daily refreshes update catalog files without rewriting either manifest. The tracked `refresh-state.json` records the UTC year and season and changes only at rollover. It stays out of the published site. The workflow commits changed catalogs and this state together.
 
 The Pages build validates the committed sources and writes `.pages/` without modifying source files. The only public manifest is `/paginated/manifest.json`. Verification reuses the mapping snapshot from `.cache/catalog-mappings.json`. Successful Pages verification saves the JSON datasets and coverage baseline to `.cache/verified/`. The build enforces the 1 GB Pages artifact limit. See [performance results](docs/performance.md).
 
