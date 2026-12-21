@@ -127,17 +127,17 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:197474",
-      "type": "movie",
-      "name": "Gintama the Movie 2026: Yoshiwara in Flames",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197474-jTeY1G9gtD8i.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:206819",
       "type": "movie",
       "name": "Kimi to Hanabi to Yakusoku to",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206819-9VJOdSC6yFET.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:197474",
+      "type": "movie",
+      "name": "Gintama the Movie 2026: Yoshiwara in Flames",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197474-jTeY1G9gtD8i.jpg",
       "releaseInfo": "2026"
     },
     {
