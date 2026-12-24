@@ -1,20 +1,6 @@
 {
   "metas": [
     {
-      "id": "anilist:160275",
-      "type": "movie",
-      "name": "Made in Abyss: Mezameru Shinpi",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:199340",
-      "type": "movie",
-      "name": "Rascal Does Not Dream of a Dear Friend",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199340-YQlmzvmcJzyt.jpg",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:200929",
       "type": "movie",
       "name": "The Apothecary Diaries: The Late Lady’s Treasure",
@@ -29,10 +15,24 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:199340",
+      "type": "movie",
+      "name": "Rascal Does Not Dream of a Dear Friend",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199340-YQlmzvmcJzyt.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:206163",
       "type": "movie",
       "name": "Soukou Kihei Votoms: Haiiro no Hexe",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206163-mX4zuFtmeDFE.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:160275",
+      "type": "movie",
+      "name": "Made in Abyss: Mezameru Shinpi",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
       "releaseInfo": "2026"
     },
     {
