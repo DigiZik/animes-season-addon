@@ -22,20 +22,6 @@
       "releaseInfo": "2026"
     },
     {
-      "id": "anilist:200929",
-      "type": "movie",
-      "name": "The Apothecary Diaries: The Late Lady’s Treasure",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
-      "releaseInfo": "2026"
-    },
-    {
-      "id": "anilist:197543",
-      "type": "movie",
-      "name": "BanG Dream! Ave Mujica: prima aurora",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197543-UhIhht4Gku8z.png",
-      "releaseInfo": "2026"
-    },
-    {
       "id": "anilist:160275",
       "type": "movie",
       "name": "Made in Abyss: Mezameru Shinpi",
@@ -43,10 +29,24 @@
       "releaseInfo": "2026"
     },
     {
+      "id": "anilist:200929",
+      "type": "movie",
+      "name": "The Apothecary Diaries: The Late Lady’s Treasure",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
+      "releaseInfo": "2026"
+    },
+    {
       "id": "anilist:207327",
       "type": "movie",
       "name": "To You in the Beyond",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207327-OSrMbh8DrGE4.jpg",
+      "releaseInfo": "2026"
+    },
+    {
+      "id": "anilist:197543",
+      "type": "movie",
+      "name": "BanG Dream! Ave Mujica: prima aurora",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197543-UhIhht4Gku8z.png",
       "releaseInfo": "2026"
     },
     {
